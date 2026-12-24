@@ -1,0 +1,82 @@
+======================================================================================
+A. Calibration
+======================================================================================
+  Li--Liu (6.9)  12 e^-g f(48/7)                   6.73746   printed   6.73680   diff +6.6e-04
+  Li--Liu (6.19) single marks to x^(1/3)           9.65920   printed   9.65921   diff -6.0e-06
+  Li--Liu (6.21) single marks to x^(2/7)           8.37847   printed   8.37847   diff -3.8e-07
+  Li--Liu (6.23) pairs in [1/12,1/7]^2             0.96238   printed   0.96223   diff +1.5e-04
+  Li--Liu (6.33) switched, level (2+v)/4           0.16037   printed   0.16037   diff -2.8e-06
+  level 1/2, alpha0 = 1/10, phi = 1/2 below x^(1/3): 0.3448   (Halberstam 0.3445; Goldbach form 0.689)
+  level 1/2, alpha0 = 1/10, programme:               0.3765
+
+======================================================================================
+B. Twin primes: programme with the published levels (PUB) and with the Maynard--Lichtman
+   single-mark levels (ML, conditional)
+======================================================================================
+  PUB alpha0 = 1/10.0 bands 12  patterns   3657  mass check 5.6146 / 5.6146   C = 1.09435   (no pairs 1.05829)  1.7s
+  PUB alpha0 = 1/11.0 bands 15  patterns  11592  mass check 6.1761 / 6.1761   C = 1.12616   (no pairs 0.99852)  5.4s
+  PUB alpha0 = 1/12.0 bands 13  patterns   8841  mass check 6.7375 / 6.7375   C = 1.13540   (no pairs 0.88903)  4.1s
+  PUB alpha0 = 1/13.0 bands 14  patterns  12598  mass check 7.2990 / 7.2990   C = 1.11844   (no pairs 0.74174)  6.9s
+  ML  alpha0 = 1/10.0 bands 12  patterns   3657  mass check 5.6146 / 5.6146   C = 1.11931   (no pairs 1.08659)  1.1s
+  ML  alpha0 = 1/11.0 bands 15  patterns  11592  mass check 6.1761 / 6.1761   C = 1.14152   (no pairs 1.01490)  5.5s
+  ML  alpha0 = 1/12.0 bands 13  patterns   8841  mass check 6.7375 / 6.7375   C = 1.14469   (no pairs 0.89853)  4.1s
+  ML  alpha0 = 1/13.0 bands 14  patterns  12598  mass check 7.2990 / 7.2990   C = 1.12341   (no pairs 0.74674)  8.6s
+
+  [PUB] optimum at alpha0 = 1/12.0:  C = 1.13540 = root 6.7375 - marks 5.3136 + pairs 0.7684 - switched 1.0569
+       switched prices K_P: min 3.3333, mass-weighted mean over W>0: 3.4027 (level 1/2 would be 4, level 4/7: 3.5)
+       [0.0833, 0.1033)  phi = 0.6679   U = 1.4496
+       [0.1033, 0.1233)  phi = 0.6661   U = 1.1926
+       [0.1233, 0.1429)  phi = 0.6606   U = 0.9910
+       [0.1429, 0.1633)  phi = 0.6113   U = 0.9040
+       [0.1633, 0.1833)  phi = 0.5766   U = 0.7807
+       [0.1833, 0.2000)  phi = 0.5566   U = 0.5895
+       [0.2000, 0.2233)  phi = 0.5036   U = 0.7512
+       [0.2233, 0.2433)  phi = 0.4964   U = 0.5889
+       [0.2433, 0.2633)  phi = 0.4398   U = 0.5497
+       [0.2633, 0.2857)  phi = 0.3887   U = 0.5812
+       [0.2857, 0.3033)  phi = 0.3339   U = 0.4662
+       [0.3033, 0.3233)  phi = 0.3339   U = 0.5397
+       [0.3233, 0.3333)  phi = 0.3321   U = 0.2748
+       pair marks: psi[0,0]=0.336, psi[0,1]=0.334, psi[0,2]=0.328, psi[0,3]=0.279, psi[0,4]=0.245, psi[0,5]=0.224, psi[0,6]=0.172, psi[0,7]=0.164, psi[0,8]=0.108, psi[0,9]=0.057, psi[1,1]=0.332, psi[1,2]=0.327, psi[1,3]=0.277, psi[1,4]=0.243, psi[1,5]=0.223, psi[1,6]=0.170, psi[1,7]=0.162, psi[1,8]=0.106, psi[1,9]=0.055, psi[2,2]=0.321, psi[2,3]=0.272, psi[2,4]=0.237, psi[2,5]=0.217, psi[2,6]=0.164, psi[2,7]=0.157, psi[2,8]=0.100, psi[3,3]=0.223, psi[3,4]=0.188, psi[3,5]=0.168, psi[3,6]=0.115, psi[3,7]=0.108, psi[4,4]=0.153, psi[4,5]=0.133
+
+  [ML] optimum at alpha0 = 1/12.0:  C = 1.14469 = root 6.7375 - marks 5.3067 + pairs 0.7691 - switched 1.0552
+       switched prices K_P: min 3.3333, mass-weighted mean over W>0: 3.4026 (level 1/2 would be 4, level 4/7: 3.5)
+       [0.0833, 0.1033)  phi = 0.6681   U = 1.4495
+       [0.1033, 0.1233)  phi = 0.6660   U = 1.1924
+       [0.1233, 0.1429)  phi = 0.6596   U = 0.9907
+       [0.1429, 0.1633)  phi = 0.6113   U = 0.9035
+       [0.1633, 0.1833)  phi = 0.5780   U = 0.7798
+       [0.1833, 0.2000)  phi = 0.5567   U = 0.5878
+       [0.2000, 0.2233)  phi = 0.5043   U = 0.7472
+       [0.2233, 0.2433)  phi = 0.4957   U = 0.5846
+       [0.2433, 0.2633)  phi = 0.4433   U = 0.5454
+       [0.2633, 0.2857)  phi = 0.3887   U = 0.5786
+       [0.2857, 0.3033)  phi = 0.3340   U = 0.4662
+       [0.3033, 0.3233)  phi = 0.3340   U = 0.5397
+       [0.3233, 0.3333)  phi = 0.3319   U = 0.2748
+       pair marks: psi[0,0]=0.336, psi[0,1]=0.334, psi[0,2]=0.328, psi[0,3]=0.279, psi[0,4]=0.246, psi[0,5]=0.225, psi[0,6]=0.172, psi[0,7]=0.164, psi[0,8]=0.111, psi[0,9]=0.057, psi[1,1]=0.332, psi[1,2]=0.326, psi[1,3]=0.277, psi[1,4]=0.244, psi[1,5]=0.223, psi[1,6]=0.170, psi[1,7]=0.162, psi[1,8]=0.109, psi[1,9]=0.055, psi[2,2]=0.319, psi[2,3]=0.271, psi[2,4]=0.238, psi[2,5]=0.216, psi[2,6]=0.164, psi[2,7]=0.155, psi[2,8]=0.103, psi[3,3]=0.223, psi[3,4]=0.189, psi[3,5]=0.168, psi[3,6]=0.116, psi[3,7]=0.107, psi[4,4]=0.156, psi[4,5]=0.135
+
+  [PUB] alpha0 = 1/12, every switched pattern at level 3/5 (K = 3.3333):  C = 1.15724
+  [PUB] alpha0 = 1/12, every switched pattern at level 4/7 (K = 3.5000):  C = 1.10522
+  [PUB] alpha0 = 1/12, every switched pattern at level 1/2 (K = 4.0000):  C = 0.95602
+  [ML] alpha0 = 1/12, every switched pattern at level 3/5 (K = 3.3333):  C = 1.16639
+  [ML] alpha0 = 1/12, every switched pattern at level 4/7 (K = 3.5000):  C = 1.11451
+  [ML] alpha0 = 1/12, every switched pattern at level 1/2 (K = 4.0000):  C = 0.96565
+
+======================================================================================
+C. The explicit weight W_tw of verify_twin_enclosure.py (floating point)
+======================================================================================
+  [PUB] Lambda(W_tw) = 1.13498 = root 6.7375 - marks 5.3135 + pairs 0.7722 - switched 1.0611 ;  programme on these bands: 1.13498
+  [ML] Lambda(W_tw) = 1.14420 = root 6.7375 - marks 5.3043 + pairs 0.7722 - switched 1.0611 ;  programme on these bands: 1.14420
+
+======================================================================================
+D. p in (x, x + x^theta], p + 2 = P_2: programme at level theta - 1/2 (units (C_2/2) x^theta/log^2 x)
+======================================================================================
+  theta = 0.9720  lambda = 0.4720  K = 8.4746  c_sw = 0.0700  patterns  14166   C_short = +0.1243   1.9s
+  theta = 0.9700  lambda = 0.4700  K = 8.5106  c_sw = 0.0750  patterns  14405   C_short = +0.0617   2.1s
+  theta = 0.9690  lambda = 0.4690  K = 8.5288  c_sw = 0.0775  patterns  14405   C_short = +0.0299   1.7s
+  theta = 0.9680  lambda = 0.4680  K = 8.5470  c_sw = 0.0800  patterns  14186   C_short = -0.0021   2.3s
+  theta = 0.9650  lambda = 0.4650  K = 8.6022  c_sw = 0.0875  patterns  14876   C_short = -0.0999   2.9s
+
+literature (twin constant): 1.05 Wu 2004... see the paper; published 1.104 (Wu), 1.123, 1.13 (Cai); preprint 1.2759 (R. Li)
+total time 68.5s

@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.aux
+*.out
+*.toc
+*.synctex.gz
+paper14_twin_chen_draft.log
+

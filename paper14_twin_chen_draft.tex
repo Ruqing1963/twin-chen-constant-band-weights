@@ -1,0 +1,681 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,enumitem,booktabs,graphicx,placeins}
+\usepackage[colorlinks,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newtheorem{computation}[theorem]{Numerical statement}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cI}{\mathcal{I}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\tw}{\mathrm{tw}}
+\numberwithin{equation}{section}
+
+\title{The constant in Chen's theorem for twin primes\\ and $p+2=P_2$ in short intervals\\ via band-weight linear programming}
+\author{Ruqing Chen\thanks{Independent Researcher, Montreal, Quebec, Canada. \texttt{ruqing@hotmail.com}.
+Scripts, logs and figures (\texttt{twin\_chen\_lp.py}, \texttt{verify\_twin\_enclosure.py}) are at
+\url{https://github.com/Ruqing1963/twin-chen-constant-band-weights}.}}
+\date{Draft of 24 December 2026 --- not refereed. Theorems~\ref{thm:const} and~\ref{thm:short} rest on the
+weighted inequality of Theorem~\ref{thm:main}, on the mean value theorems of Section~\ref{sec:input}, which are
+quoted from the literature and not re-derived, and on the computer-assisted enclosure of
+Proposition~\ref{prop:encl}. Proposition~\ref{prop:L} is conditional. The other decimal values are
+floating-point output.}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $\pi_{1,2}(x)$ be the number of primes $p\le x$ such that $p+2$ has at most two prime factors, and
+$C_2=2\prod_{p>2}(1-(p-1)^{-2})$. The published lower bounds $\pi_{1,2}(x)\ge C\,C_2x/\log^2x$ have $C=1.104$
+(Wu, 2004) and $C=1.13$ (Cai, 2008). We use sieve weights that are constant on bands of the logarithmic sizes of
+the prime factors of $p+2$, with single and pair marks. The lower bound is a concave piecewise linear function of
+the weight, so that the best weight solves a linear programme. The arithmetic input is the linear sieve with
+well-factorable weights and published level-of-distribution results for the fixed residue class $-2$: the
+theorem of Bombieri, Friedlander and Iwaniec, that of Fouvry and Grupp, and, in the switching step, the
+level function $\theta(\nu)$ for convolutions with a factor of size $x^{\nu}$ (Fouvry; Fouvry and Grupp; in the
+form given by Wu). The new point in the
+switching step is that $x^{\nu}$ may be the size of any sub-product of the prime factors, so that most
+switched sums have a level between $0.58$ and $0.6$. For an explicit rational weight on twelve bands the
+functional is enclosed in $[1.1335,1.1364]$ by an independent computation with guaranteed error bounds; hence
+$\pi_{1,2}(x)\ge1.133\,C_2x/\log^2x$ for large $x$. For primes in short intervals the same method, with the
+Bombieri--Vinogradov theorem in short intervals and a mean value theorem of Wu, shows that $(x,x+x^{0.969}]$
+contains $\gg x^{0.969}/\log^2x$ primes $p$ with $p+2=P_2$; the exponent of Wu (1994) is $0.973$. Larger levels
+for moduli with a prescribed prime factor change the constant by less than $0.01$; we explain why, and why
+the method does not go beyond $1.16$.
+\end{abstract}
+
+\section{Introduction}
+
+\subsection{The problems}
+Throughout, $x$ is large, $p,p',q,r,\ell$ denote primes, $\cL=\log x$, $P_2$ is an integer with at most two
+prime factors, and
+\[
+ C_2=2\prod_{\ell>2}\Bigl(1-\frac1{(\ell-1)^2}\Bigr),\qquad \pi_{1,2}(x)=\#\{p\le x:\ p+2=P_2\}.
+\]
+Chen \cite{Chen73} proved $\pi_{1,2}(x)\ge0.335\,C_2x/\cL^2$. Table~\ref{tab:hist} and Figure~\ref{fig:hist}
+list the constants that followed.
+
+\begin{table}[!ht]\centering\small\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{lll@{\qquad}lll}\toprule
+$C$ & author & reference & $C$ & author & reference\\\midrule
+$0.335$ & Chen & \cite{Chen73} & $1.05$ & Wu & \cite{Wu90}\\
+$0.3445$ & Halberstam & \cite{Hal75} & $1.0974$ & Cai & \cite{Cai02}\\
+$0.3772$, $0.405$ & Chen & \cite{Chen78a,Chen78b} & $1.104$ & Wu & \cite{Wu04}\\
+$0.71$ & Fouvry and Grupp & \cite{FG} & $1.123$ & Cai & \cite{Cai08}\\
+$1.015$ & Liu & \cite{Liu90} & $1.13$ & Cai & \cite{Cai08b}\\\bottomrule
+\end{tabular}
+\caption{Constants $C$ in $\pi_{1,2}(x)\ge C\,C_2x/\log^2x$ in the published literature, in the order given in
+\cite{LL,RLi2}; we have not consulted all of the original papers. Note: the preprint \cite{RLi2} states
+$C=1.2759$, with Chen's double sieve and further level-of-distribution results; it is not published in a
+journal and is not used or examined here.}\label{tab:hist}
+\end{table}
+
+\begin{figure}[!ht]\centering
+\includegraphics[width=0.98\textwidth]{fig1_twin_constant_history.pdf}
+\caption{Left: the constants of Table~\ref{tab:hist}; the hollow point is the preprint value of the note to
+the table. Right: the last three published constants and the enclosures of
+Proposition~\ref{prop:encl} (red bars end at the proved lower bounds; the hatched bar is conditional on
+Hypothesis~\ref{hyp:L}).}\label{fig:hist}
+\end{figure}
+
+The second problem is the same question for $x<p\le x+x^{\theta}$. Wu \cite{Wu93,Wu94} proved that the number of
+these primes with $p+2=P_2$ is $\gg x^{\theta}/\cL^2$ for $\theta=0.974$ and then for $\theta=0.973$, and Salerno
+and Vitolo \cite{SV} for $\theta=0.9729$. For the binary Goldbach form $N=p+P_2$ with both summands near $N/2$
+the exponents $0.972$, $0.971$ and $0.97$ are in the literature \cite{CaiLu,Wu04,Cai08}, and the companion
+manuscript \cite{P13} gives $0.969$; the proofs of these apply to both forms, but we have not found the twin
+form stated in print with an exponent below $0.9729$.
+
+\subsection{Band weights and the functional}
+Fix $\alpha_0\in[\frac1{13},\frac1{10}]$ and band edges
+\[
+ \alpha_0=e_0<e_1<\dots<e_M=\tfrac13<e_{M+1}<\dots<e_B=1 .
+\]
+The bands $[e_i,e_{i+1})$ with $i<M$ are \emph{marked}. For an integer $n$ without prime factor below
+$x^{\alpha_0}$ let $n_i$ be the number of its distinct prime factors in $[x^{e_i},x^{e_{i+1}})$. A \emph{band
+weight} is
+\begin{equation}\label{eq:W}
+ W(n)=1-\sum_{i<M}\varphi_i\,n_i+\sum_{i<j<M}\psi_{ij}\,n_in_j+\sum_{i<M}\psi_{ii}\binom{n_i}{2},\qquad \varphi_i,\psi_{ij}\ge0,
+\end{equation}
+where $\psi_{ij}$ ($i\le j$) may be non-zero only if
+\begin{equation}\label{eq:pairsupp}
+ 2e_{j+1}\le\tfrac47\qquad\text{and}\qquad e_{j+1}+2e_{i+1}\le\tfrac47 .
+\end{equation}
+A \emph{pattern} $P$ is a multiset of bands of cardinality $|P|\ge2$; a squarefree $n$ has pattern $P$ if $P$
+is the multiset of the bands of its prime factors. The weight is constant on patterns, with value $W_P$. The
+\emph{mass} of $P$ is
+\begin{equation}\label{eq:mass}
+ \mu_P=\frac1{\prod_in_i(P)!}\int_{t_j\in\text{bands of }P,\ \sum t_j=1}\frac{dt_1\cdots dt_{k-1}}{t_1\cdots t_k},\qquad k=|P| .
+\end{equation}
+
+\begin{definition}[level data]\label{def:data}
+\textup{(a)} For $\alpha_0\le t\le\frac13$ put
+\[
+ \vartheta_1(t)=\begin{cases}\frac47,& t\le\frac27,\\[1mm] 2-5t,&\frac27\le t\le\frac{29}{100},\\[1mm] \frac{11}{20},&\frac{29}{100}\le t\le\frac13 .\end{cases}
+\]
+\textup{(b)} For $0<\nu<1$ let $\theta(\nu)$ be the function
+\[
+\begin{array}{c|ccccccc}
+ \nu\in & (0,\frac1{15}] & [\frac1{15},\frac1{10}] & [\frac1{10},\frac3{14}] & [\frac3{14},\frac14] & [\frac14,\frac27] & [\frac27,\frac25] & [\frac25,\frac12]\\[1mm]\hline
+ \rule{0pt}{4mm}\theta(\nu) & \frac{6-5\nu}{10} & \frac12+\nu & \frac{5-2\nu}{8} & \frac{3+2\nu}{6} & \frac{2-\nu}{3} & \frac{2+\nu}{4} & 1-\nu
+\end{array}
+\]
+and $\theta(\nu)=\frac12$ for $\nu\ge\frac12$. It is continuous, with values in $[\frac12,\frac35]$, and
+$\theta(\nu)\ge\frac47$ for $\nu\le\frac37$ \textup{(}Figure~\textup{\ref{fig:levels})}.\\
+\textup{(c)} Let $P$ be a pattern. For a sub-multiset $S$ of $P$ with $S\ne\emptyset$, $S\ne P$, let $I_S$ be the
+set of the values of $\sum_{j\in S}t_j$ over all $(t_j)_{j\in P}$ with $t_j$ in the closure of the band $j$ and
+$\sum_{j\in P}t_j=1$; it is an interval or empty. The \emph{level of} $P$ is
+\[
+ \vartheta_P=\max\Bigl(\tfrac12,\ \max_{S:\ I_S\ne\emptyset}\ \min_{\nu\in I_S}\theta(\nu)\Bigr).
+\]
+\end{definition}
+
+Let $A_\pm$ be the functions of the linear sieve in the normalisation $A_+(s)=sF(s)/(2e^{\gamma})$,
+$A_-(s)=sf(s)/(2e^{\gamma})$, so that $A_+=1$ on $[1,3]$, $A_-=0$ on $[0,2]$ and $A_\pm'(s)=A_\mp(s-1)/(s-1)$.
+Define
+\begin{align}
+ U_i&=\int_{e_i}^{e_{i+1}}\frac{2A_+((\vartheta_1(t)-t)/\alpha_0)}{\vartheta_1(t)-t}\,\frac{dt}t,\qquad
+ P_{ij}=\iint\frac{2A_-((\frac47-u-v)/\alpha_0)}{\frac47-u-v}\,\frac{du\,dv}{uv},\notag\\
+ \Lambda_{\tw}(\varphi,\psi)&=\frac{2A_-(\frac4{7\alpha_0})}{4/7}-\sum_{i<M}\varphi_iU_i+\sum_{i\le j}\psi_{ij}P_{ij}
+ -\sum_{|P|\ge3}\frac2{\vartheta_P}\,\mu_P\,[W_P]_+ ,\label{eq:Lambda}
+\end{align}
+where $P_{ij}$ is taken over the box of the bands $i,j$ (with $u<v$ if $i=j$). Note that
+$\vartheta_1(t)-t\ge\frac{13}{60}>2\alpha_0$ on the marked bands.
+
+\subsection{Results}
+
+\begin{theorem}[weighted inequality]\label{thm:main}
+Let $(\varphi,\psi)$ be a band weight and $\varepsilon>0$. Then for all large $x$
+\[
+ \pi_{1,2}(x)\ \ge\ \bigl(\Lambda_{\tw}(\varphi,\psi)-\varepsilon\bigr)\frac{C_2\,x}{\log^2x}.
+\]
+The functional $\Lambda_{\tw}$ is concave and piecewise linear in $(\varphi,\psi)$; hence its supremum
+$C_{\tw}$ over the band weights with given bands is the value of a linear programme. The proof uses the linear
+sieve with well-factorable weights \textup{(Lemma~\ref{lem:sieve})} and the mean value theorems of
+Lemmas~\textup{\ref{lem:bfi}}, \textup{\ref{lem:fg}} and \textup{\ref{lem:fw}}.
+\end{theorem}
+
+\begin{theorem}[the constant]\label{thm:const}
+For all sufficiently large $x$,
+\[
+ \pi_{1,2}(x)\ \ge\ 1.133\,\frac{C_2\,x}{\log^2x}.
+\]
+\end{theorem}
+
+\begin{proof}
+For the weight $W_{\tw}$ of Table~\ref{tab:weight}, $\Lambda_{\tw}(W_{\tw})\ge1.133573$ by
+Proposition~\ref{prop:encl}. Apply Theorem~\ref{thm:main} with $\varepsilon=5\cdot10^{-4}$.
+\end{proof}
+
+The published constants are $1.104$ \cite{Wu04} and $1.13$ \cite{Cai08b}. The gain over $1.13$ is $0.003$,
+which is small; its source is discussed in Section~\ref{sec:limits}. The result is ineffective.
+
+\begin{theorem}[short intervals]\label{thm:short}
+For all sufficiently large $x$,
+\[
+ \#\{x<p\le x+x^{0.969}:\ p+2=P_2\}\ \ge\ 0.009\,\frac{C_2\,x^{0.969}}{\log^2x}.
+\]
+\end{theorem}
+
+The proof (Section~\ref{sec:short}) is that of \cite[Theorem~1.2]{P13} with $N-p$ replaced by $p+2$; the
+functional and the weight are the same, and the enclosure is recomputed here.
+
+The third statement concerns the levels of distribution beyond $\frac47$ for the residue class $-2$ that are
+due to Maynard \cite{May} and Lichtman \cite{Li1}. For a single mark the modulus is $pd$ with $p=x^{t}$ and $d$
+free of prime factors $\ge x^{\alpha_0}$, and by \cite[Corollary~3.8]{Li1} such moduli admit the factorisations
+required in Maynard's theorem up to the level
+\begin{equation}\label{eq:thL}
+ \vartheta_L(t)=\max\bigl(\vartheta_1(t),\ \vartheta^\ast(t)\bigr),\qquad
+ \vartheta^\ast(t)=\begin{cases}\max\bigl(\frac{3-\alpha_0}5,\ \frac{1+t}2\cdot\mathbf 1_{t\ge1/7}\bigr),& t\le\frac15,\ \alpha_0\le\frac1{12},\\[1mm]
+ \frac{2-t}3,&\frac15<t\le\frac27,\\[1mm] 0,&\text{otherwise.}\end{cases}
+\end{equation}
+We have not re-derived the passage from that corollary to the remainder term of the sieve, and state it as a
+hypothesis.
+
+\begin{hypothesis}[L]\label{hyp:L}
+The estimate \eqref{eq:R2} of Section~\textup{\ref{sec:proof}} holds with $\vartheta_1$ replaced by $\vartheta_L$.
+\end{hypothesis}
+
+\begin{proposition}[conditional]\label{prop:L}
+Assume Hypothesis~\textup{\ref{hyp:L}}. Then $\pi_{1,2}(x)\ge1.142\,C_2x/\log^2x$ for all large $x$.
+\end{proposition}
+
+\begin{proof}
+Under the hypothesis Theorem~\ref{thm:main} holds with $U_i$ computed from $\vartheta_L$ (Section~\ref{sec:proof}),
+and the corresponding functional is at least $1.142793$ at $W_{\tw}$ by Proposition~\ref{prop:encl}.
+\end{proof}
+
+\begin{computation}[floating point, not certified]\label{num:lp}
+With bands of width $0.02$ below $x^{1/3}$ and unmarked bands with edges
+$0.36,0.38,\dots,0.5,0.55,0.6,0.7,1$:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
+\item $C_{\tw}\approx1.0944$, $1.1262$, $1.1354$, $1.1184$ for $\alpha_0=\frac1{10},\frac1{11},\frac1{12},\frac1{13}$;
+without pair marks the values are $1.0583$, $0.9985$, $0.8890$, $0.7417$.
+\item With $\vartheta_L$ in place of $\vartheta_1$: $1.1193$, $1.1415$, $1.1447$, $1.1234$.
+\item If every switched pattern is given the level $\frac35$, $\frac47$ or $\frac12$ instead of $\vartheta_P$, the
+value at $\alpha_0=\frac1{12}$ is $1.1572$, $1.1052$ or $0.9560$.
+\item In short intervals, in the normalisation of Theorem~\ref{thm:mainshort}, the values of $C_{\mathrm{short}}(\theta)$ at $\theta=0.970$, $0.969$, $0.968$, $0.965$ are $0.062$, $0.030$, $-0.002$, $-0.100$.
+
+\end{enumerate}
+\end{computation}
+
+\section{Arithmetic input}\label{sec:input}
+
+Let $\cA=\{p+2:\ p\le x\}$, $X_0=\pi(x)$, and for odd squarefree $d$
+\[
+ \cA_d=\{n\in\cA:\ d\mid n\},\qquad r_d=|\cA_d|-\frac{X_0}{\varphi(d)}=\pi(x;d,-2)-\frac{\pi(x)}{\varphi(d)} .
+\]
+For $w\ge2$ let $P(w)=\prod_{2<\ell<w}\ell$, let $S(\cB,w)$ be the number of terms of a sequence $\cB$ coprime to
+$P(w)$, and
+\begin{equation}\label{eq:V}
+ V(w)=\prod_{2<\ell<w}\Bigl(1-\frac1{\ell-1}\Bigr)=\prod_{2<\ell<w}\Bigl(1-\frac1{(\ell-1)^2}\Bigr)\cdot2\prod_{\ell<w}\Bigl(1-\frac1\ell\Bigr)
+ =\frac{C_2e^{-\gamma}}{\log w}\Bigl(1+O\Bigl(\frac1{\log w}\Bigr)\Bigr).
+\end{equation}
+A function $\lambda$ is \emph{well-factorable of level} $Q$ if $|\lambda|\le1$, $\lambda(q)=0$ for $q>Q$, and for
+every $Q_1,Q_2\ge1$ with $Q_1Q_2=Q$ there are $\gamma_1,\gamma_2$ with $|\gamma_i|\le1$, $\gamma_i(q)=0$ for
+$q>Q_i$, and $\lambda=\gamma_1\ast\gamma_2$.
+
+\begin{lemma}[linear sieve, Iwaniec \cite{Iw80,Iw80b}]\label{lem:sieve}
+Let $\cB$ be a finite sequence of odd positive integers, $X>0$, $R_d=|\cB_d|-X/\varphi(d)$ for odd squarefree $d$.
+Let $0<\eta<\frac18$, $D\ge2$, $2\le w\le D^{1/2}$ and $s=\log D/\log w$. There are well-factorable functions
+$\lambda^\pm_l$ of level $D$, $l\le L_\eta=\exp(8\eta^{-3})$, such that
+\begin{align*}
+ S(\cB,w)&\le XV(w)\{F(s)+E\}+\sum_{l\le L_\eta}\ \sum_{d\mid P(w)}\lambda^+_l(d)R_d,\\
+ S(\cB,w)&\ge XV(w)\{f(s)-E\}-\sum_{l\le L_\eta}\ \sum_{d\mid P(w)}\lambda^-_l(d)R_d,
+\end{align*}
+where $E\ll\eta+\eta^{-8}(\log D)^{-1/3}$, uniformly.
+\end{lemma}
+
+By \eqref{eq:V}, if $X=\xi x/\cL$, $w=x^{\beta}$ and $D=x^{\beta s}$, then
+\begin{equation}\label{eq:convert}
+ XV(w)F(s)=(1+o(1))\,\xi\,\frac{2A_+(s)}{\beta s}\cdot\frac{C_2x}{\cL^2},\qquad
+ XV(w)f(s)=(1+o(1))\,\xi\,\frac{2A_-(s)}{\beta s}\cdot\frac{C_2x}{\cL^2}.
+\end{equation}
+
+\begin{lemma}[Bombieri, Friedlander, Iwaniec {\cite[Theorem~10]{BFI}}]\label{lem:bfi}
+Let $a\ne0$ be fixed, $A,\varepsilon>0$, and $\lambda$ well-factorable of level $Q\le x^{4/7-\varepsilon}$. Then
+\[
+ \sum_{(q,a)=1}\lambda(q)\Bigl(\pi(x;q,a)-\frac{\pi(x)}{\varphi(q)}\Bigr)\ll_{a,A,\varepsilon}\frac x{\log^Ax}.
+\]
+\end{lemma}
+
+\begin{lemma}[Fouvry and Grupp {\cite[Theorem~2]{FG}}]\label{lem:fg}
+Let $a\ne0$ be fixed, $A,\varepsilon>0$, $\lambda$ well-factorable of level $Q_1$, and $\xi$ a function with
+$|\xi(q)|\le\log x$ and $\xi(q)=0$ for $q>Q_2$. Then
+\[
+ \sum_{(q_1q_2,a)=1}\lambda(q_1)\xi(q_2)\Bigl(\pi(x;q_1q_2,a)-\frac{\pi(x)}{\varphi(q_1q_2)}\Bigr)\ll_{a,A,\varepsilon}\frac x{\log^Ax}
+\]
+in each of the following cases: \textup{(C.1)} $Q_2\le Q_1$ and $Q_1Q_2\le x^{4/7-\varepsilon}$; \textup{(C.2)}
+$Q_2\ge Q_1$ and $Q_1Q_2^6\le x^{2-\varepsilon}$; \textup{(C.3)} $\xi$ is the von Mangoldt function restricted to
+an interval, $Q_1Q_2\le x^{11/20-\varepsilon}$ and $Q_2\le x^{1/3-\varepsilon}$.
+\end{lemma}
+
+\begin{lemma}[Fouvry \cite{Fo84}, Fouvry and Grupp \cite{FG}; in the form of {\cite[Lemma~2.5]{Wu04}}]\label{lem:fw}
+Let $a\ne0$ be fixed, $A,\varepsilon>0$, $M,N\ge1$, $X=MN$, $N=X^{\nu}$ with $\varepsilon\le\nu\le1-\varepsilon$.
+Let $\alpha$ be supported on $[M,2M]$ and $\beta$ on $[N,2N]$, with $|\alpha|,|\beta|\le1$, and suppose that
+$\beta(n)=0$ if $n$ has a prime factor below $\exp((\log\log n)^2)$ and that $\beta$ satisfies the
+Siegel--Walfisz condition: for all $d,k\ge1$, $(k,n_0)=1$ and $B>0$,
+\begin{equation}\label{eq:SW}
+ \sum_{\substack{n\equiv n_0\ (k)\\(n,d)=1}}\beta(n)=\frac1{\varphi(k)}\sum_{(n,dk)=1}\beta(n)+O_B\bigl(N\tau(d)(\log2N)^{-B}\bigr).
+\end{equation}
+Then for every well-factorable $\lambda$ of level $Q\le X^{\theta(\nu)-\varepsilon}$
+\[
+ \sum_{(q,a)=1}\lambda(q)\Bigl(\sum_{mn\equiv a\ (q)}\alpha(m)\beta(n)-\frac1{\varphi(q)}\sum_{(mn,q)=1}\alpha(m)\beta(n)\Bigr)\ll_{a,A,\varepsilon}\frac X{\log^AX},
+\]
+with $\theta$ as in Definition~\textup{\ref{def:data}(b)}.
+\end{lemma}
+
+We use Lemmas~\ref{lem:fg} and~\ref{lem:fw} as they are quoted in \cite[Lemmas~3.4 and~3.6]{LL}, where they are
+applied to the same sequence $p+2$; we have not re-derived them. In \cite{LL} the factor $\beta$ of
+Lemma~\ref{lem:fw} is a single prime variable. The next two lemmas are the elementary facts that allow more
+general factors.
+
+\begin{lemma}\label{lem:swband}
+Let $S$ be a multiset of bands, $r=|S|$, and let $\beta$ be the indicator function of the squarefree integers
+$b\in[N_1,N_2)$ with pattern $S$, where $N\le N_1<N_2\le2N$ and $N\ge x^{\alpha_0}$. Then $\beta$ satisfies
+\eqref{eq:SW}, and $\beta(b)=0$ if $b$ has a prime factor below $x^{\alpha_0}$.
+\end{lemma}
+
+\begin{proof}
+Write $b=\ell_1\cdots\ell_r$ with $\ell_1<\dots<\ell_r$. For fixed $\ell_1,\dots,\ell_{r-1}$ the conditions on
+$\ell_r$ are that it lies in an interval $J$ (the intersection of its band, of $(\ell_{r-1},\infty)$ and of
+$[N_1/m,N_2/m)$, $m=\ell_1\cdots\ell_{r-1}$), that $\ell_r\equiv n_0\overline m\ (k)$ and $\ell_r\nmid d$. Since
+$\ell_r\ge N^{1/r}$ and $r\le1/\alpha_0$, the Siegel--Walfisz theorem gives the number of such primes as
+$|J\cap\{\text{primes}\}|/\varphi(k)+O(N/(m\log^{B+1}N))$ for $k\le\log^{2B}N$, up to at most $\omega(d)$ primes
+dividing $d$; for $k>\log^{2B}N$ both sides of \eqref{eq:SW} are $O(N/k+1)$ trivially. Summation over
+$m\le2N$ gives \eqref{eq:SW}, the terms with $(m,dk)>1$ being treated in the same way.
+\end{proof}
+
+\begin{lemma}\label{lem:wf}
+Let $\lambda$ be well-factorable of level $Q\ge1$, supported on integers free of prime factors $\ge w$, and let
+$P_1\le P_2$ with $w\le P_1$. Let $\cI_1\subset[w,P_1]$ and $\cI_2\subset[w,P_2]$ be sets of primes, and
+$D=QP_1P_2$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
+\item If $P_2^2\le D'$, where $D'=QP_2$, then $d\mapsto\sum_{d=pq,\ p\in\cI_2}\lambda(q)$ is well-factorable of level $D'$.
+\item If $P_2^2\le D$ and $P_2P_1^2\le D$, then $d\mapsto\sum_{d=p_1p_2q,\ p_1\in\cI_1,\ p_2\in\cI_2,\ p_1<p_2}\lambda(q)$
+is well-factorable of level $D$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The representations $d=pq$ and $d=p_1p_2q$ are unique, because $p,p_1,p_2\ge w$ exceed the prime factors of
+$q$; so both functions are bounded by $1$ and vanish beyond their level. (ii) Let $D=D_1D_2$ with
+$D_1\ge D_2\ge1$. Then $D_1\ge D^{1/2}\ge P_2$. If $D_2\ge P_1$, then $(D_1/P_2)(D_2/P_1)=Q$ is a factorisation
+with factors $\ge1$; write $\lambda=\gamma_1\ast\gamma_2$ accordingly and attach $p_2$ to $\gamma_1$ and $p_1$ to
+$\gamma_2$. If $D_2<P_1$, then $D_1=D/D_2>D/P_1\ge P_1P_2$, and $(D_1/(P_1P_2))\,D_2=Q$; attach $p_1p_2$ to
+$\gamma_1$. The condition $p_1<p_2$ is kept in whichever factor carries both primes, or is a condition between
+the two factors when they are separated; in the second case we first split $\cI_1,\cI_2$ into $O(\log^{2}x)$
+pairs of sets separated by a point or contained in a common short interval $[y,y(1+\cL^{-A}))$, and the latter
+contribute negligibly to all sums below. The case $D_2\ge D_1$ is symmetric. (i) is the same argument with one
+prime.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+\subsection{The pointwise inequality}
+Let $H=C_2x/\cL^2$ and $z=x^{\alpha_0}$. Let $\cN$ be the set of the $n\in\cA$ with $(n,P(z))=1$, and extend $W$
+to $\cN$ by \eqref{eq:W}. Since $n\le x+2$ has at most $1/\alpha_0$ prime factors $\ge z$, $|W(n)|\le C_W$.
+Counting pairs $(n,p)$ and triples $(n,p_1,p_2)$ in two ways,
+\begin{equation}\label{eq:interchange}
+ \sum_{n\in\cN}W(n)=S(\cA,z)-\sum_{i<M}\varphi_i\!\!\sum_{p\text{ in band }i}\!\!S(\cA_p,z)
+ +\sum_{i\le j}\psi_{ij}\!\!\sum_{\substack{p_1\text{ in band }i,\ p_2\text{ in band }j\\ p_1<p_2}}\!\!S(\cA_{p_1p_2},z).
+\end{equation}
+Let $\cN^\ast$ be the set of the squarefree $n\in\cN$ with $n>x^{1-\delta}$, for a small fixed $\delta>0$. An
+$n\in\cN$ that is not squarefree is divisible by $\ell^2$ for some $\ell\ge z$, hence
+\begin{equation}\label{eq:exc}
+ \#(\cN\setminus\cN^\ast)\le x^{1-\delta}+\sum_{\ell\ge z}\Bigl(\frac{x+2}{\ell^2}+1\Bigr)\mathbf 1_{\ell\le2x^{1/2}}\ll x^{1-\min(\delta,\alpha_0)}=o(H).
+\end{equation}
+For $n\in\cN^\ast$ we claim
+\begin{equation}\label{eq:pointwise}
+ \mathbf 1[\omega(n)\le2]\ \ge\ W(n)-[W(n)]_+\,\mathbf 1[\omega(n)\ge3].
+\end{equation}
+If $\omega(n)\ge3$ the right side is $\le0$. If $n$ is prime then $n>x^{1-\delta}$ lies in no marked band and
+$W(n)=1$. If $n=rq$ with $r<q$ and both primes lie in marked bands, then $n<x^{2/3}$, which is excluded; so at
+most one prime is marked, no pair mark occurs, and $W(n)\le1$. Summing \eqref{eq:pointwise} over $\cN^\ast$,
+\begin{equation}\label{eq:sum}
+ \pi_{1,2}(x)\ \ge\ \sum_{n\in\cN}W(n)-C_W\,\#(\cN\setminus\cN^\ast)-\sum_{|P|\ge3}[W_P]_+\,T_P ,
+\end{equation}
+where $T_P$ is the number of squarefree $n\in\cN$, $n>x^{1-\delta}$, whose pattern with respect to the bands
+(defined with $x$) is $P$. It remains to prove, for every $\varepsilon>0$ and large $x$,
+\begin{align}
+ S(\cA,z)&\ge\Bigl(\frac{2A_-(\frac4{7\alpha_0})}{4/7}-\varepsilon\Bigr)H,\label{eq:L1}\\
+ \sum_{p\text{ in band }i}S(\cA_p,z)&\le(U_i+\varepsilon)H\qquad(i<M),\label{eq:L2}\\
+ \sum_{\substack{p_1\text{ in band }i,\ p_2\text{ in band }j\\ p_1<p_2}}S(\cA_{p_1p_2},z)&\ge(P_{ij}-\varepsilon)H\qquad(\psi_{ij}\ne0),\label{eq:L3}\\
+ T_P&\le\Bigl(\frac2{\vartheta_P}\,\mu_P+\varepsilon+O(\delta)\Bigr)H\qquad(|P|\ge3).\label{eq:L4}
+\end{align}
+Inserting \eqref{eq:interchange}, \eqref{eq:exc} and \eqref{eq:L1}--\eqref{eq:L4} in \eqref{eq:sum} gives the
+theorem, since the number of patterns is finite and $\delta$ is arbitrary. Concavity and piecewise linearity
+of $\Lambda_{\tw}$ follow from the convexity of $x\mapsto[x]_+$.
+
+\subsection{The sieve bounds \eqref{eq:L1}--\eqref{eq:L3}}
+\emph{Proof of \eqref{eq:L1}.} Lemma~\ref{lem:sieve} for $\cA$ with $X=X_0$, $w=z$, $D=x^{4/7-\varepsilon_1}$; the
+remainder is $\ll x\cL^{-A}$ by Lemma~\ref{lem:bfi} with $a=-2$, and \eqref{eq:convert} with $\beta=\alpha_0$
+gives the main term, since $A_-$ is continuous.
+
+\emph{Proof of \eqref{eq:L2}.} Split the band $i$ at the points $\frac27,\frac{29}{100}$ and then into
+intervals $[\tau,\tau+\eta_1)$. For $p\in\cI=[x^{\tau},x^{\tau+\eta_1})$ apply Lemma~\ref{lem:sieve} to $\cA_p$ with
+$X=X_0/(p-1)$, $w=z$ and the same level $D_\tau=x^{\vartheta_1(\tau+\eta_1)-\tau-\eta_1-\varepsilon_1}$ for all
+$p\in\cI$; here $D_\tau\ge z^2$. The sum of the remainders over $p\in\cI$ is
+\begin{equation}\label{eq:R2}
+ \sum_{l\le L_\eta}\ \sum_{p\in\cI}\ \sum_{d\mid P(z)}\lambda^+_l(d)\,r_{pd}\ \ll\ \frac x{\cL^A},
+ \qquad\lambda_l^+\text{ of level }x^{\vartheta_1(\tau+\eta_1)-\tau-\eta_1-\varepsilon_1}.
+\end{equation}
+Indeed, with $Q_1=D_\tau$, $Q_2=x^{\tau+\eta_1}$ and $\xi$ the indicator function of $\cI$, the three ranges of
+$\vartheta_1$ are the cases of Lemma~\ref{lem:fg}: for $\tau+\eta_1\le\frac27$ we have $Q_2\le Q_1$ and
+$Q_1Q_2\le x^{4/7-\varepsilon_1}$ (C.1); for $\frac27\le\tau<\tau+\eta_1\le\frac{29}{100}$ we have
+$Q_1=x^{2-6(\tau+\eta_1)-\varepsilon_1}\le Q_2$ and $Q_1Q_2^6\le x^{2-\varepsilon_1}$ (C.2); for
+$\frac{29}{100}\le\tau<\tau+\eta_1\le\frac13$ we have $Q_1Q_2\le x^{11/20-\varepsilon_1}$ and
+$Q_2\le x^{1/3}$ (C.3, with $\xi$ replaced by $\Lambda$ on $\cI$ and partial summation; at the end point
+$\frac13$ the band is shortened by $\varepsilon_1$, which changes $U_i$ by $O(\varepsilon_1)$). By
+\eqref{eq:convert} and Mertens' theorem the main terms add up to
+$\int_{\tau}^{\tau+\eta_1}2A_+((\vartheta_1(t)-t)/\alpha_0)/(\vartheta_1(t)-t)\,dt/t\cdot H$ up to a factor
+$1+O(\eta_1+\varepsilon_1+\eta)$, because $A_+(s)/s$ is continuous. Summation over the intervals gives $U_i$.
+
+Under Hypothesis~\ref{hyp:L} the same argument gives \eqref{eq:L2} with $U_i$ defined by $\vartheta_L$; this
+proves the claim made in the proof of Proposition~\ref{prop:L}.
+
+\emph{Proof of \eqref{eq:L3}.} Let $\psi_{ij}\ne0$ and split the box of the bands $i,j$ into boxes
+$\cI_1\times\cI_2$, $\cI_1=[x^{u},x^{u+\eta_1})$, $\cI_2=[x^{v},x^{v+\eta_1})$. Put
+$P_1=x^{u+\eta_1}$, $P_2=x^{v+\eta_1}$, $D=x^{4/7-\varepsilon_1}$, $Q=D/(P_1P_2)$. If $Q<z^2$ we use
+$S(\cA_{p_1p_2},z)\ge0$. Otherwise Lemma~\ref{lem:sieve} for $\cA_{p_1p_2}$ with $X=X_0/((p_1-1)(p_2-1))$, $w=z$
+and level $Q$ gives a remainder
+\[
+ \sum_{l\le L_\eta}\ \sum_{\substack{p_1\in\cI_1,\ p_2\in\cI_2\\ p_1<p_2}}\ \sum_{d\mid P(z)}\lambda_l^-(d)\,r_{p_1p_2d} .
+\]
+By \eqref{eq:pairsupp}, $P_2^2\le x^{2e_{j+1}}\le x^{4/7}$ and $P_2P_1^2\le x^{4/7}$; after shortening the
+bands by $\varepsilon_1$ these hold with $D$ in place of $x^{4/7}$, and by Lemma~\ref{lem:wf}(ii) the weight
+attached to the modulus $p_1p_2d$ is well-factorable of level $D$. Lemma~\ref{lem:bfi} bounds the remainder by
+$x\cL^{-A}$. The main terms give $P_{ij}$ as before; here $A_-((\frac47-u-v)/\alpha_0)=0$ exactly when $Q<z^2$
+up to $O(\eta_1+\varepsilon_1)$.
+
+\subsection{Switching with sub-products: proof of \eqref{eq:L4}}\label{sec:switch}
+Let $P$ be a pattern with $|P|\ge3$. If $\vartheta_P=\frac12$ let $S$ consist of one copy of the largest band;
+otherwise let $S$ be a sub-multiset at which the maximum in Definition~\ref{def:data}(c) is attained. Let
+$c_S=\prod_i\binom{n_i(P)}{n_i(S)}$. A squarefree $n$ with pattern $P$ has exactly $c_S$ representations
+$n=mb$ with $b$ of pattern $S$ and $m$ of pattern $P\setminus S$, and $n\in\cA$ means that $n-2$ is a prime
+$\le x$. Hence
+\begin{equation}\label{eq:sw1}
+ c_S\,T_P\le\#\{(m,b):\ b\text{ of pattern }S,\ m\text{ of pattern }P\setminus S,\ x^{1-\delta}<mb\le x+2,\ mb-2\text{ prime}\}.
+\end{equation}
+Let $\Delta=1+\cL^{-B_0}$ and cover the pairs $(m,b)$ by the boxes $m\in[M_1,\Delta M_1)$, $b\in[N_1,\Delta N_1)$
+with $M_1,N_1$ powers of $\Delta$; there are $\ll\cL^{2B_0+2}$ boxes. The boxes that meet both $mb\le x+2$ and
+$mb>x+2$, or both sides of $x^{1-\delta}$, contain $\ll x\cL^{-B_0+1}$ pairs. Let $\cB$ be the sequence of the
+numbers $mb-2$ over the remaining boxes, $|\cB|=X$. For one box, with $M=M_1$, $N=N_1$, $X_1=MN\in(x^{1-\delta},x+2]$
+and $\nu=\log N/\log X_1$, the functions $\alpha=\mathbf 1[m\text{ of pattern }P\setminus S,\ m\in[M_1,\Delta M_1)]$
+and $\beta=\mathbf 1[b\text{ of pattern }S,\ b\in[N_1,\Delta N_1)]$ satisfy the hypotheses of Lemma~\ref{lem:fw}
+by Lemma~\ref{lem:swband}. The exponents of the prime factors of $mb$, measured in $\log X_1$, lie within
+$O(\delta)$ of the bands and add up to $1$, so $\nu$ lies within $O(\delta)$ of $I_S$, and by the continuity of
+$\theta$
+\[
+ \theta(\nu)\ \ge\ \min_{I_S}\theta-O(\delta)=\vartheta_P-O(\delta)
+\]
+(if $\vartheta_P=\frac12$ this is trivial). Let $D=x^{\vartheta_P-\delta_1}$ with $\delta_1=C\delta+\varepsilon_1$.
+Every well-factorable $\lambda$ of level $D$ has level at most $X_1^{\theta(\nu)-\varepsilon_1}$ for every box,
+and for odd $d$ the condition $d\mid mb-2$ is $mb\equiv2\ (d)$, which implies $(mb,d)=1$. Hence by
+Lemma~\ref{lem:fw} with $a=2$, summed over the boxes,
+\[
+ \sum_{d}\lambda(d)\Bigl(|\cB_d|-\frac X{\varphi(d)}\Bigr)\ll\cL^{2B_0+2}\frac x{\cL^{A}}+\sum_{d\le D}\frac1{\varphi(d)}\#\{(m,b):(mb,d)>1\}
+ \ll\frac x{\cL^{3}},
+\]
+because a common factor of $mb$ and $d$ is a prime $\ge z$. A prime term of $\cB$ is coprime to $P(w)$ or
+smaller than $w$; Lemma~\ref{lem:sieve} with $w=D^{1/2}$, $s=2$, $F(2)=e^{\gamma}$ and \eqref{eq:V} give
+\begin{equation}\label{eq:sw3}
+ c_S\,T_P\le X\cdot\frac{C_2e^{-\gamma}}{\frac12(\vartheta_P-\delta_1)\cL}\,(e^{\gamma}+E+o(1))+O\Bigl(\frac x{\cL^{B_0-1}}\Bigr)
+ =\Bigl(\frac2{\vartheta_P}+O(\delta_1+\eta)\Bigr)\frac{C_2X}{\cL}+o(H).
+\end{equation}
+Finally $X\le c_S\cdot\#\{n\le x+2\text{ squarefree with pattern }P\}=c_S(\mu_P+o(1))x/\cL$, by the prime number
+theorem and Mertens' theorem \cite[Lemma~3.5]{P12}. This gives \eqref{eq:L4}. \qed
+
+\begin{remark}
+With $S$ restricted to one prime factor this is the switching of \cite{Wu04,LL}. For a pattern with three or
+more prime factors the sums of two or more exponents give further values of $\nu$, and
+$\theta(\nu)\ge0.58$ for $\nu\in[0.08,0.18]\cup[0.32,0.42]$, with the value $\frac35$
+at $\nu=\frac1{10}$ and $\nu=\frac25$. For the weight of Table~\ref{tab:weight}, $91\%$ of the switched mass has
+$\vartheta_P\ge0.58$ (Section~\ref{sec:num}).
+\end{remark}
+
+\section{Short intervals: proof of Theorem~\ref{thm:short}}\label{sec:short}
+
+Let $\frac35<\theta\le1$, $\lambda=\theta-\frac12$, $h=x^{\theta}$, $\cI$ the set of primes in $(x,x+h]$,
+$X_0=|\cI|=(1+o(1))h/\cL$ \cite{Huxley}, $\cA=\{p+2:p\in\cI\}$. Fix $\alpha_0<\frac14$ and band edges
+$\alpha_0=e_0<\dots<e_M<e_{M+1}=1$ with $e_M<\lambda$, a band weight \eqref{eq:W} with pair marks only if
+$e_{i+1}+e_{j+1}\le\frac12$, and put $c_{\mathrm{sw}}=(5-5\theta)/2$. The weight is \emph{admissible} if
+$W_P\le0$ for every pattern $P$, $|P|\ge3$, whose largest band $[e,e')$ has $e\le c_{\mathrm{sw}}$. Let
+\begin{equation}\label{eq:Lshort}
+ \Lambda_{\mathrm{short}}(\theta;\varphi,\psi)=\frac{4A_-(\lambda/\alpha_0)}{\lambda}-\sum_{i<M}\varphi_iU^{\mathrm s}_i+\sum_{i\le j}\psi_{ij}P^{\mathrm s}_{ij}
+ -\frac4{\lambda}\sum_{|P|\ge3}\mu_P\,[W_P]_+ ,
+\end{equation}
+with $U^{\mathrm s}_i=\int_{e_i}^{e_{i+1}}4A_+(\max((\lambda-t)/\alpha_0,1))/(\lambda-t)\,dt/t$ and
+$P^{\mathrm s}_{ij}=\iint4A_-((\lambda-u-v)/\alpha_0)/(\lambda-u-v)\,du\,dv/(uv)$. This is the functional
+$\Lambda_{\mathrm{short}}$ of \cite{P13}.
+
+\begin{theorem}\label{thm:mainshort}
+For an admissible weight, every $\varepsilon>0$ and all large $x$,
+\[
+ \#\{x<p\le x+x^{\theta}:\ p+2=P_2\}\ \ge\ \bigl(\Lambda_{\mathrm{short}}(\theta;\varphi,\psi)-\varepsilon\bigr)\frac{C_2}2\cdot\frac{x^{\theta}}{\log^2x}.
+\]
+\end{theorem}
+
+\begin{proof}
+The proof of \cite[Theorem~1.1, first problem]{P13} applies with the following changes. The sequence $N-p$,
+$p\in(N/2,N/2+U]$, is replaced by $p+2$, $p\in(x,x+h]$; the modulus condition $(d,N)=1$ by $d$ odd; and
+$V(w)$ by \eqref{eq:V}, so that $C_N$ becomes $C_2/2$ and $H=\frac{C_2}2X_0/\cL$. The pointwise inequality
+\eqref{eq:pointwise} holds as in Section~\ref{sec:proof}: a product of two primes from marked bands with a pair
+mark is $<x^{1/2}$. The remainders $r_d=\#\{p\in\cI:\ p\equiv-2\ (d)\}-X_0/\varphi(d)$ satisfy
+$\sum_{d<x^{\lambda}\cL^{-B}}|r_d|\ll h\cL^{-3}$ by the Bombieri--Vinogradov theorem in short intervals of
+Perelli, Pintz and Salerno \cite{PPS}, which holds with a maximum over the residue classes; this gives
+\eqref{eq:L1}--\eqref{eq:L3} with level $\lambda$ and the classical linear sieve. In the switching step the
+sequence is $\{ap'-2\}$, with $a$ of pattern $P$ minus one copy of its largest band $[e,e')$, $p'$ a prime of
+that band and $ap'\in(x+2,x+h+2]$; the congruence is $ap'\equiv2\ (d)$, and Wu's mean value theorem
+\cite[Theorem~2]{Wu93} (stated with a maximum over the residue classes; we use it as quoted in
+\cite[Lemma~4.3]{RLi1}), applied with $2x$ in place of $x$, covers $a<x^{1-e}$ when $1-e<(5\theta-3)/2$, that is
+$e>c_{\mathrm{sw}}$. The sieve of level $x^{\lambda}$ with $s=2$ gives the price $4/\lambda$ in units of
+$\frac{C_2}2h/\cL^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:short}]
+The weight $W^\ast$ of \cite[Table~4]{P13} is admissible at $\theta=0.969$ and
+the functional $\Lambda_{\mathrm{short}}(0.969;W^\ast)$ is at least $0.019518$, by Proposition~\ref{prop:encl}(c) and (d). Theorem~\ref{thm:mainshort}
+with $\varepsilon=10^{-3}$ gives the constant $0.0185/2>0.009$.
+\end{proof}
+
+\section{Computation}\label{sec:num}
+
+\subsection{The linear programme}
+The script \texttt{twin\_chen\_lp.py} runs on one thread in about $70$ seconds. It integrates the delay
+equations for $A_\pm$ with step $10^{-3}$, computes the pattern masses by discrete convolution on a grid of mesh
+$1/2000$, evaluates $\vartheta_P$ for each pattern by enumeration of the sub-multisets, and solves the
+programme with the dual simplex method. Table~\ref{tab:cal} is the calibration, Numerical
+statement~\ref{num:lp} and Figure~\ref{fig:weights} the output.
+
+\begin{table}[!ht]\centering\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{lrr}\toprule
+quantity & computed & printed\\\midrule
+$12e^{-\gamma}f(48/7)$ \cite[(6.9)]{LL} & $6.73746$ & $6.73680$\\
+single marks from $x^{1/12}$ to $x^{1/3}$ with $\vartheta_1$ \cite[(6.19)]{LL} & $9.65920$ & $9.65921$\\
+single marks from $x^{1/12}$ to $x^{2/7}$ \cite[(6.21)]{LL} & $8.37847$ & $8.37847$\\
+pair marks in $[\frac1{12},\frac17]^2$ \cite[(6.23)]{LL} & $0.96238$ & $0.96223$\\
+switched sum with level $(2+\nu)/4$ \cite[(6.33)]{LL} & $0.16037$ & $0.16037$\\\midrule
+level $\frac12$, $\varphi=\frac12$ below $x^{1/3}$, $\alpha_0=\frac1{10}$ (Halberstam) & $0.3448$ & $0.3445$\\\bottomrule
+\end{tabular}
+\caption{Calibration against constants printed in \cite{LL} and against the classical three-term weight. The
+enclosure of Proposition~\ref{prop:encl} gives $[6.737424,6.737502]$ for the first line, so the printed value
+is a slightly smaller lower bound.}\label{tab:cal}
+\end{table}
+
+At the optimum for $\alpha_0=\frac1{12}$ the four terms of \eqref{eq:Lambda} are
+$6.7375-5.3136+0.7684-1.0569=1.1354$, and the mean of $2/\vartheta_P$ over the switched mass is $3.403$, that
+is a mean level of $0.588$. The pair marks are essential: without them the best value is $1.058$, at
+$\alpha_0=\frac1{10}$.
+
+\begin{figure}[!ht]\centering
+\includegraphics[width=0.98\textwidth]{fig2_level_data.pdf}
+\caption{Level data. Left: the level $\vartheta_1(t)$ available to a single mark at $x^{t}$, and
+$\vartheta_L(t)$ of \eqref{eq:thL} for $\alpha_0=\frac1{12}$. Right: the level $\theta(\nu)$ of
+Lemma~\ref{lem:fw}.}\label{fig:levels}
+\end{figure}
+
+\begin{figure}[!ht]\centering
+\includegraphics[width=0.98\textwidth]{fig3_weights_and_scan.pdf}
+\caption{Left: single-mark coefficients of the optimum at $\alpha_0=\frac1{12}$ and of $W_{\tw}$. Right: the
+value of the programme as a function of $\alpha_0$.}\label{fig:weights}
+\end{figure}
+
+\FloatBarrier
+\subsection{The explicit weight and its enclosure}
+
+
+
+\begin{proposition}\label{prop:encl}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
+\item $W_{\tw}$ is a band weight: the pair marks of Table~\textup{\ref{tab:weight}} satisfy \eqref{eq:pairsupp},
+and $\frac17,\frac15,\frac27$ are band edges.
+\item $1.133573\le\Lambda_{\tw}(W_{\tw})\le1.136389$.\\ With $\vartheta_L$ in place of $\vartheta_1$ the value lies
+in $[1.142793,1.145609]$.
+\item The weight $W^\ast$ of \cite[Table~4]{P13} is admissible at $\theta=0.969$.
+\item $0.019518\le\Lambda_{\mathrm{short}}(0.969;W^\ast)\le0.024448$.
+\end{enumerate}
+The four terms are enclosed as follows.
+\begin{center}\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lllll}\toprule
+ & root & single marks & pair marks & switched term\\\midrule
+\textup{(b)}, $\vartheta_1$ & $[6.737424,6.737502]$ & $[5.313471,5.313604]$ & $[0.771694,0.772694]$ & $[1.060335,1.061942]$\\
+\textup{(b)}, $\vartheta_L$ & $[6.737424,6.737502]$ & $[5.304251,5.304384]$ & $[0.771694,0.772694]$ & $[1.060335,1.061942]$\\
+\textup{(d)} & $[15.595645,15.595825]$ & $[13.432004,13.432315]$ & $[1.394026,1.395806]$ & $[3.535178,3.537838]$\\\bottomrule
+\end{tabular}
+\end{center}
+\end{proposition}
+
+\begin{table}[!ht]\centering\footnotesize\renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{l|cccccccccccc}\toprule
+band $i$ & $0$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$ & $8$ & $9$ & $10$ & $11$\\\midrule
+$8400\,e_i$ & $700$ & $868$ & $1036$ & $1200$ & $1368$ & $1536$ & $1680$ & $1848$ & $2016$ & $2184$ & $2400$ & $2600$\\
+$\varphi_i$ & $\frac23$ & $\frac23$ & $\frac23$ & $\frac{11}{18}$ & $\frac7{12}$ & $\frac59$ & $\frac12$ & $\frac12$ & $\frac49$ & $\frac7{18}$ & $\frac13$ & $\frac13$\\\midrule
+$\psi_{0j}$ & $\frac13$ & $\frac13$ & $\frac13$ & $\frac5{18}$ & $\frac14$ & $\frac29$ & $\frac16$ & $\frac16$ & $\frac19$ & $\frac1{18}$ & & \\
+$\psi_{1j}$ & & $\frac13$ & $\frac13$ & $\frac5{18}$ & $\frac14$ & $\frac29$ & $\frac16$ & $\frac16$ & $\frac19$ & $\frac1{18}$ & & \\
+$\psi_{2j}$ & & & $\frac13$ & $\frac5{18}$ & $\frac14$ & $\frac29$ & $\frac16$ & $\frac16$ & $\frac19$ & & & \\
+$\psi_{3j}$ & & & & $\frac29$ & $\frac7{36}$ & $\frac16$ & $\frac19$ & $\frac19$ & & & & \\
+$\psi_{4j}$ & & & & & $\frac16$ & $\frac5{36}$ & & & & & & \\\bottomrule
+\end{tabular}
+\caption{The weight $W_{\tw}$: $\alpha_0=\frac1{12}$, twelve marked bands with $e_{12}=\frac13$; the unmarked
+bands have the edges $8400\,e_i=2800$, $3024$, $3192$, $3360$, $3528$, $3696$, $3864$, $4032$, $4200$, $4620$,
+$5040$, $5880$, $8400$. Empty entries of $\psi$ are $0$. It is the exact optimum of the programme on these
+bands.}\label{tab:weight}
+\end{table}
+
+
+The proof is the program \texttt{verify\_twin\_enclosure.py} (single thread, $11$ seconds), which shares no code
+with the optimisation script. The functions $A_\pm$ are enclosed by monotone step bounds for their delay
+equations on a mesh of width $10^{-5}$. The single marks are bounded above and the pair marks below cell by
+cell: the measure $dt/t$ of a cell is its exact value $\log(b/a)$, and the levels are taken at their worst end
+points, the break points $\frac17,\frac15,\frac27,\frac{29}{100}$ being cell end points. For $W_{\tw}$ there
+are $8482$ patterns of rank at least $3$, of which $4336$ have $W_{\tw}>0$; the largest value is $12$ and the
+largest rank $11$. For each of them $\vartheta_P$ is computed in exact rational arithmetic from the integer band
+edges; its values lie in $[\frac47,\frac{1259}{2100}]$, and the shares of the switched mass with
+$\vartheta_P$ in $[\frac47,0.58)$, $[0.58,0.59)$, $[0.59,0.6)$ are $8.5\%$, $40.0\%$, $51.5\%$. For the masses all
+variables but the largest are placed in cells of width $1/67200$ with their exact measure, the largest
+variable is eliminated and $1/t_k$ is replaced by its largest and smallest possible value; this gives
+$0.311561\le\sum_P\mu_P[W_{\tw,P}]_+\le0.312034$. The conditions \eqref{eq:pairsupp} and the admissibility of
+$W^\ast$ are checked in integer arithmetic. All sums have non-negative terms, so their rounding error is at
+most $n2^{-53}$ relative for $n$ terms, and every result is moved by a factor $1\pm10^{-9}$ in the safe
+direction; this is an enclosure with a priori rounding bounds, not an operation-by-operation interval
+computation. The floating-point values of the first script, $1.13498$ and $1.14420$, lie in the enclosures of
+\textup{(b)}, and \textup{(d)} agrees with $[0.018911,0.024409]$ of \cite{P13}, where coarser bounds for the
+measure were used.
+
+The proposition is a statement about three real numbers and about finitely many rational inequalities. The
+sieve inequalities are Theorems~\ref{thm:main} and~\ref{thm:mainshort}.
+
+\section{Limits of the method}\label{sec:limits}
+
+The aim of this project was a constant well above the published ones by means of the larger levels of
+distribution for moduli with a prescribed prime factor. The programme shows that band weights with single and
+pair marks gain little from these levels, for a reason that is visible in \eqref{eq:Lambda}.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
+\item The root term is $e^{-\gamma}f(s)/\alpha_0$ with $s=\frac4{7\alpha_0}\approx6.9$, and $f(s)=1-O(10^{-4})$
+there; a larger level does not change it. A single mark at $x^{t}$ costs $e^{-\gamma}F(s_t)/\alpha_0$ per unit of
+$dt/t$ with $s_t=(\vartheta_1(t)-t)/\alpha_0$, and $F(s_t)-1<0.02$ for $t<0.15$. The level matters only where
+$s_t\le4$, that is for $t\ge0.24$. This is why Hypothesis~\ref{hyp:L} moves the
+constant by $0.009$ only (Proposition~\ref{prop:L}, Numerical statement~\ref{num:lp}(b)).
+\item The switched term is proportional to $2/\vartheta_P$. With the level $\frac47$ for every pattern the
+programme gives $1.105$, the size of the constant of \cite{Wu04}; with $\vartheta_P$ it gives $1.135$; with
+the largest value $\frac35$ of $\theta$ for every pattern it would give $1.157$ (Numerical
+statement~\ref{num:lp}(c)). So the whole gain over $1.13$ comes from the sub-product rule of
+Section~\ref{sec:switch}, and no refinement of the bands can go beyond $1.16$ with Lemma~\ref{lem:fw}.
+\end{enumerate}
+Three inputs are not used here: Chen's double sieve \cite{Wu04,Wu08}, which improves the linear sieve bounds
+\eqref{eq:L1}, \eqref{eq:L2} themselves; a level beyond $\frac47$ for the lower bound sieve and for the pair
+marks; and a level function for the switched convolutions beyond $\theta(\nu)$. The first is not a band weight
+and could be combined with the programme.
+
+The status of the results should be read with the following in mind. The margin of Theorem~\ref{thm:const}
+over the published $1.13$ is $0.0036$ against terms of size $6.7$ and $5.3$. The theorem depends on the weighted
+inequality with pair marks, on Lemma~\ref{lem:wf} and on the use of Lemma~\ref{lem:fw} with a factor $\beta$
+that is a product of several primes (Lemma~\ref{lem:swband}); the form of Lemmas~\ref{lem:fg} and~\ref{lem:fw}
+is taken from \cite{LL}, including the use of case (C.3) for primes in an interval. If only single primes are
+admitted as $\beta$, the value of the programme is $1.1355$ with other bands \cite{P12}, still above $1.13$ but
+without a certified weight. Theorem~\ref{thm:short} depends in the same way on \cite{P13} and on the form of
+Wu's theorem quoted in \cite{RLi1}. In short intervals no level beyond $\theta-\frac12$ is known, the
+programme is negative at $\theta=0.968$, and the exponent $0.969$ is the limit of the method.
+
+\begin{thebibliography}{99}\small
+\bibitem{BFI} E. Bombieri, J. B. Friedlander, H. Iwaniec, \emph{Primes in arithmetic progressions to large moduli}, Acta Math. 156 (1986), 203--251.
+\bibitem{Cai02} Y. Cai, \emph{A remark on Chen's theorem}, Acta Arith. 102 (2002), 339--352.
+\bibitem{Cai08} Y. Cai, \emph{On Chen's theorem. II}, J. Number Theory 128 (2008), 1336--1357.
+\bibitem{Cai08b} Y. Cai, \emph{A remark on Chen's theorem. II}, Chinese Ann. Math. Ser. B 29 (2008), 687--698.
+\bibitem{CaiLu} Y. Cai, M. Lu, \emph{Chen's theorem in short intervals}, Acta Arith. 91 (1999), 311--323.
+\bibitem{P12} R. Chen, \emph{Band weights for Proposition $(1+\alpha)$: a linear programme, the transfer identity and a level-$\frac12$ baseline}, manuscript, 2026.
+\bibitem{P13} R. Chen, \emph{Chen's theorem with almost equal summands and with small primes via band-weight linear programming}, manuscript, 2026.
+\bibitem{Chen73} J. R. Chen, \emph{On the representation of a larger even integer as the sum of a prime and the product of at most two primes}, Sci. Sinica 16 (1973), 157--176.
+\bibitem{Chen78a} J. R. Chen, \emph{On the representation of a large even integer as the sum of a prime and the product of at most two primes. II}, Sci. Sinica 21 (1978), 421--430.
+\bibitem{Chen78b} J. R. Chen, \emph{Further improvement on the constant in the proposition `1+2'}, Sci. Sinica 21 (1978), 477--494.
+\bibitem{Fo84} \'E. Fouvry, \emph{Autour du th\'eor\`eme de Bombieri--Vinogradov}, Acta Math. 152 (1984), 219--244.
+\bibitem{FG} \'E. Fouvry, F. Grupp, \emph{On the switching principle in sieve theory}, J. reine angew. Math. 370 (1986), 101--126.
+\bibitem{Hal75} H. Halberstam, \emph{A proof of Chen's theorem}, Ast\'erisque 24--25 (1975), 281--293.
+\bibitem{Huxley} M. N. Huxley, \emph{On the difference between consecutive primes}, Invent. Math. 15 (1972), 164--170.
+\bibitem{Iw80} H. Iwaniec, \emph{Rosser's sieve}, Acta Arith. 36 (1980), 171--202.
+\bibitem{Iw80b} H. Iwaniec, \emph{A new form of the error term in the linear sieve}, Acta Arith. 37 (1980), 307--320.
+\bibitem{LL} Li and Liu, preprint on the representations $N=p+rq$ and $p+2=rq$ with $r\le q^{\alpha-1}$, arXiv:2606.05224, 2026.
+\bibitem{RLi1} R. Li, \emph{Remarks on additive representations of natural numbers}, arXiv:2309.03218v7, 2025.
+\bibitem{RLi2} R. Li, \emph{On Chen's theorem, Goldbach's conjecture and almost prime twins II}, arXiv:2405.05727v4.
+\bibitem{Li1} J. D. Lichtman, \emph{A modification of the linear sieve, and the count of twin primes}, arXiv:2109.02851.
+\bibitem{Liu90} H.-Q. Liu, \emph{On the prime twins problem}, Sci. China Ser. A 33 (1990), 281--298.
+\bibitem{May} J. Maynard, \emph{Primes in arithmetic progressions to large moduli II: well-factorable estimates}, Mem. Amer. Math. Soc., to appear; arXiv:2006.07088.
+\bibitem{PPS} A. Perelli, J. Pintz, S. Salerno, \emph{Bombieri's theorem in short intervals. II}, Invent. Math. 79 (1985), 1--9.
+\bibitem{SV} S. Salerno, A. Vitolo, \emph{$p+2=P_2$ in short intervals}, Note Mat. 13 (1993), 309--328.
+\bibitem{Wu90} J. Wu, \emph{Sur la suite des nombres premiers jumeaux}, Acta Arith. 55 (1990), 365--394.
+\bibitem{Wu93} J. Wu, \emph{Th\'eor\`emes g\'en\'eralis\'es de Bombieri--Vinogradov dans les petits intervalles}, Quart. J. Math. Oxford Ser. (2) 44 (1993), 109--128.
+\bibitem{Wu94} J. Wu, \emph{Sur l'\'equation $p+2=P_2$ dans les petits intervalles}, J. London Math. Soc. (2) 49 (1994), 61--72.
+\bibitem{Wu04} J. Wu, \emph{Chen's double sieve, Goldbach's conjecture and the twin prime problem}, Acta Arith. 114 (2004), 215--273.
+\bibitem{Wu08} J. Wu, \emph{Chen's double sieve, Goldbach's conjecture and the twin prime problem. II}, Acta Arith. 131 (2008), 367--387.
+\end{thebibliography}
+\end{document}
