@@ -249,32 +249,55 @@ A function $\lambda$ is \emph{well-factorable of level} $Q$ if $|\lambda|\le1$, 
 every $Q_1,Q_2\ge1$ with $Q_1Q_2=Q$ there are $\gamma_1,\gamma_2$ with $|\gamma_i|\le1$, $\gamma_i(q)=0$ for
 $q>Q_i$, and $\lambda=\gamma_1\ast\gamma_2$.
 
-\begin{lemma}[linear sieve, Iwaniec \cite{Iw80,Iw80b}]\label{lem:sieve}
-Let $\cB$ be a finite sequence of odd positive integers, $X>0$, $R_d=|\cB_d|-X/\varphi(d)$ for odd squarefree $d$.
-Let $0<\eta<\frac18$, $D\ge2$, $2\le w\le D^{1/2}$ and $s=\log D/\log w$. There are well-factorable functions
-$\lambda^\pm_l$ of level $D$, $l\le L_\eta=\exp(8\eta^{-3})$, depending on $\eta$, $D$ and $w$ only, such that
+For a set $K$ of primes we write $\mathbf 1_K$ for its indicator function, and $\ast$ for the Dirichlet
+convolution.
+
+\begin{lemma}[linear sieve of Iwaniec \cite{Iw80,Iw80b}, in explicit form]\label{lem:sieve}
+Let $\cB$ be a finite sequence of odd positive integers, $X>0$, $R_d=|\cB_d|-X/\varphi(d)$ for odd $d$.
+Let $0<\eta<\frac18$, $D\ge2$, $s=\log D/\log w$ with $2\le s\le\eta^{-1}$, and $u=D^{\eta^2}$, $\tau=\eta^9$. There
+are functions $\Lambda^\pm_l$ on the positive integers, $l\le L_\eta=\exp(8\eta^{-3})$, depending on $\eta$, $D$
+and $w$ only, such that
 \begin{align*}
- S(\cB,w)&\le XV(w)\{F(s)+E\}+\sum_{l\le L_\eta}\ \sum_{d\mid P(w)}\lambda^+_l(d)R_d,\\
- S(\cB,w)&\ge XV(w)\{f(s)-E\}-\sum_{l\le L_\eta}\ \sum_{d\mid P(w)}\lambda^-_l(d)R_d,
+ S(\cB,w)&\le XV(w)\{F(s)+E\}+\sum_{l\le L_\eta}\ \sum_{d\mid P(w)}\Lambda^+_l(d)R_d,\\
+ S(\cB,w)&\ge XV(w)\{f(s)-E\}-\sum_{l\le L_\eta}\ \sum_{d\mid P(w)}\Lambda^-_l(d)R_d,
 \end{align*}
-where $E\ll\eta+\eta^{-8}(\log D)^{-1/3}$, uniformly.
+where $E\ll\eta+\eta^{-8}(\log D)^{-1/3}$, uniformly. Each $\Lambda=\Lambda^\pm_l$ has the form
+\begin{equation}\label{eq:piece}
+ \Lambda=\pm\frac1\gamma\ \beta\ast\mathbf 1_{J_1}\ast\dots\ast\mathbf 1_{J_r},\qquad 0\le r\le\eta^{-2},
+\end{equation}
+where
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
+\item $J_j$ is the set of the primes $p$ with $D_j<p\le D_j^{1+\tau}$ and $u\le p<w$, the numbers $D_j$ are of the
+form $D^{\eta^2(1+\tau)^i}$ with integers $i\ge0$, so that two of the sets $J_1,\dots,J_r$ are equal or disjoint,
+and $\gamma$ is the product of the factorials of the multiplicities with which the distinct sets occur;
+\item $D_1\ge\dots\ge D_r$ and $D_1\cdots D_{m-1}D_m^2<D$ for $1\le m\le r$;
+\item $|\beta|\le1$, and $\beta(b)=0$ unless $b\le D^{\eta}$ and $b\mid P(u)$.
+\end{enumerate}
 \end{lemma}
 
-\begin{remark}[form of the lemma that is used]\label{rem:support}
-Lemmas~\ref{lem:bfi}--\ref{lem:fw} below are statements about sums $\sum_q\lambda(q)(\dots)$ over all $q$, while
-the remainder of Lemma~\ref{lem:sieve} is a sum over $d\mid P(w)$. As in the applications of these mean value
-theorems to the remainder of the linear sieve \cite{BFI,FG,Wu04,LL}, we use Lemma~\ref{lem:sieve} in the form
-\begin{equation}\label{eq:support}
- \text{the functions }d\mapsto\lambda^\pm_l(d)\,\mathbf 1[d\mid P(w)]\text{ are well-factorable of level }D,
-\end{equation}
-and from now on $\lambda^\pm_l$ denotes these restricted functions, which vanish outside the divisors of
-$P(w)$. We have not re-derived \eqref{eq:support} from \cite{Iw80b}; it is an assumption on the form of the
-quoted lemma, and Lemma~\ref{lem:wf} and the estimates \eqref{eq:L1}--\eqref{eq:L4} depend on it. That the
-functions do not depend on the sequence $\cB$ is used when one level is taken for all primes of a short
-interval. We also note that a well-factorable function of level $D$ is well-factorable of every level
-$D'\ge D$: if $D'=D_1'D_2'$, choose $1\le D_i\le D_i'$ with $D_1D_2=D$.
-\end{remark}
+\begin{remark}[source and form of Lemma~\ref{lem:sieve}]\label{rem:support}
+The inequalities with unspecified well-factorable functions are \cite[Theorem~1]{Iw80b}. The explicit form
+\eqref{eq:piece} is the one written out by Lichtman \cite[Section~5, (5.6), (5.10), (5.14)--(5.18)]{Li1}
+following the book of Friedlander and Iwaniec: the remainder there is
+\[
+ \sum_{0\le r\le\eta^{-2}}\ \sum_{(D_1,\dots,D_r)}\frac{(-1)^r}{\gamma(D_1,\dots,D_r)}\sum_{\substack{p_1\cdots p_r\mid P(w)/P(u)\\ D_j<p_j\le D_j^{1+\tau}}}\ \sum_{b\mid P(u),\ b\le D^{\eta}}\lambda^{(r)}(b)\,R_{bp_1\cdots p_r},
+\]
+with $(D_1,\dots,D_r)$ in a set $\mathbf D_r^\pm\subset\mathbf D_r^{\mathrm{well}}=\{D_1\cdots D_{m-1}D_m^2<D\ (m\le r)\}$,
+with $\lambda^{(r)}$ the weights of a sieve of level $D^{\eta}$ for the primes below $u$, and with
+$\sum_r|\mathbf D^\pm_r|\le\exp(\eta^{-3})$. The inner sum is over ordered $r$-tuples of distinct primes, and for
+squarefree $d$ it equals $\gamma\sum_{d=bq}\lambda^{(r)}(b)$, the second sum being over the factorisations in
+which $q$ has, for each of the distinct sets among $J_1,\dots,J_r$, as many prime factors in it as its
+multiplicity; this is $\sum_{d\mid P(w)}\Lambda(d)R_d$ with $\Lambda$ as in \eqref{eq:piece}. We have read
+\cite{Li1}; we could not obtain \cite{Iw80b} and have not compared the two constructions, and in \cite{Li1} the
+lower bound is stated to be analogous to the upper bound without being written out. The function $\Lambda$ of
+\eqref{eq:piece} is defined on all integers; it does not vanish on the integers $d=bq$ in which $q$ has a
+repeated prime factor, and the indicator function of the squarefree integers among its support is in general
+\emph{not} well-factorable (Remark~\ref{rem:counter}). Lemma~\ref{lem:wf} shows that $\Lambda$ itself is
+well-factorable, and \eqref{eq:nonsq} removes the integers that are not squarefree.
 
+A well-factorable function of level $D$ is well-factorable of every level $D'\ge D$: if $D'=D_1'D_2'$, choose
+$1\le D_i\le D_i'$ with $D_1D_2=D$.
+\end{remark}
 By \eqref{eq:V}, if $X=\xi x/\cL$, $w=x^{\beta}$ and $D=x^{\beta s}$, then
 \begin{equation}\label{eq:convert}
  XV(w)F(s)=(1+o(1))\,\xi\,\frac{2A_+(s)}{\beta s}\cdot\frac{C_2x}{\cL^2},\qquad
@@ -295,9 +318,9 @@ $|\xi(q)|\le\log x$ and $\xi(q)=0$ for $q>Q_2$. Then
  \sum_{(q_1q_2,a)=1}\lambda(q_1)\xi(q_2)\Bigl(\pi(x;q_1q_2,a)-\frac{\pi(x)}{\varphi(q_1q_2)}\Bigr)\ll_{a,A,\varepsilon}\frac x{\log^Ax}
 \]
 in each of the following cases: \textup{(C.1)} $Q_2\le Q_1$ and $Q_1Q_2\le x^{4/7-\varepsilon}$; \textup{(C.2)}
-$Q_2\ge Q_1$ and $Q_1Q_2^6\le x^{2-\varepsilon}$; \textup{(C.3)} $\xi$ is the von Mangoldt function restricted to
-an interval, $Q_1Q_2\le x^{11/20-\varepsilon}$ and $Q_2\le x^{1/3-\varepsilon}$; the implied constant does not
-depend on the interval.
+$Q_2\ge Q_1$ and $Q_1Q_2^6\le x^{2-\varepsilon}$; \textup{(C.3)} $\xi(q)=\Lambda(q)$, the von Mangoldt function, for
+$q\le Q_2$, $Q_1Q_2\le x^{11/20-\varepsilon}$ and $Q_2\le x^{1/3-\varepsilon}$. The implied constant depends on $a$,
+$A$ and $\varepsilon$ only.
 \end{lemma}
 
 \begin{lemma}[Fouvry \cite{Fo84}, Fouvry and Grupp \cite{FG}; in the form of {\cite[Lemma~2.5]{Wu04}}]\label{lem:fw}
@@ -317,9 +340,9 @@ with $\theta$ as in Definition~\textup{\ref{def:data}(b)}.
 
 We use Lemmas~\ref{lem:fg} and~\ref{lem:fw} as they are quoted in \cite[Lemmas~3.6 and~3.4]{LL}, where they are
 applied to sequences of the same kind; we have not re-derived them. Both are stated there for a given residue $a$
-(Lemma~\ref{lem:fw} uniformly for $|a|\le\log^AX$), which covers $a=\mp2$. In \cite{LL} condition (C.3) reads
-$\xi=\Lambda$; the restriction to an interval and the uniformity in the interval are the form in which we use
-it, and this is an assumption on the quoted lemma that we have not checked in \cite{FG}. In \cite{LL} the
+(Lemma~\ref{lem:fw} uniformly for $|a|\le\log^AX$), which covers $a=\mp2$. The same statements are \cite[Lemmas~2.8 and~2.5]{Wu04}, which we have compared; we could not obtain \cite{FG}
+itself. Condition (C.3) is for the von Mangoldt function on all $q_2\le Q_2$; the passage to the primes of an
+interval is made in the proof of \eqref{eq:L2}. In \cite{LL} the
 factor $\beta$ of Lemma~\ref{lem:fw} is a single prime variable. The next two lemmas are the elementary facts
 that allow more general factors. In Lemma~\ref{lem:swband} and in Section~\ref{sec:switch} we say that a
 squarefree integer \emph{has pattern} $S$ for a multiset $S$ of bands of any cardinality $\ge1$, with the same
@@ -344,68 +367,101 @@ $k>\log^{2B+2}N$ the left side of \eqref{eq:SW} is at most $2N/k+1$ and the main
 $2N/\varphi(k)$; since $\varphi(k)\gg k^{1/2}$ and $N\ge x^{\alpha_0}$, both are $O(N\log^{-B}N)$.
 \end{proof}
 
-\begin{lemma}\label{lem:wf}
-Let $w\ge2$, let $\lambda$ be well-factorable of level $Q\ge1$ and supported on the divisors of $P(w)$, and let
-$w\le P_1\le P_2$. Let $\cI_1\subset[w,P_1]$ and $\cI_2\subset[w,P_2]$ be sets of primes such that
-\begin{equation}\label{eq:sep}
- p_1<p_2\qquad\text{for all }p_1\in\cI_1,\ p_2\in\cI_2 ,
+\begin{lemma}[products of primes from prescribed sets]\label{lem:wf}
+Let $y\ge2$, $n\ge0$, and let $K_1,\dots,K_n$ be sets of primes with $K_i\subset[y,a_i]$, any two of which are
+equal or disjoint. Let $\gamma$ be the product of the factorials of the multiplicities with which the distinct
+sets occur among $K_1,\dots,K_n$. Let $|\beta|\le1$ with $\beta(b)=0$ unless $b\le B$ and all prime factors of $b$
+are below $y$. Let $D\ge B\ge1$ and suppose that
+\begin{equation}\label{eq:greedy}
+ a_1\cdots a_{m-1}\,a_m^2\le D\qquad(1\le m\le n).
 \end{equation}
-and put $D=QP_1P_2$.
+Then $\Lambda=\gamma^{-1}\,\beta\ast\mathbf 1_{K_1}\ast\dots\ast\mathbf 1_{K_n}$ is well-factorable of level $BD$.
+\end{lemma}
+
+\begin{proof}
+For a subset $G$ of the indices let $\gamma_G$ be defined like $\gamma$ for the sets $K_i$, $i\in G$, and
+$\Lambda_G=\gamma_G^{-1}\ast_{i\in G}\mathbf 1_{K_i}$. The value $(\ast_{i\in G}\mathbf 1_{K_i})(q)$ is the number of
+tuples $(p_i)_{i\in G}$ with $p_i\in K_i$ and $\prod p_i=q$. Since different sets are disjoint, the prime factors
+of $q$ determine how many of them lie in each set, and two tuples differ by a permutation of the indices
+inside the classes of equal sets; so the number of tuples is at most $\gamma_G$, and $0\le\Lambda_G\le1$. An
+integer $d$ has at most one factorisation $d=bq$ in which $b$ has only prime factors below $y$ and $q$ only prime
+factors $\ge y$; hence $|\beta\ast\Lambda_G|\le1$. By \eqref{eq:greedy} with $m=n$, $\Lambda$ vanishes beyond
+$B\,a_1\cdots a_n\le BD$.
+
+Let $BD=D_1D_2$ with $D_1\ge D_2\ge1$ (the other case is symmetric). Then $D_1\ge(BD)^{1/2}\ge B$; put
+$E_1=D_1/B\ge1$, $E_2=D_2\ge1$, so that $E_1E_2=D$. We distribute the indices $1,\dots,n$ in this order over two
+groups $G_1,G_2$, with $A_1,A_2$ the products of the $a_i$ already placed in them: the index $m$ is placed in
+$G_1$ if $A_1a_m\le E_1$, and otherwise in $G_2$ if $A_2a_m\le E_2$. One of the two is possible, since
+$A_1a_m>E_1$ and $A_2a_m>E_2$ would give $a_1\cdots a_{m-1}a_m^2=A_1A_2a_m^2>D$, against \eqref{eq:greedy}. At the
+end $\prod_{i\in G_1}a_i\le E_1$ and $\prod_{i\in G_2}a_i\le E_2$. Put
+\[
+ \gamma_1=\beta\ast\Lambda_{G_1},\qquad\gamma_2=c\,\Lambda_{G_2},\qquad c=\frac{\gamma_{G_1}\gamma_{G_2}}{\gamma}.
+\]
+Here $0<c\le1$, because $k_1!\,k_2!\le(k_1+k_2)!$ for each class of equal sets. By the first paragraph
+$|\gamma_1|,|\gamma_2|\le1$; $\gamma_1$ vanishes beyond $BE_1=D_1$ and $\gamma_2$ beyond $E_2=D_2$; and
+$\gamma_1\ast\gamma_2=\gamma^{-1}\beta\ast\mathbf 1_{K_1}\ast\dots\ast\mathbf 1_{K_n}=\Lambda$.
+\end{proof}
+
+\begin{lemma}[the sieve weights with prescribed large primes]\label{lem:wf2}
+Let $\Lambda=\Lambda_l^\pm$ be one of the functions of Lemma~\textup{\ref{lem:sieve}} for the parameters $\eta$,
+$Q$, $w$ in place of $\eta$, $D$, $w$.
 \begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
-\item If $P_2^2\le D'$, where $D'=QP_2$, then $d\mapsto\sum_{d=pq,\ p\in\cI_2}\lambda(q)$ is well-factorable of
-level $D'$.
-\item If $P_2^2\le D$ and $P_2P_1^2\le D$, then
-$g(d)=\sum_{d=p_1p_2q,\ p_1\in\cI_1,\ p_2\in\cI_2}\lambda(q)$ is well-factorable of level $D$.
+\item $\Lambda$ is well-factorable of level $Q^{1+2\eta}$.
+\item Let $w\le P_1\le P_2$, let $\cI_1\subset[w,P_1]$ and $\cI_2\subset[w,P_2]$ be disjoint sets of primes, and
+suppose that $P_2^2\le QP_1P_2$ and $P_2P_1^2\le QP_1P_2$. Then
+$g=\Lambda\ast\mathbf 1_{\cI_1}\ast\mathbf 1_{\cI_2}$ is well-factorable of level $D=Q^{1+2\eta}P_1P_2$, and
+$g(q)=\sum_{q=p_1p_2d,\ p_1\in\cI_1,\ p_2\in\cI_2}\Lambda(d)$.
+\item Let $c(q)\ge0$ be defined for all positive integers $q$, with $c(q)\le C_0(x/q+1)$, and let $m\ge1$ be
+an integer whose prime factors are $\ge w$. Then
+\begin{equation}\label{eq:nonsq}
+ \sum_{d\nmid P(w)}|\Lambda(d)|\,c(md)\le2C_0\Bigl(\frac{x}{mQ^{\eta^2}}+Q^{1+2\eta}\Bigr),
+\end{equation}
+where the sum is over the positive integers $d$ that do not divide $P(w)$.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-Let $\lambda=\gamma_1\ast\gamma_2$ be one of the factorisations of $\lambda$, and let $\gamma_i^\flat$ be the
-restriction of $\gamma_i$ to the integers all of whose prime factors are below $w$. If all prime factors of $q$
-are below $w$, the same holds for every divisor of $q$; otherwise $q$ is not a product of two such integers,
-and $\lambda(q)=0$. Hence
-\begin{equation}\label{eq:flat}
- \lambda=\gamma_1^\flat\ast\gamma_2^\flat .
-\end{equation}
-(ii) An integer $d$ has at most one representation $d=p_1p_2q$ with $p_1\in\cI_1$, $p_2\in\cI_2$ and
-$\lambda(q)\ne0$: the primes $p_1,p_2$ are the prime factors $\ge w$ of $d$, and by \eqref{eq:sep} the smaller
-one is $p_1$. So $|g|\le1$, and $g(d)=0$ for $d>D$. Let $D=D_1D_2$ with $D_1,D_2\ge1$; by symmetry we may
-assume $D_1\ge D_2$, so that $D_1\ge D^{1/2}\ge P_2$.
+(i) Lemma~\ref{lem:wf} with $y=u=Q^{\eta^2}$, $K_j=J_j$, $a_j=D_j^{1+\tau}$, $B=Q^{\eta}$ and $Q^{1+\tau}$ in place of
+$D$: by (b) of Lemma~\ref{lem:sieve}, $a_1\cdots a_{m-1}a_m^2\le(D_1\cdots D_{m-1}D_m^2)^{1+\tau}<Q^{1+\tau}$. The
+level is $Q^{1+\tau+\eta}\le Q^{1+2\eta}$.
 
-If $D_2\ge P_1$, then $Q=(D_1/P_2)(D_2/P_1)$ with both factors $\ge1$. Take $\gamma_1,\gamma_2$ for this
-factorisation of $Q$ and put
+(ii) We apply Lemma~\ref{lem:wf} with the $r+2$ sets $\cI_2,\cI_1,J_1,\dots,J_r$ in this order. The
+corresponding numbers $a_i$ are $P_2,P_1,D_1^{1+\tau},\dots,D_r^{1+\tau}$; we take $y=u$ and $B=Q^{\eta}$, and
+$Q^{1+\tau}P_1P_2$ in place of $D$. The sets $\cI_1,\cI_2$ are disjoint from each other and from the $J_j$, whose primes are below $w$, and
+they occur once, so $\gamma$ is unchanged. Condition \eqref{eq:greedy} consists of the three inequalities
 \[
- g_1(a)=\sum_{a=p_2a',\ p_2\in\cI_2}\gamma_1^\flat(a'),\qquad g_2(b)=\sum_{b=p_1b',\ p_1\in\cI_1}\gamma_2^\flat(b').
+ P_2^2\le Q^{1+\tau}P_1P_2,\qquad P_2P_1^2\le Q^{1+\tau}P_1P_2,\qquad P_2P_1\,a_1\cdots a_{m-1}a_m^2\le P_1P_2Q^{1+\tau};
 \]
-Each sum has at most one term, because the prime factors of $a'$, $b'$ are below $w$; hence $|g_i|\le1$, and
-$g_1(a)=0$ for $a>P_2\cdot D_1/P_2=D_1$, $g_2(b)=0$ for $b>D_2$. By \eqref{eq:flat},
+the first two follow from the hypotheses and the third from (b) of Lemma~\ref{lem:sieve}. The level is $Q^{1+\tau+\eta}P_1P_2\le D$. The
+formula for $g$ is the definition of the convolution.
+
+(iii) The support of $\Lambda$ consists of integers $d=bq$ with $b\mid P(u)$ and $q$ a product of primes of
+$[u,w)$; such a $d$ divides $P(w)$ unless $\ell^2\mid q$ for a prime $\ell\ge u=Q^{\eta^2}$. Since $|\Lambda|\le1$
+and $\Lambda(d)=0$ for $d>Q^{1+2\eta}$,
 \[
- (g_1\ast g_2)(d)=\sum_{\substack{d=p_1p_2a'b'\\ p_1\in\cI_1,\ p_2\in\cI_2}}\gamma_1^\flat(a')\gamma_2^\flat(b')
- =\sum_{\substack{d=p_1p_2q\\ p_1\in\cI_1,\ p_2\in\cI_2}}\lambda(q)=g(d);
+ \sum_{d\nmid P(w)}|\Lambda(d)|\,c(md)\le C_0\sum_{\ell\ge u}\ \sum_{\substack{d\le Q^{1+2\eta}\\ \ell^2\mid d}}\Bigl(\frac x{md}+1\Bigr)
+ \le C_0\Bigl(\frac{2x}{mu}+Q^{1+2\eta}\Bigr).\qedhere
 \]
-here \eqref{eq:sep} is used again: since $\cI_1\cap\cI_2=\emptyset$, the two prime factors $\ge w$ of $d$ can be
-distributed over the two factors in one way only.
-
-If $D_2<P_1$, then $D_1=D/D_2>D/P_1\ge P_1P_2$, and $Q=(D_1/(P_1P_2))\cdot D_2$ with both factors $\ge1$. Take
-$\gamma_1,\gamma_2$ for this factorisation and put
-$g_1(a)=\sum_{a=p_1p_2a',\ p_1\in\cI_1,\ p_2\in\cI_2}\gamma_1^\flat(a')$, $g_2=\gamma_2^\flat$. Again each sum has at
-most one term, $g_1$ vanishes beyond $D_1$, $g_2$ beyond $D_2$, and $g_1\ast g_2=g$ by \eqref{eq:flat}.
-
-(i) is the same argument with one prime, attached to the factor with $D_i\ge D'^{1/2}\ge P_2$.
 \end{proof}
 
 \begin{remark}\label{rem:counter}
-Condition \eqref{eq:sep} cannot be omitted. The first version of this lemma allowed two arbitrary sets, with
-the condition $p_1<p_2$ inside the sum, and was false. Take $w=7$, $\lambda=\mathbf 1[q=1]$, which is
-well-factorable of every level, $Q=P_1=P_2=13$, $\cI_1=\cI_2=\{7,11,13\}$ and $D=13^3$; both conditions of
-\textup{(ii)} hold. The function $g$ is then the indicator function of $\{77,91,143\}$. Suppose that
-$g=\gamma_1\ast\gamma_2$ with $\gamma_1,\gamma_2$ supported on $[1,13^{3/2}]$, and put $u_p=\gamma_1(p)$,
-$v_p=\gamma_2(p)$. Since $13^{3/2}<49$, no factor carries a product of two of the primes, so
-$u_pv_p=g(p^2)=0$ and $u_pv_q+u_qv_p=g(pq)=1$ for $p\ne q$ in $\{7,11,13\}$. Hence each of the three primes has
-exactly one of $u_p,v_p$ different from $0$, and two primes on the same side would give $u_pv_q+u_qv_p=0$;
-three primes cannot be placed on two sides. For this reason the proof of \eqref{eq:L3} divides the range of
-$(p_1,p_2)$ into products of separated intervals before the sieve is applied, and discards the cells on the
-diagonal.
+The first version of this paper contained a lemma asserting that the function
+\[
+ d\mapsto\sum_{d=p_1p_2q,\ p_1\in\cI_1,\ p_2\in\cI_2,\ p_1<p_2}\lambda(q)
+\]
+is well-factorable for arbitrary sets $\cI_1,\cI_2$ of primes $\ge w$ and $\lambda$ supported on the divisors
+of $P(w)$. This is false, as the following example of the reviewer shows. Take $w=7$,
+$\lambda=\mathbf 1[q=1]$, $Q=P_1=P_2=13$, $\cI_1=\cI_2=\{7,11,13\}$ and $D=13^3$. The function is then the
+indicator function $g$ of $\{77,91,143\}$. Suppose that $g=\gamma_1\ast\gamma_2$ with $\gamma_1,\gamma_2$ supported
+on $[1,13^{3/2}]$, and put $u_p=\gamma_1(p)$, $v_p=\gamma_2(p)$. Since $13^{3/2}<49$, no factor carries a product of
+two of the primes, so $u_pv_p=g(p^2)=0$ and $u_pv_q+u_qv_p=g(pq)=1$ for $p\ne q$ in $\{7,11,13\}$. Hence each of
+the three primes has exactly one of $u_p,v_p$ different from $0$, and two primes on the same side would give
+$u_pv_q+u_qv_p=0$; three primes cannot be placed on two sides. The obstruction is the value $0$ at the squares:
+$\frac12\,\mathbf 1_{\cI_1}\ast\mathbf 1_{\cI_1}$ is well-factorable by Lemma~\ref{lem:wf}, and it equals $g$
+except at $49,121,169$, where it is $\frac12$. For this reason the weights are completed to convolutions on all
+integers, the factor $1/\gamma$ is kept, and the integers that are not squarefree are removed by
+\eqref{eq:nonsq}. In the proof of \eqref{eq:L3} we take, in addition, the two marked primes from disjoint
+intervals, so that Lemma~\ref{lem:wf2}(ii) applies without a factor $\frac12$.
 \end{remark}
 
 \section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
@@ -450,9 +506,24 @@ theorem, since the number of patterns is finite and $\delta$ is arbitrary. Conca
 of $\Lambda_{\tw}$ follow from the convexity of $x\mapsto[x]_+$.
 
 \subsection{The sieve bounds \eqref{eq:L1}--\eqref{eq:L3}}
-\emph{Proof of \eqref{eq:L1}.} Lemma~\ref{lem:sieve} for $\cA$ with $X=X_0$, $w=z$, $D=x^{4/7-\varepsilon_1}$; the
-remainder is $\ll x\cL^{-A}$ by Lemma~\ref{lem:bfi} with $a=-2$, and \eqref{eq:convert} with $\beta=\alpha_0$
-gives the main term, since $A_-$ is continuous.
+\emph{Conventions.} In this section and the next, ``Lemma~\ref{lem:sieve} with level $D$'' means
+Lemma~\ref{lem:sieve} with the parameter $D^{1/(1+2\eta)}$. By Lemma~\ref{lem:wf2}(i) the functions $\Lambda_l^\pm$
+are then well-factorable of level $D$; in the main terms $s$ is replaced by $s/(1+2\eta)$, which must be $\ge2$
+and which changes them by a factor $1+O(\eta)$, since $F$ and $f$ are Lipschitz continuous on $[2,\infty)$.
+Secondly, the remainders of Lemma~\ref{lem:sieve} are sums over $d\mid P(w)$, and the mean value theorems are
+statements about sums over all $d$. For every sequence $\cB$ below, $R_q=|\cB_q|-X/\varphi(q)$ is defined for all
+odd $q$ and $|\cB_q|+X/\varphi(q)\ll\cL(x/q+1)$. All levels are between $x^{1/10}$ and $x^{3/5}$, so that
+$u\ge x^{\eta^2/10}$, and by \eqref{eq:nonsq}, for every integer $m$ whose prime factors are $\ge w$,
+\begin{equation}\label{eq:alld}
+ \sum_{d\mid P(w)}\Lambda_l^\pm(d)R_{md}=\sum_{d}\Lambda_l^\pm(d)R_{md}+O\Bigl(\cL\Bigl(\frac x{m\,x^{\eta^2/10}}+x^{3/5}\Bigr)\Bigr).
+\end{equation}
+The moduli $m$ that occur are $m=1$, $m=p$ and $m=p_1p_2$ with $p_1p_2\le x^{4/7}/z^2$ (so that the level of the
+sieve is at most $x^{4/7}/m$ and the last term may be replaced by $x^{3/5}/m$ in these cases); the sum of the
+error terms over $l$ and $m$ is $\ll x^{1-\eta^2/20}$.
+
+\emph{Proof of \eqref{eq:L1}.} Lemma~\ref{lem:sieve} for $\cA$ with $X=X_0$, $w=z$ and level $x^{4/7-\varepsilon_1}$;
+by \eqref{eq:alld} and Lemma~\ref{lem:bfi} with $a=-2$ the remainder is $\ll x\cL^{-A}$, and \eqref{eq:convert}
+with $\beta=\alpha_0$ gives the main term, since $A_-$ is continuous.
 
 \emph{Proof of \eqref{eq:L2}.} Let $\varepsilon_1>0$ be small and $\eta_1=\varepsilon_1/4$. Split the band $i$
 at the points $\frac27$, $\frac{29}{100}$ and $\frac13-2\varepsilon_1$ (if they lie in it) and then into
@@ -462,11 +533,12 @@ $[x^{\tau},x^{\tau'})$.
 \emph{Intervals with $\tau'\le\frac13-2\varepsilon_1$.} For $p\in\cI$ apply Lemma~\ref{lem:sieve} to $\cA_p$ with
 $X=X_0/(p-1)$, $w=z$ and the same level $D_\tau=x^{\vartheta_1(\tau')-\tau'-\varepsilon_1}$ for all $p\in\cI$,
 where $\vartheta_1(\tau')$ is the value of the piece of $\vartheta_1$ that contains $[\tau,\tau']$; here
-$D_\tau\ge z^2$, and by Lemma~\ref{lem:sieve} the functions $\lambda_l^+$ are the same for all $p\in\cI$. The sum
-of the remainders over $p\in\cI$ is
+$D_\tau\ge z^{2+4\eta}$ for small $\eta,\varepsilon_1$, and by Lemma~\ref{lem:sieve} the functions $\Lambda_l^+$ are
+the same for all $p\in\cI$. By \eqref{eq:alld} the sum of the remainders over $p\in\cI$ is, up to
+$O(x^{1-\eta^2/20})$,
 \begin{equation}\label{eq:R2}
- \sum_{l\le L_\eta}\ \sum_{p\in\cI}\ \sum_{d\mid P(z)}\lambda^+_l(d)\,r_{pd}\ \ll\ \frac x{\cL^A},
- \qquad\lambda_l^+\text{ of level }x^{\vartheta_1(\tau')-\tau'-\varepsilon_1}.
+ \sum_{l\le L_\eta}\ \sum_{p\in\cI}\ \sum_{d}\Lambda^+_l(d)\,r_{pd}\ \ll\ \frac x{\cL^A},
+ \qquad\Lambda_l^+\text{ well-factorable of level }x^{\vartheta_1(\tau')-\tau'-\varepsilon_1}.
 \end{equation}
 To prove this we apply Lemma~\ref{lem:fg} with $a=-2$, $Q_1=D_\tau$, $Q_2=x^{\tau'}$ and $\xi$ the indicator
 function of $\cI$; the moduli $pd$ are odd.
@@ -480,9 +552,12 @@ $7\tau'\ge2$, and $Q_1Q_2^6=x^{2-\varepsilon_1}$: case (C.2).
 \item $\frac{29}{100}\le\tau<\tau'\le\frac13-2\varepsilon_1$. Then $Q_1Q_2=x^{11/20-\varepsilon_1}$ and
 $Q_2\le x^{1/3-2\varepsilon_1}$, which are the conditions of (C.3). That case is stated for the von Mangoldt
 function, and we pass to the indicator function of $\cI$ in two steps. Let
-$c(n)=\sum_{l}\sum_{d\mid P(z)}\lambda_l^+(d)r_{nd}$ for $x^{\tau}\le n<x^{\tau'}$, and
-$E(t)=\sum_{x^{\tau}\le n<t}\Lambda(n)c(n)$; by (C.3), applied for each $l$ to the interval $[x^{\tau},t)$,
-$E(t)\ll x\cL^{-A}$ uniformly in $t\le x^{\tau'}$. The prime powers $n=\ell^k$, $k\ge2$, contribute to $E(t)$ at
+$c(n)=\sum_{l}\sum_{d}\Lambda_l^+(d)r_{nd}$ for $n\ge1$ (the letter $\Lambda$ without index is the von Mangoldt
+function), and $E(t)=\sum_{x^{\tau}\le n<t}\Lambda(n)c(n)$. Case (C.3) is stated for $\xi=\Lambda$ on all
+$q_2\le Q_2$. Its two conditions are upper bounds for $Q_2$, so it may be applied, for each $l$ and with the
+same $\Lambda_l^+$, with $Q_2=t$ and with $Q_2=x^{\tau}$, for every $t\le x^{\tau'}$; the difference of the two
+sums is $E(t)$ up to at most two terms $\Lambda(n)c(n)\ll x^{1-\tau}\cL^3$. Since the implied constant in
+Lemma~\ref{lem:fg} depends on $a$, $A$ and $\varepsilon$ only, $E(t)\ll x\cL^{-A}$ uniformly in $t\le x^{\tau'}$. The prime powers $n=\ell^k$, $k\ge2$, contribute to $E(t)$ at
 most
 \[
  L_\eta\,\cL\sum_{\substack{\ell^k<x^{\tau'}\\ k\ge2}}\ \sum_{d\le Q_1}\Bigl(\frac{x}{\ell^kd}+1+\frac{2x}{\varphi(\ell^kd)}\Bigr)
@@ -524,30 +599,32 @@ $k<m$; if $i=j$ the cells with $k<m$ cover the pairs $p_1<p_2$ except those with
 Since $S(\cA_{p_1p_2},z)\ge0$ and \eqref{eq:L3} is a lower bound, we may discard
 \begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
 \item the diagonal cells $k=m$ (if $i=j$);
-\item the cells with $2\tau_{m+1}>\frac47-\varepsilon_1$ or $\tau_{m+1}+2\tau_{k+1}>\frac47-\varepsilon_1$;
-\item the cells with $Q<z^2$, where $Q=D/(P_1P_2)$, $D=x^{4/7-\varepsilon_1}$, $P_1=x^{\tau_{k+1}}$,
+\item the cells with $2\tau_{m+1}>\frac47-2\varepsilon_1$ or $\tau_{m+1}+2\tau_{k+1}>\frac47-2\varepsilon_1$;
+\item the cells with $Q<z^{2+4\eta}$, where $Q=D/(P_1P_2)$, $D=x^{4/7-\varepsilon_1}$, $P_1=x^{\tau_{k+1}}$,
 $P_2=x^{\tau_{m+1}}$.
 \end{enumerate}
-For a remaining cell put $\cI_1=\cJ_k$, $\cI_2=\cJ_m$. Then $k<m$, so that \eqref{eq:sep} holds, the condition
-$p_1<p_2$ is automatic, and $P_2^2\le D$, $P_2P_1^2\le D$. Lemma~\ref{lem:sieve} for $\cA_{p_1p_2}$ with
-$X=X_0/((p_1-1)(p_2-1))$, $w=z$ and the level $Q$, the same for all pairs of the cell, gives the remainder
+We take $\eta\le\varepsilon_1/2$. For a remaining cell put $\cI_1=\cJ_k$, $\cI_2=\cJ_m$. Then $k<m$, so that
+$\cI_1$ and $\cI_2$ are disjoint and the condition $p_1<p_2$ is automatic. Lemma~\ref{lem:sieve} for
+$\cA_{p_1p_2}$ with $X=X_0/((p_1-1)(p_2-1))$, $w=z$ and the level $Q$, that is with the parameter
+$Q_0=Q^{1/(1+2\eta)}\ge z^2$, the same for all pairs of the cell, gives by \eqref{eq:alld} the remainder
 \[
- \sum_{l\le L_\eta}\ \sum_{p_1\in\cI_1,\ p_2\in\cI_2}\ \sum_{d\mid P(z)}\lambda_l^-(d)\,r_{p_1p_2d}
- =\sum_{l\le L_\eta}\sum_{q}g_l(q)\,r_q,\qquad g_l(q)=\sum_{\substack{q=p_1p_2d\\ p_1\in\cI_1,\ p_2\in\cI_2}}\lambda_l^-(d),
+ \sum_{l\le L_\eta}\ \sum_{p_1\in\cI_1,\ p_2\in\cI_2}\ \sum_{d}\Lambda_l^-(d)\,r_{p_1p_2d}
+ =\sum_{l\le L_\eta}\sum_{q}g_l(q)\,r_q,\qquad g_l=\Lambda_l^-\ast\mathbf 1_{\cI_1}\ast\mathbf 1_{\cI_2},
 \]
-with the same functions $\lambda_l^-$ for all pairs. By Remark~\ref{rem:support} they are well-factorable of
-level $Q$ and supported on the divisors of $P(z)$, and the primes of $\cI_1,\cI_2$ are $\ge z$; so
-Lemma~\ref{lem:wf}(ii) with $w=z$ shows that $g_l$ is well-factorable of level $D$, and Lemma~\ref{lem:bfi}
-bounds the remainder of the cell by $x\cL^{-A}$. There are $O(\eta_1^{-2})$ cells. By \eqref{eq:convert} and
+up to $O(x^{1-\eta^2/20})$, with the same functions $\Lambda_l^-$ for all pairs. The primes of $\cI_1,\cI_2$ are
+$\ge z$. Since $Q_0P_1P_2\ge x^{4/7-\varepsilon_1-2\eta}\ge x^{4/7-2\varepsilon_1}$, the cells that remain after (2)
+satisfy $P_2^2\le Q_0P_1P_2$ and $P_2P_1^2\le Q_0P_1P_2$, and Lemma~\ref{lem:wf2}(ii) shows that $g_l$ is
+well-factorable of level $Q_0^{1+2\eta}P_1P_2=D$. Lemma~\ref{lem:bfi} bounds the remainder of the cell by
+$x\cL^{-A}$. There are $O(\eta_1^{-2})$ cells. By \eqref{eq:convert} and
 Mertens' theorem the main terms of the remaining cells add up to
 \[
  \Bigl(\iint2A_-\Bigl(\frac{\frac47-u-v}{\alpha_0}\Bigr)\frac1{\frac47-u-v}\,\frac{du\,dv}{uv}+O(\eta_1+\varepsilon_1+\eta)\Bigr)H
 \]
 over the union of these cells. It remains to compare this with $P_{ij}$. The integrand is bounded on the box
 of the bands, by $2/(2\alpha_0\cdot\alpha_0^2)$, since $A_-\le1$ and $A_-(s)=0$ for $s\le2$. The diagonal cells
-have total area $\le\eta_1$. By \eqref{eq:pairsupp} the cells in (2) lie within $\varepsilon_1+\eta_1$ of the
+have total area $\le\eta_1$. By \eqref{eq:pairsupp} the cells in (2) lie within $2\varepsilon_1+\eta_1$ of the
 upper sides of the box, so their area is $O(\varepsilon_1+\eta_1)$. On a cell in (3),
-$\frac47-u-v\le2\alpha_0+\varepsilon_1+2\eta_1$, so that the integrand is $O(\varepsilon_1+\eta_1)$ there by the
+$\frac47-u-v\le(2+4\eta)\alpha_0+\varepsilon_1+2\eta_1$, so that the integrand is $O(\varepsilon_1+\eta_1)$ there by the
 continuity of $A_-$ at $2$. Hence the integral over the remaining cells is $P_{ij}-O(\varepsilon_1+\eta_1)$, and
 \eqref{eq:L3} follows.
 \subsection{Switching with sub-products: proof of \eqref{eq:L4}}\label{sec:switch}
@@ -574,16 +651,19 @@ $\theta$
  \theta(\nu)\ \ge\ \min_{I_S}\theta-O(\delta)=\vartheta_P-O(\delta)
 \]
 (if $\vartheta_P=\frac12$ this is trivial). Let $D=x^{\vartheta_P-\delta_1}$ with $\delta_1=C\delta+\varepsilon_1$.
-For every box $D\le X_1^{\theta(\nu)-\varepsilon_1}$ if $C$ is large, so a well-factorable $\lambda$ of level
+For every box $D\le X_1^{\theta(\nu)-\varepsilon_1}$ if $C$ is large, so a well-factorable function of level
 $D$ is well-factorable of level $X_1^{\theta(\nu)-\varepsilon_1}$ (Remark~\ref{rem:support}); also
-$\nu\ge\alpha_0-O(\delta)\ge\frac1{14}$ and $1-\nu\ge\alpha_0-O(\delta)$. For odd $d$ the condition $d\mid mb-2$ is $mb\equiv2\ (d)$, which implies $(mb,d)=1$. Hence by
-Lemma~\ref{lem:fw} with $a=2$, summed over the boxes,
+$\nu\ge\alpha_0-O(\delta)\ge\frac1{14}$ and $1-\nu\ge\alpha_0-O(\delta)$. For odd $d$ the condition $d\mid mb-2$ is $mb\equiv2\ (d)$, which implies $(mb,d)=1$. We apply
+Lemma~\ref{lem:sieve} to $\cB$ with level $D$ and $w=D^{1/(2+4\eta)}$, so that $s=2$. The functions
+$\lambda=\Lambda_l^+$ are well-factorable of level $D$, the sums over $d\mid P(w)$ are replaced by sums over all
+$d$ by \eqref{eq:alld} (here $|\cB_q|\ll x/q+1$, since an integer $n\le x+2$ is $mb$ for $O_{\alpha_0}(1)$ pairs),
+and by Lemma~\ref{lem:fw} with $a=2$, summed over the boxes,
 \[
  \sum_{d}\lambda(d)\Bigl(|\cB_d|-\frac X{\varphi(d)}\Bigr)\ll\cL^{2B_0+2}\frac x{\cL^{A}}+\sum_{d\le D}\frac1{\varphi(d)}\#\{(m,b):(mb,d)>1\}
  \ll\frac x{\cL^{3}},
 \]
 because a common factor of $mb$ and $d$ is a prime $\ge z$. A prime term of $\cB$ is coprime to $P(w)$ or
-smaller than $w$; Lemma~\ref{lem:sieve} with $w=D^{1/2}$, $s=2$, $F(2)=e^{\gamma}$ and \eqref{eq:V} give
+smaller than $w$; Lemma~\ref{lem:sieve} with this $w$, $s=2$, $F(2)=e^{\gamma}$ and \eqref{eq:V} give
 \begin{equation}\label{eq:sw3}
  c_S\,T_P\le X\cdot\frac{C_2e^{-\gamma}}{\frac12(\vartheta_P-\delta_1)\cL}\,(e^{\gamma}+E+o(1))+O\Bigl(\frac x{\cL^{B_0-1}}\Bigr)
  =\Bigl(\frac2{\vartheta_P}+O(\delta_1+\eta)\Bigr)\frac{C_2X}{\cL}+o(H).
@@ -841,11 +921,44 @@ $\vartheta_P$ in $[\frac47,0.58)$, $[0.58,0.59)$, $[0.59,0.6)$ are $8.5\%$, $40.
 variables but the largest are placed in cells of width $1/67200$ with their exact measure, the largest
 variable is eliminated and $1/t_k$ is replaced by its largest and smallest possible value; this gives
 $0.311561\le\sum_P\mu_P[W_{\tw,P}]_+\le0.312034$. The conditions \eqref{eq:pairsupp} and the admissibility of
-$W^\ast$ are checked in integer arithmetic. All sums have non-negative terms, so their rounding error is at
-most $n2^{-53}$ relative for $n$ terms, and every result is moved by a factor $1\pm10^{-9}$ in the safe
-direction; this is an enclosure with a priori rounding bounds, not an operation-by-operation interval
-computation, and the rounding analysis has not been carried out sum by sum as in \cite[Section~4]{P13}. The
-lower end $1.133572$ exceeds $1.133+5\cdot10^{-4}$ by $7\cdot10^{-5}$, which is several thousand times the total padding.
+$W^\ast$ are checked in integer arithmetic.
+
+\emph{Rounding.} The treatment is that of \cite[Section~4]{P13}. The program works in binary floating point
+with $53$ digits, rounding to nearest; let $\mathsf u=2^{-53}$. Every sum in it has non-negative terms. If each of $n$
+such terms is computed with a relative error of at most $64\mathsf u$ and the terms are added in any order, the
+computed sum $\tilde S$ and the true sum $S$ satisfy
+\begin{equation}\label{eq:round}
+ \tilde S/G(n)\le S\le\tilde S\,G(n),\qquad G(n)=1+(n+64)\,2^{-52},
+\end{equation}
+because $(1+\mathsf u)^{n+63}\le G(n)$ and $(1-\mathsf u)^{n+63}\ge1/G(n)$ for $n\le2^{40}$. Every term is a product or
+quotient of at most six factors, each of which is a bound obtained earlier, an integer, a value of
+$\log(1+1/t)$, or a difference such as $\frac47-u-v$, $\vartheta_1(t)-t$ or $\lambda-u-v$ that is at least $0.13$
+and has relative error below $16\mathsf u$. Cell end points and cell measures are computed from exact integers with
+one division, not as differences of neighbouring grid points, and the arguments of $A_\pm$ are moved by the
+factor $1\pm10^{-12}$ and by one mesh point before the table is read. Each sum is multiplied or divided by its
+factor $G(n)$ at the place where it is formed; Table~\ref{tab:round} lists the sums. The factors compound along
+a chain: a value of $A_\pm$ at $s\le7$ depends on at most five layers, and a pattern mass on at most eleven
+convolutions followed by two sums, which gives at most $1.2\cdot10^{-10}$ and $2.2\cdot10^{-10}$ in the relative
+size of the bounds. After that each of the four terms is moved once more by the factor $1\pm10^{-9}$, and the
+final combination, three additions of numbers below $16$, by $10^{-12}$. The convolutions are direct sums of
+products, not fast Fourier transforms. This is an enclosure with a priori rounding bounds, not an
+operation-by-operation interval computation. The lower end $1.133572$ exceeds $1.133+5\cdot10^{-4}$ by
+$7\cdot10^{-5}$.
+
+\begin{table}[!ht]\centering\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{lrr}\toprule
+sum & terms $n\le$ & $G(n)-1\le$\\\midrule
+$A_\pm$: one layer $m\le s\le m+1$ (cumulative sum) & $100001$ & $2.3\cdot10^{-11}$\\
+pattern masses: one convolution, cells $1/67200$ ($1/100800$) & $56001$ ($84001$) & $1.3\cdot10^{-11}$ ($1.9\cdot10^{-11}$)\\
+pattern masses: sum over the cells of the last variable & $12088$ ($18136$) & $2.7\cdot10^{-12}$ ($4.1\cdot10^{-12}$)\\
+switched term: sum over the patterns with positive weight & $4336$ & $9.8\cdot10^{-13}$\\
+single marks: cells of one band & $44800$ & $1.0\cdot10^{-11}$\\
+pair marks: cells of one box & $360000$ & $8.0\cdot10^{-11}$\\\bottomrule
+\end{tabular}
+\caption{The sums of the enclosure program and their rounding factors \eqref{eq:round}, as printed by the
+program (largest value over the three functionals).}\label{tab:round}
+\end{table}
+
 The floating-point values of the first script, $1.13498$ and $1.14420$, lie in the enclosures of
 \textup{(b)}, and \textup{(d)} agrees with $[0.018911,0.024410]$ of \cite{P13}, where coarser bounds for the
 measure were used.
@@ -887,12 +1000,14 @@ and could be combined with the programme.
 
 The status of the results should be read with the following in mind. The margin of Theorem~\ref{thm:const}
 over the published $1.13$ is $0.0036$ against terms of size $6.7$ and $5.3$. The theorem depends on the weighted
-inequality with pair marks, on Lemma~\ref{lem:wf}, whose first version was false (Remark~\ref{rem:counter}),
-on the form \eqref{eq:support} of the linear sieve, and on the use of Lemma~\ref{lem:fw} with a factor $\beta$
+inequality with pair marks, on Lemmas~\ref{lem:wf} and~\ref{lem:wf2}, which replace a lemma that was false
+(Remark~\ref{rem:counter}), on the explicit form \eqref{eq:piece} of the sieve weights, which is taken from
+\cite{Li1} and not from \cite{Iw80b}, and on the use of Lemma~\ref{lem:fw} with a factor $\beta$
 that is a product of several primes (Lemma~\ref{lem:swband}); the form of Lemmas~\ref{lem:fg} and~\ref{lem:fw}
-is taken from \cite{LL}, including the use of case (C.3) for primes in an interval. None of these steps has
+is taken from \cite{LL} and agrees with \cite[Lemmas~2.5 and~2.8]{Wu04}; the use of case (C.3) for primes in an
+interval is derived from that form in the proof of \eqref{eq:L2}. None of these steps has
 been refereed, and until they have been, $1.133$ should be read as a claim with a written proof and not as an
-established improvement of $1.13$. Theorem~\ref{thm:short} does not use Lemma~\ref{lem:wf}, \eqref{eq:support}
+established improvement of $1.13$. Theorem~\ref{thm:short} does not use Lemma~\ref{lem:wf}, \eqref{eq:piece}
 or Lemma~\ref{lem:fw}, and can be checked separately. If only single primes are
 admitted as $\beta$, the value of the programme is $1.1355$ with other bands \cite{P12}, still above $1.13$ but
 without a certified weight. Theorem~\ref{thm:short} depends in the same way on \cite{P13} and on the form of

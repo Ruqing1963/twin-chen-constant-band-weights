@@ -33,9 +33,16 @@ Safe side of every term:
     the largest variable eliminated, 1/t at its largest (smallest) possible value; for the upper
     bound every cell combination that may meet the band of the largest variable is counted;
   * theta_P: sub-multiset ranges in exact integer arithmetic, theta at end points and break points.
-Rounding: all sums have non-negative terms (relative error <= n 2^-53 for n terms); every result is
-moved by a factor 1 +- 1e-9 in the safe direction.  This is an enclosure with a-priori rounding
-bounds, not an operation-by-operation interval computation.
+Rounding (IEEE-754 binary64, round to nearest, u = 2^-53), as in the enclosure program of Paper 13.
+Every sum in this file has non-negative terms.  If each of n such terms carries a relative error of
+at most 64 u and the terms are added in ANY order (numpy pairwise sums, cumulative sums, the direct
+sums of products of np.convolve), the computed sum S' satisfies S'/G(n) <= S <= S' G(n) with
+G(n) = 1 + (n + 64) 2^-52.  Each sum is moved by its own factor G(n) in the safe direction where it
+is formed (function note(); the largest factor per site is printed and stored).  Cell end points and
+cell measures are computed from exact integers with one division (and one log1p), never as
+differences of neighbouring grid points.  At the end each of the four terms is moved once more by
+1 +- 1e-9 and the final combination by 1e-12.  This is an enclosure with a-priori rounding bounds,
+not an operation-by-operation interval computation.  Printed decimals are rounded outwards.
 
 It does NOT check the sieve inequality itself (Theorem 1.1 of the paper).
 """
@@ -75,6 +82,21 @@ SH_PSI = {(0, 0): Fr(1, 16), (0, 1): _Q4, (0, 2): _Q4, (0, 3): _Q4, (0, 4): _Q4,
 SH_THETA = Fr(969, 1000)
 
 PAD = 1e-9
+BUDGET = {}
+
+
+def G(n):
+    """a-priori rounding factor for a sum of n non-negative terms, each with relative error <= 64 u,
+    added in any order in binary64 (u = 2^-53): computed/G(n) <= exact <= computed*G(n)."""
+    return 1.0 + (n + 64) * 2.0 ** -52
+
+
+def note(site, n):
+    """G(n) for a sum formed at `site`; the largest factor per site is recorded and printed."""
+    g = G(n)
+    if g - 1.0 > BUDGET.get(site, (0.0, 0))[0]:
+        BUDGET[site] = (g - 1.0, int(n))
+    return g
 
 
 def dn6(v):
@@ -104,20 +126,22 @@ if __name__ == "__main__":
     ApL = np.ones(npts); ApU = np.ones(npts)
     AmL = np.zeros(npts); AmU = np.zeros(npts)
 
-    def step(lo_src, up_src, m):
+    def step(lo_src, up_src, m, base_lo, base_up):
+        # one layer [m, m+1] of A' = (other A)(s-1)/(s-1): cumulative sums of N1 cells added to the value at s = m
         i = np.arange(m * N1, (m + 1) * N1)
         lo = lo_src[i - N1] / (sg[i + 1] - 1.0) / N1
         up = up_src[i + 1 - N1] / (sg[i] - 1.0) / N1
-        return np.cumsum(lo) * (1 - 1e-11), np.cumsum(up) * (1 + 1e-11)
+        g = note("A+- layer: cumulative sum over one unit of s", N1 + 1)
+        return (base_lo + np.cumsum(lo)) / g, (base_up + np.cumsum(up)) * g
 
     for m in range(2, SMAX):
-        lo, up = step(ApL, ApU, m)
-        AmL[m * N1 + 1:(m + 1) * N1 + 1] = AmL[m * N1] + lo
-        AmU[m * N1 + 1:(m + 1) * N1 + 1] = AmU[m * N1] + up
+        lo, up = step(ApL, ApU, m, AmL[m * N1], AmU[m * N1])
+        AmL[m * N1 + 1:(m + 1) * N1 + 1] = lo
+        AmU[m * N1 + 1:(m + 1) * N1 + 1] = up
         if m >= 3:
-            lo, up = step(AmL, AmU, m)
-            ApL[m * N1 + 1:(m + 1) * N1 + 1] = ApL[m * N1] + lo
-            ApU[m * N1 + 1:(m + 1) * N1 + 1] = ApU[m * N1] + up
+            lo, up = step(AmL, AmU, m, ApL[m * N1], ApU[m * N1])
+            ApL[m * N1 + 1:(m + 1) * N1 + 1] = lo
+            ApU[m * N1 + 1:(m + 1) * N1 + 1] = up
     say("check: A_-(4) in [%.6f, %.6f], exact log 3 = %.9f" % (dn6(AmL[4 * N1]), up6(AmU[4 * N1]), math.log(3)))
 
     def Ap_up(x):
@@ -182,14 +206,16 @@ if __name__ == "__main__":
             rest = list(cnt); rest[top] -= 1; rest = tuple(rest)
             g = ker(top)
             if sum(rest) == 0:
-                res = (LO[top], g)
+                res = (LO[top], g.copy(), g.copy())
             else:
-                off, a = prefix(rest)
+                off, au, al = prefix(rest)
                 room = NN - (off + LO[top])
                 if room < 0:
-                    res = (off + LO[top], np.zeros(1))
+                    res = (off + LO[top], np.zeros(1), np.zeros(1))
                 else:
-                    res = (off + LO[top], np.convolve(a[:room + 1], g[:room + 1])[:room + 1])
+                    gg = note("pattern masses: one convolution (each entry a sum of products)", room + 1)
+                    res = (off + LO[top], np.convolve(au[:room + 1], g[:room + 1])[:room + 1] * gg,
+                           np.convolve(al[:room + 1], g[:room + 1])[:room + 1] / gg)
             memo[cnt] = res
             return res
 
@@ -198,18 +224,20 @@ if __name__ == "__main__":
             k = sum(cnt)
             top = max(i for i in range(NB) if cnt[i])
             rest = list(cnt); rest[top] -= 1
-            off, a = prefix(tuple(rest))
-            J = off + np.arange(len(a))
+            off, au, al = prefix(tuple(rest))
+            J = off + np.arange(len(au))
             tmin = NN - J - (k - 1); tmax = NN - J      # range of the eliminated variable, in cells
             hit = (tmax > LO[top]) & (tmin < HI[top])
-            up = float(np.sum(a[hit] * NN / np.maximum(tmin[hit], LO[top])))
+            up = float(np.sum(au[hit] * NN / np.maximum(tmin[hit], LO[top])))
             ins = (tmin >= LO[top]) & (tmax <= HI[top])
-            lo = float(np.sum(a[ins] * NN / tmax[ins]))
+            lo = float(np.sum(al[ins] * NN / tmax[ins]))
             mult = 1
             for c in cnt:
                 mult *= factorial(c)
-            fac = 1e-11 * k + PAD
-            out[cnt] = (lo / mult * (1 - fac), up / mult * (1 + fac))
+            gg = note("pattern masses: sum over the cells of the last variable", len(au))
+            out[cnt] = (lo / mult / gg * (1 - PAD), up / mult * gg * (1 + PAD))
+        say("largest rank of a prefix that was convolved: %d (at most %d convolutions in a chain)"
+            % (max(sum(c) for c in memo), max(sum(c) for c in memo) - 1))
         return out
 
     # -------------------------------------------------------------- level function of the switched sums
@@ -283,15 +311,21 @@ if __name__ == "__main__":
             meas = np.log1p(1.0 / k)
             up = kappa * Ap_up(La / a0 * (1 + 1e-12)) / Lb * meas
             lo = kappa * Ap_lo(Lb / a0 * (1 - 1e-12)) / La * meas
-            marks_up += float(PHI[i]) * float(np.sum(up)) * (1 + PAD)
-            marks_lo += float(PHI[i]) * float(np.sum(lo)) * (1 - PAD)
+            g = note("single marks: sum over the cells of one band", len(k))
+            marks_up += float(PHI[i]) * float(np.sum(up)) * g * (1 + PAD)
+            marks_lo += float(PHI[i]) * float(np.sum(lo)) / g * (1 - PAD)
         pairs_lo = pairs_up = 0.0
         lam2f = float(lam2)
+        idx = np.arange(NPAIR + 1, dtype=np.float64)
         for (i, j), psi in PSI.items():
-            eu = np.linspace(EDGE[i] / UNIT, EDGE[i + 1] / UNIT, NPAIR + 1)
-            ev = np.linspace(EDGE[j] / UNIT, EDGE[j + 1] / UNIT, NPAIR + 1)
-            mu_u = np.log(eu[1:] / eu[:-1])[:, None]
-            mu_v = np.log(ev[1:] / ev[:-1])[None, :]
+            # cell end points and measures from exact integers and one division each (no differences
+            # of neighbouring grid points): end point (EDGE*NPAIR + idx*w)/(UNIT*NPAIR), measure of the
+            # cell [a, a + h] = log(1 + h/a) = log1p(w/(EDGE*NPAIR + idx*w))
+            wu = EDGE[i + 1] - EDGE[i]; wv = EDGE[j + 1] - EDGE[j]
+            nu_ = EDGE[i] * NPAIR + idx * wu; nv_ = EDGE[j] * NPAIR + idx * wv
+            eu = nu_ / (UNIT * NPAIR); ev = nv_ / (UNIT * NPAIR)
+            mu_u = np.log1p(wu / nu_[:-1])[:, None]
+            mu_v = np.log1p(wv / nv_[:-1])[None, :]
             Lmin = lam2f - eu[1:][:, None] - ev[1:][None, :]
             Lmax = lam2f - eu[:-1][:, None] - ev[:-1][None, :]
             lo = kappa * Am_lo(np.maximum(Lmin, 0) / a0 * (1 - 1e-12)) / Lmax * mu_u * mu_v
@@ -300,17 +334,21 @@ if __name__ == "__main__":
                 tri = np.triu(np.ones(lo.shape), 1) + 0.5 * np.eye(NPAIR)
                 lo = lo * tri
                 up = up * tri
-            pairs_lo += float(psi) * float(np.sum(lo)) * (1 - 1e-8)
-            pairs_up += float(psi) * float(np.sum(up)) * (1 + 1e-8)
+            g = note("pair marks: sum over the cells of one box", lo.size)
+            pairs_lo += float(psi) * float(np.sum(lo)) / g * (1 - PAD)
+            pairs_up += float(psi) * float(np.sum(up)) * g * (1 + PAD)
+        marks_up *= (1 + PAD); marks_lo *= (1 - PAD)        # sums over the bands / boxes (at most 33 terms)
+        pairs_up *= (1 + PAD); pairs_lo *= (1 - PAD)
         sw_up = sw_lo = 0.0
         for cnt, w in pos:
             K = float(Kfun(cnt))
             lo, up = mu[cnt]
             sw_up += K * float(w) * up
-            sw_lo += K * float(w) * lo
-        sw_up *= (1 + PAD); sw_lo *= (1 - PAD)
-        L_lo = root_lo - marks_up + pairs_lo - sw_up
-        L_up = root_up - marks_lo + pairs_up - sw_lo
+            sw_lo += K * (1 - 3e-12) * float(w) * lo
+        g = note("switched term: sum over the patterns with W > 0", len(pos))
+        sw_up *= g * (1 + PAD); sw_lo *= (1 - PAD) / g
+        L_lo = root_lo - marks_up + pairs_lo - sw_up - 1e-12
+        L_up = root_up - marks_lo + pairs_up - sw_lo + 1e-12
         say("")
         say("[%s]" % name)
         say("  (lower ends rounded down, upper ends rounded up, 6 decimals)")
@@ -443,12 +481,18 @@ if __name__ == "__main__":
     say("  twin constant, Hypothesis L     :  Lambda(W_tw) >= %.6f   (conditional)" % dn6(RES["TWIN-ML"]["Lambda"][0]))
     say("  short intervals, theta = 0.969  :  Lambda(W*)   >= %.6f   -> %s"
         % (dn6(RES["SHORT"]["Lambda"][0]), "POSITIVE" if RES["SHORT"]["Lambda"][0] > 0 else "not decided"))
+    say("")
+    say("a-priori rounding factors G(n) - 1 = (n + 64) 2^-52, largest per site (binary64, u = 2^-53):")
+    for site, (v, n) in BUDGET.items():
+        say("   %-66s n <= %8d   G - 1 = %.3e" % (site, n, v))
+    say("   final safety factor on each term: 1 +- %.0e ; final combination: -+ 1e-12" % PAD)
     say("time %.1fs" % (time.time() - T0))
     SUF = "" if (MULT_TW, MULT_SH) == (8, 8) else "_%d_%d" % (MULT_TW, MULT_SH)
     json.dump({"twin_weight": {"unit": TW_UNIT, "edges": TW_EDGE, "marked": TW_M, "phi": [str(x) for x in TW_PHI],
                                "psi": {"%d,%d" % k: str(v) for k, v in TW_PSI.items()}},
                "cells_twin": TW_UNIT * MULT_TW, "cells_short": SH_UNIT * MULT_SH,
                "theta_P_hist": {str(k): v for k, v in sorted(hist.items())},
+               "rounding_factors_minus_1": {k: {"value": v, "n": n} for k, (v, n) in BUDGET.items()},
                "results": RES, "seconds": time.time() - T0},
               open(os.path.join(HERE, "verify_twin_enclosure%s.json" % SUF), "w"), indent=1)
     open(os.path.join(HERE, "verify_twin_enclosure%s.log" % SUF), "w", encoding="utf-8").write("\n".join(LOG) + "\n")
