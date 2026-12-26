@@ -1,10 +1,10 @@
-check: A_-(4) in [1.098608955, 1.098615622], exact log 3 = 1.098612289
+check: A_-(4) in [1.098608, 1.098616], exact log 3 = 1.098612289
 W_tw: alpha0 = 1/12; band edges /8400 = [700, 868, 1036, 1200, 1368, 1536, 1680, 1848, 2016, 2184, 2400, 2600, 2800, 3024, 3192, 3360, 3528, 3696, 3864, 4032, 4200, 4620, 5040, 5880, 8400]; 12 marked bands
       phi = ['2/3', '2/3', '2/3', '11/18', '7/12', '5/9', '1/2', '1/2', '4/9', '7/18', '1/3', '1/3']
       psi = {(0, 0): '1/3', (0, 1): '1/3', (0, 2): '1/3', (0, 3): '5/18', (0, 4): '1/4', (0, 5): '2/9', (0, 6): '1/6', (0, 7): '1/6', (0, 8): '1/9', (0, 9): '1/18', (1, 1): '1/3', (1, 2): '1/3', (1, 3): '5/18', (1, 4): '1/4', (1, 5): '2/9', (1, 6): '1/6', (1, 7): '1/6', (1, 8): '1/9', (1, 9): '1/18', (2, 2): '1/3', (2, 3): '5/18', (2, 4): '1/4', (2, 5): '2/9', (2, 6): '1/6', (2, 7): '1/6', (2, 8): '1/9', (3, 3): '2/9', (3, 4): '7/36', (3, 5): '1/6', (3, 6): '1/9', (3, 7): '1/9', (4, 4): '1/6', (4, 5): '5/36'}
       support conditions of the single and pair marks: checked (exact)
 patterns of rank >= 3 meeting sum t = 1: 8482 ; with W_tw > 0: 4336 ; max W_tw = 12 ; max rank with W_tw > 0: 11
-masses: cells 1/67200, 5.2s;  sum mu_P [W_P]_+ in [0.311561, 0.312034]
+masses: cells 1/67200, 2.2s;  sum mu_P [W_P]_+ in [0.311561, 0.312034]
 levels theta_P of the switched patterns (value: share of sum mu_P [W_P]_+):
    theta_P in [0.50, 0.57): 0.0000
    theta_P in [0.57, 0.58): 0.0853
@@ -14,31 +14,64 @@ levels theta_P of the switched patterns (value: share of sum mu_P [W_P]_+):
    min theta_P = 4/7, max theta_P = 1259/2100
 
 [TWIN-PUB: published levels, units C_2 x/log^2 x]
+  (lower ends rounded down, upper ends rounded up, 6 decimals)
   root          in [6.737424, 6.737502]
-  single marks  in [5.313471, 5.313604]
-  pair marks    in [0.771694, 0.772694]
+  single marks  in [5.313471, 5.313605]
+  pair marks    in [0.771694, 0.772695]
   switched term in [1.060335, 1.061942]
-  Lambda        in [1.133573, 1.136389]
+  Lambda        in [1.133572, 1.136390]
 
 [TWIN-ML: CONDITIONAL on Hypothesis L (Maynard--Lichtman single-mark levels)]
+  (lower ends rounded down, upper ends rounded up, 6 decimals)
   root          in [6.737424, 6.737502]
   single marks  in [5.304251, 5.304384]
-  pair marks    in [0.771694, 0.772694]
+  pair marks    in [0.771694, 0.772695]
   switched term in [1.060335, 1.061942]
-  Lambda        in [1.142793, 1.145609]
+  Lambda        in [1.142793, 1.145610]
 
 W* (Paper 13): alpha0 = 9/125; band edges /2000 = [144, 156, 200, 268, 310, 367, 402, 626, 648, 2000]; theta = 969/1000, lambda = 469/1000, c_sw = 31/400
 patterns: 5347 ; largest band starting at or below c_sw: 1, of which with W* > 0: 0  -> admissible
+boundary patterns (sum of lower band ends = 1, rank >= 3): 28 ; largest band starting at or below c_sw: 0, of which with W* > 0: 0
+   (0, 0, 2, 1, 3, 0, 1, 0, 0)  W* = -1/8
+   (0, 0, 10, 0, 0, 0, 0, 0, 0)  W* = 6
+   (0, 1, 4, 0, 1, 2, 0, 0, 0)  W* = 5/4
+   (0, 2, 4, 1, 2, 0, 0, 0, 0)  W* = 33/8
+   (0, 3, 1, 0, 3, 0, 1, 0, 0)  W* = 3/4
+   (0, 5, 3, 0, 2, 0, 0, 0, 0)  W* = 23/4
+   (2, 0, 2, 1, 1, 2, 0, 0, 0)  W* = 13/16
+   (2, 0, 5, 0, 1, 0, 1, 0, 0)  W* = 39/16
+   (2, 1, 0, 0, 3, 0, 0, 1, 0)  W* = -5/16
+   (2, 1, 2, 2, 2, 0, 0, 0, 0)  W* = 63/16
+   (2, 2, 7, 0, 0, 0, 0, 0, 0)  W* = 123/16
+   (2, 3, 1, 0, 1, 2, 0, 0, 0)  W* = 35/16
+   (2, 4, 1, 1, 2, 0, 0, 0, 0)  W* = 89/16
+   (2, 7, 0, 0, 2, 0, 0, 0, 0)  W* = 119/16
+   (4, 0, 0, 0, 2, 0, 2, 0, 0)  W* = -9/8
+   (4, 0, 0, 3, 2, 0, 0, 0, 0)  W* = 3
+   (4, 1, 0, 0, 2, 0, 0, 0, 1)  W* = 1/2
+   (4, 1, 5, 1, 0, 0, 0, 0, 0)  W* = 27/4
+   (4, 2, 2, 0, 1, 0, 1, 0, 0)  W* = 23/8
+   (4, 4, 4, 0, 0, 0, 0, 0, 0)  W* = 71/8
+   (6, 0, 0, 0, 0, 2, 1, 0, 0)  W* = -27/16
+   (6, 0, 1, 0, 1, 0, 0, 1, 0)  W* = -3/16
+   (6, 0, 3, 2, 0, 0, 0, 0, 0)  W* = 81/16
+   (6, 1, 0, 1, 1, 0, 1, 0, 0)  W* = 19/16
+   (6, 3, 2, 1, 0, 0, 0, 0, 0)  W* = 115/16
+   (6, 6, 1, 0, 0, 0, 0, 0, 0)  W* = 153/16
+   (8, 0, 1, 0, 0, 0, 0, 0, 1)  W* = -7/8
+   (8, 2, 0, 2, 0, 0, 0, 0, 0)  W* = 19/4
+least lower end e of the largest band over the admissible patterns: 39/500 ; 1 - e = 461/500 < (5 theta - 3)/2 = 369/400
 
 [SHORT: theta = 0.969, units (C_2/2) x^theta/log^2 x]
-  root          in [15.595645, 15.595825]
+  (lower ends rounded down, upper ends rounded up, 6 decimals)
+  root          in [15.595644, 15.595825]
   single marks  in [13.432004, 13.432315]
-  pair marks    in [1.394026, 1.395806]
-  switched term in [3.535178, 3.537838]
-  Lambda        in [0.019518, 0.024448]
+  pair marks    in [1.394026, 1.395807]
+  switched term in [3.535178, 3.537839]
+  Lambda        in [0.019518, 0.024449]
 
 SUMMARY
-  twin constant, published levels :  Lambda(W_tw) >= 1.133573   (published: 1.104 Wu, 1.13 Cai)
+  twin constant, published levels :  Lambda(W_tw) >= 1.133572   (published: 1.104 Wu, 1.13 Cai)
   twin constant, Hypothesis L     :  Lambda(W_tw) >= 1.142793   (conditional)
   short intervals, theta = 0.969  :  Lambda(W*)   >= 0.019518   -> POSITIVE
-time 10.9s
+time 5.0s

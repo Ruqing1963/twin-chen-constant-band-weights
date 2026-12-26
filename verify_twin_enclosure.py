@@ -76,6 +76,16 @@ SH_THETA = Fr(969, 1000)
 
 PAD = 1e-9
 
+
+def dn6(v):
+    """v rounded down to 6 decimals (printed lower ends)."""
+    return math.floor(v * 1e6 - 1e-7) / 1e6
+
+
+def up6(v):
+    """v rounded up to 6 decimals (printed upper ends)."""
+    return math.ceil(v * 1e6 + 1e-7) / 1e6
+
 if __name__ == "__main__":
     T0 = time.time()
     HERE = os.path.dirname(os.path.abspath(__file__))
@@ -108,7 +118,7 @@ if __name__ == "__main__":
             lo, up = step(AmL, AmU, m)
             ApL[m * N1 + 1:(m + 1) * N1 + 1] = ApL[m * N1] + lo
             ApU[m * N1 + 1:(m + 1) * N1 + 1] = ApU[m * N1] + up
-    say("check: A_-(4) in [%.9f, %.9f], exact log 3 = %.9f" % (AmL[4 * N1], AmU[4 * N1], math.log(3)))
+    say("check: A_-(4) in [%.6f, %.6f], exact log 3 = %.9f" % (dn6(AmL[4 * N1]), up6(AmU[4 * N1]), math.log(3)))
 
     def Ap_up(x):
         x = np.maximum(x, 1.0)
@@ -125,15 +135,16 @@ if __name__ == "__main__":
         return AmU[np.clip(np.ceil(x * N1 * (1 + 1e-13)).astype(np.int64) + 1, 0, npts - 1)]
 
     # -------------------------------------------------------------- patterns and masses
-    def patterns(EDGE, UNIT, PHI, PSI):
-        """all count vectors of rank >= 3 that can meet sum t = 1 (exact), with the weight W_P."""
+    def patterns(EDGE, UNIT, PHI, PSI, boundary=False):
+        """all count vectors of rank >= 3 that can meet sum t = 1 (exact), with the weight W_P;
+        boundary=True: instead the patterns with sigma^- = 1 exactly (mass 0; integers just above x)."""
         NB = len(EDGE) - 1
         out = []
         cnt = [0] * NB
 
         def rec(i, smin, smax, k):
             if i == NB:
-                if k >= 3 and smin < UNIT < smax:
+                if k >= 3 and ((smin == UNIT) if boundary else (smin < UNIT < smax)):
                     w = Fr(1) - sum(PHI[a] * cnt[a] for a in range(NB) if cnt[a])
                     for (a, b), v in PSI.items():
                         if cnt[a] and cnt[b]:
@@ -141,7 +152,7 @@ if __name__ == "__main__":
                     out.append((tuple(cnt), w))
                 return
             c = 0
-            while smin + c * EDGE[i] < UNIT:
+            while smin + c * EDGE[i] < UNIT + (1 if boundary else 0):
                 cnt[i] = c
                 rec(i + 1, smin + c * EDGE[i], smax + c * EDGE[i + 1], k + c)
                 c += 1
@@ -302,11 +313,12 @@ if __name__ == "__main__":
         L_up = root_up - marks_lo + pairs_up - sw_lo
         say("")
         say("[%s]" % name)
-        say("  root          in [%.6f, %.6f]" % (root_lo, root_up))
-        say("  single marks  in [%.6f, %.6f]" % (marks_lo, marks_up))
-        say("  pair marks    in [%.6f, %.6f]" % (pairs_lo, pairs_up))
-        say("  switched term in [%.6f, %.6f]" % (sw_lo, sw_up))
-        say("  Lambda        in [%.6f, %.6f]" % (L_lo, L_up))
+        say("  (lower ends rounded down, upper ends rounded up, 6 decimals)")
+        say("  root          in [%.6f, %.6f]" % (dn6(root_lo), up6(root_up)))
+        say("  single marks  in [%.6f, %.6f]" % (dn6(marks_lo), up6(marks_up)))
+        say("  pair marks    in [%.6f, %.6f]" % (dn6(pairs_lo), up6(pairs_up)))
+        say("  switched term in [%.6f, %.6f]" % (dn6(sw_lo), up6(sw_up)))
+        say("  Lambda        in [%.6f, %.6f]" % (dn6(L_lo), up6(L_up)))
         return {"root": [root_lo, root_up], "marks": [marks_lo, marks_up], "pairs": [pairs_lo, pairs_up],
                 "switched": [sw_lo, sw_up], "Lambda": [L_lo, L_up]}
 
@@ -333,8 +345,8 @@ if __name__ == "__main__":
     t1 = time.time()
     mu = mass_table(TW_EDGE, TW_UNIT, MULT_TW, [c for c, _ in pos])
     say("masses: cells 1/%d, %.1fs;  sum mu_P [W_P]_+ in [%.6f, %.6f]"
-        % (TW_UNIT * MULT_TW, time.time() - t1, sum(float(w) * mu[c][0] for c, w in pos),
-           sum(float(w) * mu[c][1] for c, w in pos)))
+        % (TW_UNIT * MULT_TW, time.time() - t1, dn6(sum(float(w) * mu[c][0] for c, w in pos) * (1 - PAD)),
+           up6(sum(float(w) * mu[c][1] for c, w in pos) * (1 + PAD))))
     THP = {c: theta_P(c, TW_EDGE) for c, _ in pos}
     hist = {}
     for c, w in pos:
@@ -398,6 +410,22 @@ if __name__ == "__main__":
         % (len(pats_s), len(inad), len(bad), "admissible" if not bad else "NOT ADMISSIBLE"))
     if bad:
         raise SystemExit("weight not admissible")
+    # boundary patterns sigma^- = 1 (mass 0): integers n in (x, x + h + 2] may have them, so the
+    # admissibility condition W_P <= 0 is checked for them as well (exact)
+    bnd = patterns(SH_EDGE, SH_UNIT, SH_PHI, SH_PSI, boundary=True)
+    bnd_inad = [(c, w) for c, w in bnd if not Fr(SH_EDGE[max(i for i in range(NBs) if c[i])], SH_UNIT) > csw]
+    bnd_bad = [(c, w) for c, w in bnd_inad if w > 0]
+    say("boundary patterns (sum of lower band ends = 1, rank >= 3): %d ; largest band starting at or below c_sw: %d, "
+        "of which with W* > 0: %d" % (len(bnd), len(bnd_inad), len(bnd_bad)))
+    for c, w in bnd:
+        say("   %s  W* = %s" % (c, w))
+    if bnd_bad:
+        raise SystemExit("weight not admissible (boundary pattern)")
+    e_first_adm = min(Fr(SH_EDGE[max(i for i in range(NBs) if c[i])], SH_UNIT)
+                      for c, w in pats_s + bnd if Fr(SH_EDGE[max(i for i in range(NBs) if c[i])], SH_UNIT) > csw)
+    say("least lower end e of the largest band over the admissible patterns: %s ; 1 - e = %s < (5 theta - 3)/2 = %s"
+        % (e_first_adm, 1 - e_first_adm, (5 * SH_THETA - 3) / 2))
+    assert 1 - e_first_adm < (5 * SH_THETA - 3) / 2
     pos_s = [(c, w) for c, w in pats_s if w > 0]
     mu_s = mass_table(SH_EDGE, SH_UNIT, MULT_SH, [c for c, _ in pos_s])
     lamf = float(lam)
@@ -411,15 +439,16 @@ if __name__ == "__main__":
 
     say("")
     say("SUMMARY")
-    say("  twin constant, published levels :  Lambda(W_tw) >= %.6f   (published: 1.104 Wu, 1.13 Cai)" % RES["TWIN-PUB"]["Lambda"][0])
-    say("  twin constant, Hypothesis L     :  Lambda(W_tw) >= %.6f   (conditional)" % RES["TWIN-ML"]["Lambda"][0])
+    say("  twin constant, published levels :  Lambda(W_tw) >= %.6f   (published: 1.104 Wu, 1.13 Cai)" % dn6(RES["TWIN-PUB"]["Lambda"][0]))
+    say("  twin constant, Hypothesis L     :  Lambda(W_tw) >= %.6f   (conditional)" % dn6(RES["TWIN-ML"]["Lambda"][0]))
     say("  short intervals, theta = 0.969  :  Lambda(W*)   >= %.6f   -> %s"
-        % (RES["SHORT"]["Lambda"][0], "POSITIVE" if RES["SHORT"]["Lambda"][0] > 0 else "not decided"))
+        % (dn6(RES["SHORT"]["Lambda"][0]), "POSITIVE" if RES["SHORT"]["Lambda"][0] > 0 else "not decided"))
     say("time %.1fs" % (time.time() - T0))
+    SUF = "" if (MULT_TW, MULT_SH) == (8, 8) else "_%d_%d" % (MULT_TW, MULT_SH)
     json.dump({"twin_weight": {"unit": TW_UNIT, "edges": TW_EDGE, "marked": TW_M, "phi": [str(x) for x in TW_PHI],
                                "psi": {"%d,%d" % k: str(v) for k, v in TW_PSI.items()}},
                "cells_twin": TW_UNIT * MULT_TW, "cells_short": SH_UNIT * MULT_SH,
                "theta_P_hist": {str(k): v for k, v in sorted(hist.items())},
                "results": RES, "seconds": time.time() - T0},
-              open(os.path.join(HERE, "verify_twin_enclosure.json"), "w"), indent=1)
-    open(os.path.join(HERE, "verify_twin_enclosure.log"), "w", encoding="utf-8").write("\n".join(LOG) + "\n")
+              open(os.path.join(HERE, "verify_twin_enclosure%s.json" % SUF), "w"), indent=1)
+    open(os.path.join(HERE, "verify_twin_enclosure%s.log" % SUF), "w", encoding="utf-8").write("\n".join(LOG) + "\n")

@@ -1,27 +1,53 @@
 # Paper 14 — constant in Chen's theorem for twin primes; p + 2 = P_2 in short intervals
 
-Status 2026-12-24: draft, 13 pages, not refereed.
+Status 2026-12-26: draft, 18 pages, not refereed; revised after the internal review of commit cabbf44
+(review verdict: major revision, 1.133 not to be treated as proved until Lemma 2.6(ii) is replaced).
 
 Repository: https://github.com/Ruqing1963/twin-chen-constant-band-weights
 
 ## Files
 - `paper14_twin_chen_draft.tex/.pdf` — draft.
 - `twin_chen_lp.py` — linear programme, single thread, about 70 s. Writes `twin_chen_lp.json/.log`.
-- `verify_twin_enclosure.py` — independent enclosure, single thread, about 11 s
-  (arguments: mesh multipliers, default `8 8`). Writes `verify_twin_enclosure.json/.log`.
-  It also holds the exact data of the weight `W_tw` (read by the first script).
+- `verify_twin_enclosure.py` — independent enclosure, single thread, about 10 s
+  (arguments: mesh multipliers, default `8 8`). Writes `verify_twin_enclosure.json/.log`; with other
+  arguments the files get a suffix (`verify_twin_enclosure_12_12.json/.log`). Printed lower ends are rounded
+  down and upper ends up. It also holds the exact data of the weight `W_tw` (read by the first script).
 - `make_paper14_figures.py` — `fig1_twin_constant_history.pdf`, `fig2_level_data.pdf`, `fig3_weights_and_scan.pdf`.
 
 ## Results in the draft
-- Theorem 1.3: pi_{1,2}(x) >= 1.133 C_2 x/log^2 x. Enclosure Lambda(W_tw) in [1.133573, 1.136389].
+- Theorem 1.3: pi_{1,2}(x) >= 1.133 C_2 x/log^2 x. Enclosure Lambda(W_tw) in [1.133572, 1.136390]
+  (finer run `12 12`: [1.133840, 1.136122]).
   Input: linear sieve with well-factorable weights, BFI level 4/7, Fouvry–Grupp Theorem 2,
   level function theta(nu) of Wu 2004 Lemma 2.5 in the switching step, with nu the size of ANY sub-product
   of the prime factors (this sub-product rule is the source of the gain: with level 4/7 for every switched
   pattern the programme gives only 1.105).
 - Theorem 1.4: (x, x + x^0.969] contains >> x^0.969/log^2 x primes p with p + 2 = P_2
   (Wu 1994: 0.973; Salerno–Vitolo: 0.9729). Same functional and weight as Paper 13, enclosure recomputed:
-  [0.019518, 0.024448].
-- Proposition 1.6 (conditional on Hypothesis L = Maynard–Lichtman levels for single marks): 1.142.
+  [0.019518, 0.024449]. Does not use Lemma 2.7 or well-factorable weights; can be refereed separately.
+- Proposition 1.6 (conditional on Hypothesis L = Maynard–Lichtman levels for single marks): 1.142
+  ([1.142793, 1.145610]).
+
+## Revision of 2026-12-26 (answers to the review)
+1. Lemma 2.6(ii) of cabbf44 was false (reviewer's counterexample: both sets {7,11,13}; now Remark 2.8).
+   New Lemma 2.7 requires two separated sets of primes (every p_1 below every p_2) and sieve weights supported
+   on d | P(w); the convolution factors are first restricted to w-smooth integers, which gives uniqueness of
+   the representation. The proof of (3.7) now uses one partition for both variables, applies the sieve cell by
+   cell with one level per cell, and discards the diagonal cells, the cells near the upper sides and the cells
+   with Q < z^2 (non-negative sieve sums in a lower bound); the lost integral is O(eps_1 + eta_1).
+2. Proof of (3.6): near t = 2/7 case (C.1) fails (Q_1 < Q_2) and (C.2) is used; in (C.3) prime powers are
+   removed and log p by partial summation; the primes in [x^{1/3 - 2 eps}, x^{1/3}) are bounded from above with
+   the Bombieri–Vinogradov level 1/2 and a fixed sieve parameter x^{1/20} (they enter with the negative sign
+   and cannot be dropped).
+3. Switching: pairs (m, b) with a common prime are counted separately, O(x/z); Lemma 2.6: large moduli with
+   N/phi(k) and phi(k) >> sqrt k; Definition 1.1(b): theta(nu) >= 4/7 only for 1/14 <= nu <= 3/7
+   (theta(1/15) = 17/30), and nu >= alpha_0 >= 1/13 here.
+4. Section 4 (short intervals) rewritten: theta < 1; realisable patterns sigma^- <= 1 < sigma^+ (integers lie
+   above x, so the boundary patterns are sigma^- = 1, not sigma^+ = 1 as in Paper 13); admissibility includes
+   the 28 boundary patterns (checked exactly by the program); a < 4 x^{1-e} with a strict margin in the
+   exponent; pair kernel extended by zero for lambda - u - v <= 2 alpha_0.
+5. All printed enclosures are rounded outward (1.133573 -> 1.133572, 1.136389 -> 1.136390, etc.); stability
+   run `12 12` added.
+6. Bibliography: [LL] is J. Li, J. Liu, "Theorem (1+1.9) on the Goldbach conjecture", arXiv:2606.05224v2.
 
 ## Corrections to the brief
 - 1.104 for twin primes is Wu 2004 (Acta Arith. 114), not Wu 2008 (Acta Arith. 131, Goldbach 0.899 only).
@@ -32,11 +58,19 @@ Repository: https://github.com/Ruqing1963/twin-chen-constant-band-weights
 - Larger levels (Lichtman) change the constant by less than 0.01 in this framework; ceiling of the method 1.16.
 
 ## Open points
-1. Lemmas 2.3 and 2.4 are used in the form quoted in Li–Liu (arXiv:2606.05224, Lemmas 3.4, 3.6); originals
-   (Fouvry–Grupp 1986, Fouvry 1984, Wu 2004 Lemma 2.5) not read. Case (C.3) is used for primes in an interval.
-2. Lemma 2.5 (Siegel–Walfisz condition for products of primes from bands) and Lemma 2.6 (well-factorable
-   weights with one or two prescribed large primes) are written here and unrefereed.
-3. Hypothesis L: passage from Lichtman, Corollary 3.8 (factorisation of moduli) to the sieve remainder not re-derived.
-4. Bibliographic details of Table 1 are taken from the reference lists of the two preprints; the entries
+1. Remark 2.2: the linear sieve is used in the form "lambda_l restricted to d | P(w) is well-factorable, and
+   does not depend on the sequence". This is how BFI Theorem 10 is applied to the sieve remainder in the
+   literature, but it is NOT re-derived from Iwaniec 1980 and [LL, Lemma 2.5] does not state it. Lemma 2.7 and
+   Theorem 1.3 depend on it.
+2. Lemmas 2.4 and 2.5 are used in the form quoted in Li–Liu (Lemmas 3.6, 3.4); originals (Fouvry–Grupp 1986,
+   Fouvry 1984, Wu 2004 Lemma 2.5) not read. Case (C.3) is stated in [LL] with xi = Lambda; its use for Lambda
+   restricted to an interval, uniformly in the interval, is an assumption.
+3. Lemma 2.6 (Siegel–Walfisz condition for products of primes from bands) and Lemma 2.7 are written here and
+   unrefereed.
+4. Hypothesis L: passage from Lichtman, Corollary 3.8 (factorisation of moduli) to the sieve remainder not re-derived.
+5. The rounding analysis of the enclosure is a global a-priori bound (factor 1 +- 1e-9), not the sum-by-sum
+   analysis of Paper 13 and not interval arithmetic.
+6. Bibliographic details of Table 1 are taken from the reference lists of the two preprints; the entries
    for Chen 1978, Halberstam 1975, Liu 1990 and Cai 2008 (Chinese Ann. Math.) should be checked against the journals.
-5. Whether 0.972 / 0.971 / 0.97 (Cai–Lu, Wu, Cai) are stated in print for the twin form was not determined.
+7. Whether 0.972 / 0.971 / 0.97 (Cai–Lu, Wu, Cai) are stated in print for the twin form was not determined.
+8. Paper 20 (twin branch) uses the same Lemma and switching count and has to be revised in the same way.
