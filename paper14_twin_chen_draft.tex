@@ -287,9 +287,20 @@ with $\lambda^{(r)}$ the weights of a sieve of level $D^{\eta}$ for the primes b
 $\sum_r|\mathbf D^\pm_r|\le\exp(\eta^{-3})$. The inner sum is over ordered $r$-tuples of distinct primes, and for
 squarefree $d$ it equals $\gamma\sum_{d=bq}\lambda^{(r)}(b)$, the second sum being over the factorisations in
 which $q$ has, for each of the distinct sets among $J_1,\dots,J_r$, as many prime factors in it as its
-multiplicity; this is $\sum_{d\mid P(w)}\Lambda(d)R_d$ with $\Lambda$ as in \eqref{eq:piece}. We have read
-\cite{Li1}; we could not obtain \cite{Iw80b} and have not compared the two constructions, and in \cite{Li1} the
-lower bound is stated to be analogous to the upper bound without being written out. The function $\Lambda$ of
+multiplicity; this is $\sum_{d\mid P(w)}\Lambda(d)R_d$ with $\Lambda$ as in \eqref{eq:piece}. We have
+checked \cite[Theorem~4, (11), (18)]{Iw80b}, where the remainder of the lower bound is written out explicitly
+with the same parameters $\tau=\eta^9$, $u=D^{\eta^2}$ and the same grid $D^{\eta^2(1+\tau)^i}$ (there $\varepsilon$
+and $\eta$ stand for our $\eta$ and $\tau$). Condition (b) follows from the conditions of \cite{Iw80b}: these are
+$D_1<D^{1/2}$ and $D_1\cdots D_{m-1}D_m^3<D$ for the odd $m$ (upper bound) or the even $m$ (lower bound); for
+such $m$ this gives $D_1\cdots D_{m-1}D_m^2<D$ at once, for the other $m\ge2$ it follows from
+$D_1\cdots D_{m-1}D_m^2\le D_1\cdots D_{m-2}D_{m-1}^3$, because $D_m\le D_{m-1}$, and for $m=1$ in the lower bound
+from $D_1^2<D$. The two constructions are not the same, however. In \cite{Iw80b} the primes are taken with
+$D_j\le p<D_j^{1+\tau}$, and repeated sets are handled without a factor $1/\gamma$: the terms with the adverse
+sign are restricted to strictly decreasing $D_1>\dots>D_r$ (with $D^{1/(1+\tau)}$ in place of $D$ in the
+conditions), and in the terms with the favourable sign repetitions are admitted and counted with their
+multiplicity. The symmetric normalisation by $1/\gamma$ in \eqref{eq:piece} is the construction of Friedlander
+and Iwaniec as written out in \cite{Li1}, where the lower bound is stated to be analogous to the upper bound
+without being written out; we use \eqref{eq:piece} on the authority of \cite{Li1}. The function $\Lambda$ of
 \eqref{eq:piece} is defined on all integers; it does not vanish on the integers $d=bq$ in which $q$ has a
 repeated prime factor, and the indicator function of the squarefree integers among its support is in general
 \emph{not} well-factorable (Remark~\ref{rem:counter}). Lemma~\ref{lem:wf} shows that $\Lambda$ itself is
@@ -414,7 +425,7 @@ $g(q)=\sum_{q=p_1p_2d,\ p_1\in\cI_1,\ p_2\in\cI_2}\Lambda(d)$.
 \item Let $c(q)\ge0$ be defined for all positive integers $q$, with $c(q)\le C_0(x/q+1)$, and let $m\ge1$ be
 an integer whose prime factors are $\ge w$. Then
 \begin{equation}\label{eq:nonsq}
- \sum_{d\nmid P(w)}|\Lambda(d)|\,c(md)\le2C_0\Bigl(\frac{x}{mQ^{\eta^2}}+Q^{1+2\eta}\Bigr),
+ \sum_{d\nmid P(w)}|\Lambda(d)|\,c(md)\le2C_0\Bigl(\frac{x\,(1+2\log Q)}{mQ^{\eta^2}}+Q^{1+2\eta}\Bigr),
 \end{equation}
 where the sum is over the positive integers $d$ that do not divide $P(w)$.
 \end{enumerate}
@@ -439,9 +450,12 @@ formula for $g$ is the definition of the convolution.
 $[u,w)$; such a $d$ divides $P(w)$ unless $\ell^2\mid q$ for a prime $\ell\ge u=Q^{\eta^2}$. Since $|\Lambda|\le1$
 and $\Lambda(d)=0$ for $d>Q^{1+2\eta}$,
 \[
- \sum_{d\nmid P(w)}|\Lambda(d)|\,c(md)\le C_0\sum_{\ell\ge u}\ \sum_{\substack{d\le Q^{1+2\eta}\\ \ell^2\mid d}}\Bigl(\frac x{md}+1\Bigr)
- \le C_0\Bigl(\frac{2x}{mu}+Q^{1+2\eta}\Bigr).\qedhere
+ \sum_{d\nmid P(w)}|\Lambda(d)|\,c(md)\le C_0\sum_{\ell\ge u}\ \sum_{\substack{d\le Q^{1+2\eta}\\ \ell^2\mid d}}\Bigl(\frac x{md}+1\Bigr).
 \]
+Write $d=\ell^2k$ with $k\le Q^{1+2\eta}/\ell^2$. The inner sum is at most
+$\ell^{-2}\bigl(x\,m^{-1}(1+\log Q^{1+2\eta})+Q^{1+2\eta}\bigr)$, because $\sum_{k\le y}1/k\le1+\log y$ for $y\ge1$ and the
+sum is empty for $y<1$. Since $\sum_{\ell\ge u}\ell^{-2}\le2/u$, $u\ge1$ and $(1+2\eta)\log Q\le2\log Q$, this gives
+\eqref{eq:nonsq}.
 \end{proof}
 
 \begin{remark}\label{rem:counter}
@@ -509,13 +523,14 @@ of $\Lambda_{\tw}$ follow from the convexity of $x\mapsto[x]_+$.
 \emph{Conventions.} In this section and the next, ``Lemma~\ref{lem:sieve} with level $D$'' means
 Lemma~\ref{lem:sieve} with the parameter $D^{1/(1+2\eta)}$. By Lemma~\ref{lem:wf2}(i) the functions $\Lambda_l^\pm$
 are then well-factorable of level $D$; in the main terms $s$ is replaced by $s/(1+2\eta)$, which must be $\ge2$
-and which changes them by a factor $1+O(\eta)$, since $F$ and $f$ are Lipschitz continuous on $[2,\infty)$.
+and which changes $F(s)$ and $f(s)$ by $O(\eta)$, since $F$ and $f$ are Lipschitz continuous on $[2,\infty)$ and
+$s\le1/\alpha_0$ in every application (a relative error is not available for $f$, because $f(2)=0$).
 Secondly, the remainders of Lemma~\ref{lem:sieve} are sums over $d\mid P(w)$, and the mean value theorems are
 statements about sums over all $d$. For every sequence $\cB$ below, $R_q=|\cB_q|-X/\varphi(q)$ is defined for all
 odd $q$ and $|\cB_q|+X/\varphi(q)\ll\cL(x/q+1)$. All levels are between $x^{1/10}$ and $x^{3/5}$, so that
 $u\ge x^{\eta^2/10}$, and by \eqref{eq:nonsq}, for every integer $m$ whose prime factors are $\ge w$,
 \begin{equation}\label{eq:alld}
- \sum_{d\mid P(w)}\Lambda_l^\pm(d)R_{md}=\sum_{d}\Lambda_l^\pm(d)R_{md}+O\Bigl(\cL\Bigl(\frac x{m\,x^{\eta^2/10}}+x^{3/5}\Bigr)\Bigr).
+ \sum_{d\mid P(w)}\Lambda_l^\pm(d)R_{md}=\sum_{d}\Lambda_l^\pm(d)R_{md}+O\Bigl(\cL\Bigl(\frac{x\,\cL}{m\,x^{\eta^2/10}}+x^{3/5}\Bigr)\Bigr).
 \end{equation}
 The moduli $m$ that occur are $m=1$, $m=p$ and $m=p_1p_2$ with $p_1p_2\le x^{4/7}/z^2$ (so that the level of the
 sieve is at most $x^{4/7}/m$ and the last term may be replaced by $x^{3/5}/m$ in these cases); the sum of the
@@ -669,7 +684,7 @@ smaller than $w$; Lemma~\ref{lem:sieve} with this $w$, $s=2$, $F(2)=e^{\gamma}$ 
  =\Bigl(\frac2{\vartheta_P}+O(\delta_1+\eta)\Bigr)\frac{C_2X}{\cL}+o(H).
 \end{equation}
 Finally we bound $X$, the number of pairs $(m,b)$ in the boxes that were kept. If $(m,b)=1$ then $n=mb$ is
-squarefree with pattern $P$, and each such $n$ arises from exactly $c_S$ pairs. If $(m,b)>1$ then
+squarefree with pattern $P$, and each such $n$ arises from at most $c_S$ of the pairs that were kept. If $(m,b)>1$ then
 $\ell^2\mid mb$ for a prime $\ell\ge z$; the number of integers $n\le x+2$ divisible by such a square is
 $\le\sum_{\ell\ge z}(x+2)\ell^{-2}\ll x/z$, and each $n$ is $mb$ for at most $2^{2/\alpha_0}$ pairs, because
 $m$ and $b$ are squarefree with at most $1/\alpha_0$ prime factors each. Hence
