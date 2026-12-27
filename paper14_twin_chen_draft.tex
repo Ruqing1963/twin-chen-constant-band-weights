@@ -322,7 +322,7 @@ Let $a\ne0$ be fixed, $A,\varepsilon>0$, and $\lambda$ well-factorable of level 
 \]
 \end{lemma}
 
-\begin{lemma}[Fouvry and Grupp {\cite[Theorem~2]{FG}}]\label{lem:fg}
+\begin{lemma}[Fouvry and Grupp {\cite[Theorem~2 and its corollary]{FG89}}; in the form of {\cite[Lemma~2.8]{Wu04}}]\label{lem:fg}
 Let $a\ne0$ be fixed, $A,\varepsilon>0$, $\lambda$ well-factorable of level $Q_1$, and $\xi$ a function with
 $|\xi(q)|\le\log x$ and $\xi(q)=0$ for $q>Q_2$. Then
 \[
@@ -334,7 +334,7 @@ $q\le Q_2$, $Q_1Q_2\le x^{11/20-\varepsilon}$ and $Q_2\le x^{1/3-\varepsilon}$. 
 $A$ and $\varepsilon$ only.
 \end{lemma}
 
-\begin{lemma}[Fouvry \cite{Fo84}, Fouvry and Grupp \cite{FG}; in the form of {\cite[Lemma~2.5]{Wu04}}]\label{lem:fw}
+\begin{lemma}[Fouvry \cite{Fo87}, Iwaniec and Pomyka{\l}a \cite{IP}, Fouvry and Grupp \cite{FG}; in the form of {\cite[Lemma~2.5]{Wu04}}]\label{lem:fw}
 Let $a\ne0$ be fixed, $A,\varepsilon>0$, $M,N\ge1$, $X=MN$, $N=X^{\nu}$ with $\varepsilon\le\nu\le1-\varepsilon$.
 Let $\alpha$ be supported on $[M,2M]$ and $\beta$ on $[N,2N]$, with $|\alpha|,|\beta|\le1$, and suppose that
 $\beta(n)=0$ if $n$ has a prime factor below $\exp((\log\log n)^2)$ and that $\beta$ satisfies the
@@ -351,8 +351,17 @@ with $\theta$ as in Definition~\textup{\ref{def:data}(b)}.
 
 We use Lemmas~\ref{lem:fg} and~\ref{lem:fw} as they are quoted in \cite[Lemmas~3.6 and~3.4]{LL}, where they are
 applied to sequences of the same kind; we have not re-derived them. Both are stated there for a given residue $a$
-(Lemma~\ref{lem:fw} uniformly for $|a|\le\log^AX$), which covers $a=\mp2$. The same statements are \cite[Lemmas~2.8 and~2.5]{Wu04}, which we have compared; we could not obtain \cite{FG}
-itself. Condition (C.3) is for the von Mangoldt function on all $q_2\le Q_2$; the passage to the primes of an
+(Lemma~\ref{lem:fw} uniformly for $|a|\le\log^AX$), which covers $a=\mp2$. The same statements are \cite[Lemmas~2.8 and~2.5]{Wu04}, which we have compared.
+According to \cite[Section~2]{Wu04}, Lemma~\ref{lem:fg} is Theorem~2 of \cite{FG89} with its corollary, and the
+three parts of the function $\theta$ of Lemma~\ref{lem:fw} have three sources: the value on $(0,\frac1{15}]$ is
+\cite[Corollary~2\,(ii)]{Fo87}, the values on $[\frac1{15},\frac3{14}]$ follow from the Proposition of \cite{IP},
+and the values for $\nu\ge\frac3{14}$ are \cite[Lemma~6]{FG}. We have compared the last: Lemma~6 of \cite{FG} has
+the same function for $\nu\ge\frac3{14}$ and smaller values below (for instance $0.55$ against $0.6$ at
+$\nu=\frac1{10}$), which is why the other two sources are needed there; its condition on the small prime factors
+of the support of $\beta$ is stronger than the one stated above, $p\ge\exp(\log^{1/4}X)$, and is satisfied in
+our applications, where all prime factors are at least $x^{\alpha_0}$. We have not read
+\cite{FG89}, \cite{Fo87} and \cite{IP}.
+Condition (C.3) is for the von Mangoldt function on all $q_2\le Q_2$; the passage to the primes of an
 interval is made in the proof of \eqref{eq:L2}. In \cite{LL} the
 factor $\beta$ of Lemma~\ref{lem:fw} is a single prime variable. The next two lemmas are the elementary facts
 that allow more general factors. In Lemma~\ref{lem:swband} and in Section~\ref{sec:switch} we say that a
@@ -1040,11 +1049,13 @@ programme is negative at $\theta=0.968$, and the exponent $0.969$ is the limit o
 \bibitem{Chen73} J. R. Chen, \emph{On the representation of a larger even integer as the sum of a prime and the product of at most two primes}, Sci. Sinica 16 (1973), 157--176.
 \bibitem{Chen78a} J. R. Chen, \emph{On the representation of a large even integer as the sum of a prime and the product of at most two primes. II}, Sci. Sinica 21 (1978), 421--430.
 \bibitem{Chen78b} J. R. Chen, \emph{Further improvement on the constant in the proposition `1+2'}, Sci. Sinica 21 (1978), 477--494.
-\bibitem{Fo84} \'E. Fouvry, \emph{Autour du th\'eor\`eme de Bombieri--Vinogradov}, Acta Math. 152 (1984), 219--244.
+\bibitem{Fo87} \'E. Fouvry, \emph{Autour du th\'eor\`eme de Bombieri--Vinogradov}, Ann. Sci. \'Ecole Norm. Sup. (4) 20 (1987), 617--640.
 \bibitem{FG} \'E. Fouvry, F. Grupp, \emph{On the switching principle in sieve theory}, J. reine angew. Math. 370 (1986), 101--126.
+\bibitem{FG89} \'E. Fouvry, F. Grupp, \emph{Weighted sieves and twin prime type equations}, Duke Math. J. 58 (1989), 731--748.
 \bibitem{Hal75} H. Halberstam, \emph{A proof of Chen's theorem}, Ast\'erisque 24--25 (1975), 281--293.
 \bibitem{Huxley} M. N. Huxley, \emph{On the difference between consecutive primes}, Invent. Math. 15 (1972), 164--170.
 \bibitem{Iw80} H. Iwaniec, \emph{Rosser's sieve}, Acta Arith. 36 (1980), 171--202.
+\bibitem{IP} H. Iwaniec, J. Pomyka{\l}a, \emph{Sums and differences of quartic norms}, Mathematika 40 (1993), 233--245.
 \bibitem{Iw80b} H. Iwaniec, \emph{A new form of the error term in the linear sieve}, Acta Arith. 37 (1980), 307--320.
 \bibitem{LL} J. Li, J. Liu, \emph{Theorem $(1+1.9)$ on the Goldbach conjecture}, arXiv:2606.05224v2, 2026.
 \bibitem{RLi1} R. Li, \emph{Remarks on additive representations of natural numbers}, arXiv:2309.03218v7, 2025.
