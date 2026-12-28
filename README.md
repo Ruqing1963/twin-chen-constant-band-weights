@@ -1,7 +1,9 @@
 # Paper 14 — constant in Chen's theorem for twin primes; p + 2 = P_2 in short intervals
 
-Status 2026-12-26: draft, 20 pages, not refereed; revised after the internal review of commit cabbf44
-(review verdict: major revision, 1.133 not to be treated as proved until Lemma 2.6(ii) is replaced).
+Status 2026-12-28: draft, 21 pages, not refereed; third revision, after the internal review of commit 7e5e7ef
+(review verdict: the explicit lower-bound sieve lemma, Lemma 2.1, had a counterexample at a prime equal to the
+cut point u; 1.133 not to be confirmed until the lemma is repaired). Lemma 2.1 is now a transcription of
+Iwaniec 1980, Theorem 4 (read); see "Revision of 2026-12-28". The numbers did not change.
 
 Repository: https://github.com/Ruqing1963/twin-chen-constant-band-weights
 
@@ -53,6 +55,34 @@ Repository: https://github.com/Ruqing1963/twin-chen-constant-band-weights
    The six-decimal enclosures did not change.
 7. Bibliography: [LL] is J. Li, J. Liu, "Theorem (1+1.9) on the Goldbach conjecture", arXiv:2606.05224v2.
 
+## Revision of 2026-12-28 (answer to the third review, of commit 7e5e7ef)
+1. Counterexample of the reviewer (confirmed). In the old Lemma 2.1 the prime sets were D_j < p <= D_j^(1+tau)
+   with D_j >= u = D^(eta^2), and the smooth part divided P(u) (primes < u). If u is itself an odd prime p, no
+   weight sees a multiple of p. For the sequence of the integers p * prod_{l in T, r_l = 0} l (T = odd primes
+   below w = D^(1/3) other than p, 0 <= r_l <= l - 2) all counted remainders vanish and S = 0, against
+   f(3) > 0. The old form had been taken from a secondary source and not from Iwaniec.
+2. Repair. Lemma 2.1 is now Iwaniec, Acta Arith. 37 (1980), Theorem 4 with R = 1 (the paper was obtained and
+   read; `References/` is not tracked). Changes: (a) half-open intervals D_j <= p < D_j^(1+tau), D_j on the grid
+   G_i = D^(eta^2 (1+tau)^i), G_0 = u; they partition [u, infinity), so every prime of [u, w) is in exactly one;
+   (b) the remainder is sum_l gamma_l sum_{d | P(w)} Lambda_l(d) R_d with Lambda_l = (1/gamma_l) beta * 1_{J_1}
+   * ... * 1_{J_r} and the INTEGER factor gamma_l (product of factorials of the multiplicities,
+   1 <= gamma_l <= floor(eta^-2)!) kept in front: Iwaniec sums over all tuples of distinct primes (his set I of
+   pairs chosen complete), so a squarefree modulus is counted gamma times; the old lemma had 1/gamma without
+   the compensating factor; (c) D_1 < D^(1/2) added, L_eta = exp(9 eta^-3) (Iwaniec: fewer than exp(8 eta^-3)
+   sequences, plus the term r = 0). Remark 2.2 gives the dictionary to Iwaniec's notation, the derivation of
+   the convolution form, of condition (c) and of gamma <= Gamma_eta, and the counterexample for the other
+   choice of end points.
+3. Consequences. Lemmas 2.7, 2.8 are unchanged (Lambda_l is still bounded by 1 and well-factorable; the proof
+   of 2.8(i) now names items (a), (b), (c)). In Section 3.2 the factors gamma_l <= Gamma_eta appear in the
+   remainders (3.5)-(3.7) and in the switching step; they depend on eta only. Theorem 1.3 (1.133), Proposition
+   1.6 (Hypothesis L) keep their statements; Theorem 1.4 (short intervals) does not use Lemma 2.1 in this form.
+   The enclosure program does not contain the sieve grid; rerun `8 8`: [1.133572, 1.136390], [0.019518,
+   0.024449], 1.142793, unchanged.
+4. Closed items of the review left as they were: harmonic factor in (2.6), additive O(eta) for f, "at most
+   c_S" in (3.13). Remark 2.9 and the date line no longer refer to earlier versions.
+5. For Paper 20: its statement (Q1) follows from the new Lemma 2.1 and Lemma 2.8 word for word if every
+   Lambda_l is listed gamma_l times, i.e. with L_eta replaced by floor(eta^-2)! exp(9 eta^-3).
+
 ## Corrections to the brief
 - 1.104 for twin primes is Wu 2004 (Acta Arith. 114), not Wu 2008 (Acta Arith. 131, Goldbach 0.899 only).
 - The published record is 1.13 (Cai 2008, Chinese Ann. Math. Ser. B 29), after 1.123 (Cai, J. Number Theory 128).
@@ -62,11 +92,10 @@ Repository: https://github.com/Ruqing1963/twin-chen-constant-band-weights
 - Larger levels (Lichtman) change the constant by less than 0.01 in this framework; ceiling of the method 1.16.
 
 ## Open points
-1. Iwaniec 1980 (Acta Arith. 37) and Fouvry-Grupp 1986 (Crelle 370) could NOT be obtained (the servers refuse
-   automated download). The explicit sieve weights are taken from Lichtman's Section 5, where the lower-bound
-   sieve is said to be analogous to the upper-bound one without being written out; the mean value theorems
+1. Iwaniec 1980 (Acta Arith. 37) has now been read and Lemma 2.1 follows its Theorem 4. In that paper the main
+   term is evaluated in detail for the upper bound only; the lower bound (28) is said to follow by the same
+   arguments. Fouvry-Grupp 1986 (Crelle 370) has not been checked for this revision; the mean value theorems
    are taken from Wu 2004 (Lemmas 2.5, 2.8; arXiv:0705.1652, read) and Li-Liu (Lemmas 3.4, 3.6), which agree.
-   A check against the two originals is still owed.
 2. Lemma 2.6 (Siegel-Walfisz condition for products of primes from bands), Lemmas 2.7, 2.8 and the proofs of
    (3.6), (3.7) are written here and unrefereed.
 3. Hypothesis L: passage from Lichtman, Corollary 3.8 to the sieve remainder not re-derived.
@@ -74,4 +103,4 @@ Repository: https://github.com/Ruqing1963/twin-chen-constant-band-weights
 5. Bibliographic details of Table 1 are taken from the reference lists of the two preprints; the entries
    for Chen 1978, Halberstam 1975, Liu 1990 and Cai 2008 (Chinese Ann. Math.) should be checked against the journals.
 6. Whether 0.972 / 0.971 / 0.97 (Cai-Lu, Wu, Cai) are stated in print for the twin form was not determined.
-7. Paper 20 (twin branch) uses the old lemma and the old switching count and has to be revised in the same way.
+7. Paper 20 (twin branch) quotes Lemma 2.1 as its statement (Q1) and has to be brought in line (item 5 above).
