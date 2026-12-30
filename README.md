@@ -1,11 +1,13 @@
 # Paper 14 — constant in Chen's theorem for twin primes; p + 2 = P_2 in short intervals
 
-Status 2026-12-30: draft, 24 pages, not refereed; fourth revision, after the internal review of commit 36d66c0
+Status 2026-12-30: draft, 25 pages, not refereed; fourth revision, after the internal review of commit 36d66c0
 (review verdict: the local bound A_- <= 1 used in the proof of (3.7) is false on the boxes that are actually
 used; the arithmetical margin of 1.133 is only 0.000072). The proof of (3.7) is corrected; the functional, the
 theorems and the constant 1.133 did not change. The enclosure of Proposition 5.1 is now computed a second time
 in exact integer arithmetic (lower end 1.134810, margin 0.00181 over 1.133); see "Revision of 2026-12-30".
 One floating-point statement was wrong and is corrected: Numerical statement 1.7(d) (short-interval scan).
+Later on the same day the draft was brought in line with Paper 13 at its commit 73900bb; see "Synchronisation
+with Paper 13". No number of a theorem, lemma or equation changed in either step.
 
 Repository: https://github.com/Ruqing1963/twin-chen-constant-band-weights
 
@@ -161,6 +163,36 @@ Repository: https://github.com/Ruqing1963/twin-chen-constant-band-weights
    1 + 2 eta; Proposition 5.1 — new item (b'); Numerical statement 1.7(d) — new values; the constant 1.133
    of Theorem 1.3 is unchanged.
 
+## Synchronisation with Paper 13 at 73900bb (2026-12-30, after the fourth revision of Paper 13)
+Paper 13 was revised after its own review (19 pp.; new Lemma 2.3; its search for weights redone). Every citation
+of Paper 13 in this draft was compared with its TeX at commit 73900bb.
+1. Unchanged in Paper 13 and correct here: Theorem 1.1 (the two inequalities), Theorem 1.2 (0.969, constant
+   0.006), Lemma 2.2 (Wu), Sections 3.2 and 3.3, (3.17), Table 4 (the weight W*; the data in
+   `verify_twin_enclosure.py` agree with it entry by entry), Proposition 4.1(b) with [0.018911, 0.024410], the
+   six boundary patterns sigma^+ = 1, the 5347 / 3235 patterns, and "realisable" as sigma^- < 1 <= sigma^+.
+2. Changed in this draft.
+   - Section 4.2, switching. Wu's theorem is applied to the indicator functions g_j of M ∩ [A_j, Delta A_j);
+     they change with x, with j and with the pattern, so the estimate is needed with a constant that does not
+     depend on the coefficients. The draft now cites the uniform form for coefficients bounded by 1, Paper 13,
+     Lemma 2.3 (new there; derived from the quoted statement by the uniform boundedness principle), with
+     t = theta and A = 6, and says how the << L^3 values of j are absorbed. Section 6 names the same lemma.
+   - "Rounding: the treatment is that of Paper 13, Section 4" is now Section 4.2.
+   - Bibliography: Paper 13 in the version of 30 December 2026, commit 73900bb (was 6dda5be).
+3. Search values. This draft did not quote the search values of Paper 13 that are now withdrawn (its Table 3
+   and Numerical statement 1.6 of 28 December); Numerical statement 1.7(d) has this paper's own two systems
+   of bands. New: 1.7(d) and Section 6 now quote the redone search of Paper 13 for the same functional. On the
+   system alpha0 = lambda/6.5, width 0.02, edge at c_sw + 1/2000 the scripts of the two papers agree to six
+   decimals (0.061837, 0.024975, -0.013031 at theta = 0.970, 0.969, 0.968). With finer bands Paper 13 has
+   -0.0130, -0.0077, -0.0065 at theta = 0.968 (widths 0.02, 0.0125, 0.01). Therefore the sentence of Section 6
+   that the method "ends between 0.968 and 0.969" is withdrawn: the value rises with each refinement, its sign
+   at 0.968 is not decided, and the draft now says that this exponent is left open.
+4. Also recorded in Section 5: the floating-point value 0.02199 of Lambda_short(0.969; W*) reported in Paper 13
+   lies in both enclosures of Proposition 5.1(d), in particular in the exact one [0.021807, 0.022172]. So
+   Proposition 5.1(d) is an enclosure of the functional of Paper 13, Proposition 4.1(b) by a second program in
+   exact integer arithmetic (Paper 13 itself has the floating-point enclosure only).
+5. No number of a theorem, lemma, remark or equation changed (61 labels compared with the previous version). No
+   program was changed or rerun in this step. The draft has 25 pages (24 before this step).
+
 ## Corrections to the brief
 - 1.104 for twin primes is Wu 2004 (Acta Arith. 114), not Wu 2008 (Acta Arith. 131, Goldbach 0.899 only).
 - The published record is 1.13 (Cai 2008, Chinese Ann. Math. Ser. B 29), after 1.123 (Cai, J. Number Theory 128).
@@ -194,5 +226,7 @@ Repository: https://github.com/Ruqing1963/twin-chen-constant-band-weights
 7. Paper 20 (twin branch) quotes Lemma 2.1 as its statement (Q1) and has to be brought in line (item 5 of the
    revision of 2026-12-28, item 9 of the revision of 2026-12-30: hypothesis D^(eta^2) > 2; its bibliography
    names commit 36d66c0 of this paper).
-8. Paper 13 is under revision (its exploratory scan has the same defect as the one corrected here in 1.7(d));
-   the numbers of Paper 13 quoted in this draft are those of its commit 6dda5be.
+8. Paper 13: this draft cites its version 73900bb (see "Synchronisation with Paper 13"). Lemma 2.3 of Paper 13
+   (Wu's theorem uniform in bounded coefficients, by the uniform boundedness principle) is used in Section 4.2
+   and is unrefereed like the rest; Wu 1993 itself was consulted in neither paper, the statement is taken from
+   R. Li (arXiv:2309.03218v7, Lemma 4.3) and Wu 2004 (Lemma 2.4).

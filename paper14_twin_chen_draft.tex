@@ -242,7 +242,13 @@ at $\theta=0.970$, $0.969$, $0.9685$, $0.968$, $0.965$ are $0.001$, $-0.031$, $-
 first band of this grid contains the threshold $c_{\mathrm{sw}}=(5-5\theta)/2$, and the constraints are $11$, $12$
 and $13$ prime factors in that band. With one more band edge at $c_{\mathrm{sw}}+\frac1{2000}$ (grid B; for
 $\theta=0.969$ this is the edge $0.078$ of the weight $W^\ast$) the values are $0.062$, $0.025$, $0.006$, $-0.013$,
-$-0.142$. These are two systems of bands, and the values are not suprema over all bands.
+$-0.142$. These are two systems of bands, and the values are not suprema over all bands. The search of
+\cite[Section~4.1]{P13} treats the same functional on up to fifteen systems of bands for each $\theta$, with the
+conditions of that paper on the weight, which differ from those of Section~\ref{sec:short} in the boundary
+patterns only. On its system with $\alpha_0=\lambda/6.5$ and bands of width $0.02$ it has $0.062$, $0.025$ and
+$-0.013$ at $\theta=0.970$, $0.969$ and $0.968$, as on grid B. Its largest values, which are attained with bands
+of width $0.01$, are $0.071$, $0.032$, $0.014$ and $-0.006$ at $\theta=0.970$, $0.969$, $0.9685$ and $0.968$
+\cite[Table~3]{P13}.
 \end{enumerate}
 \end{computation}
 
@@ -939,10 +945,17 @@ $ap'$ run over the integers of an interval $(y,y+h_1]\subset(x+2,x+h+2]$, so tha
 \[
  \tfrac{x_1}2\le y\le x_1,\qquad h_1\le h\le x_1^{\theta}.
 \]
-Wu's mean value theorem \cite[Theorem~2]{Wu93} (stated with a maximum over the residue classes; we use it as
-quoted in \cite[Lemma~4.3]{RLi1} and \cite[Lemma~2.2]{P13}), with $x_1$ in place of $x$, the residue class
-$ap'\equiv2\ (d)$ and coefficients supported on $a\le x_1^{\beta}$, gives the level
-$D_1=x_1^{\theta-1/2}(\log x_1)^{-B}$ for the sequence $\cB=\{ap'-2\}$; the pairs with $(a,d)>1$ contribute
+Wu's mean value theorem \cite[Theorem~2]{Wu93} is stated with a maximum over the residue classes; we use it as
+quoted in \cite[Lemma~4.3]{RLi1} and \cite[Lemma~2.2]{P13}. Its coefficients are here the indicator functions
+$g_j$ of the sets $\cM\cap[A_j,\Delta A_j)$. These functions change with $x$, with $j$ and with the pattern, so
+that the estimate is needed with a constant that does not depend on them. This is the uniform form
+\cite[Lemma~2.3]{P13} for coefficients bounded by $1$, which is derived there from the quoted statement by the
+uniform boundedness principle. We apply it with $x_1$ in place of $x$, with $t=\theta$ and $A=6$, with the
+residue class $2$ modulo $d$, and with each $g_j$, which is supported on $a\le x_1^{\beta}$ by \eqref{eq:arange}.
+There are $\ll\cL^{3}$ values of $j$. Hence the sequence $\cB=\{ap'-2\}$, with $X=|\cB|$ terms, has the level
+$D_1=x_1^{\theta-1/2}(\log x_1)^{-B}$, with the number $B$ that belongs to $A=6$ there: the sum of
+$\bigl||\cB_d|-X/\varphi(d)\bigr|$ over the odd $d<D_1$ is $\ll x^{\theta}\cL^{-3}=O(H\cL^{-1})$, apart from the
+pairs with $(a,d)>1$, which contribute
 $\ll\cL^{3}(hz^{-1}+x^{1/2})=o(H\cL^{-1})$. A prime term of $\cB$ is coprime to $P(w)$ or below $w$; the linear
 sieve with $w=D_1^{1/2}$, $s=2$, $F(2)=e^{\gamma}$ and \eqref{eq:V} gives
 \[
@@ -1094,7 +1107,7 @@ variable is eliminated and $1/t_k$ is replaced by its largest and smallest possi
 $0.311561\le\sum_P\mu_P[W_{\tw,P}]_+\le0.312034$. The conditions \eqref{eq:pairsupp} and the admissibility of
 $W^\ast$ are checked in integer arithmetic.
 
-\emph{Rounding.} The treatment is that of \cite[Section~4]{P13}. The program works in binary floating point
+\emph{Rounding.} The treatment is that of \cite[Section~4.2]{P13}. The program works in binary floating point
 with $53$ digits, rounding to nearest; let $\mathsf u=2^{-53}$. Every sum in it has non-negative terms. If each of $n$
 such terms is computed with a relative error of at most $64\mathsf u$ and the terms are added in any order, the
 computed sum $\tilde S$ and the true sum $S$ satisfy
@@ -1176,8 +1189,9 @@ of the bounds for the masses agree, and the rounding errors of the floating-poin
 this accuracy. The floating-point values of the optimisation script, $1.13498$ and $1.14420$, lie in all
 enclosures of \textup{(b)} and \textup{(b$'$)}; so does each of its four terms for $W_{\tw}$, which are $6.737461$,
 $5.313538$ ($5.304317$ with $\vartheta_L$), $0.772194$ and $1.061138$, in the corresponding enclosure of the exact
-program. The enclosure \textup{(d)} agrees with $[0.018911,0.024410]$ of \cite{P13},
-where coarser bounds for the measure were used.
+program. The enclosure \textup{(d)} agrees with $[0.018911,0.024410]$ of \cite[Proposition~4.1]{P13},
+where coarser bounds for the measure were used; the floating-point value $0.02199$ of the same functional that
+is reported there lies in both enclosures of \textup{(d)}.
 
 \emph{Margins.} Theorem~\ref{thm:const} needs $\Lambda_{\tw}(W_{\tw})>1.133$. The lower end $1.133572$ of the
 floating-point enclosure exceeds $1.133$ by $5.7\cdot10^{-4}$, and with $\varepsilon=5\cdot10^{-4}$ in
@@ -1233,12 +1247,15 @@ established improvement of $1.13$. Theorem~\ref{thm:short} does not use Lemma~\r
 or Lemma~\ref{lem:fw}, and can be checked separately. If only single primes are
 admitted as $\beta$, the value of the programme is $1.1355$ with other bands \cite{P12}, still above $1.13$ but
 without a certified weight. Theorem~\ref{thm:short} depends in the same way on \cite{P13} and on the form of
-Wu's theorem quoted in \cite{RLi1}. In short intervals no level beyond $\theta-\frac12$ is known. On the two
-systems of bands of Numerical statement~\ref{num:lp}(d) the programme is negative at $\theta=0.968$; on the second
-of them its floating-point value at $\theta=0.9685$ is $0.006$, and no weight has been certified there. Two
-systems of bands do not determine the supremum over all band weights, so that no limit of the method is proved
-by these values: $0.969$ is the exponent for which an admissible weight with an enclosed positive functional is
-available, and the second system of bands suggests that the method ends between $0.968$ and $0.969$.
+Wu's theorem quoted in \cite{RLi1}, which is made uniform in the coefficients by \cite[Lemma~2.3]{P13}. In short
+intervals no level beyond $\theta-\frac12$ is known. On the two
+systems of bands of Numerical statement~\ref{num:lp}(d) the programme is negative at $\theta=0.968$, and on the
+second of them its floating-point value at $\theta=0.9685$ is $0.006$; no weight has been certified at either
+exponent. These values do not locate the end of the method. In the search of \cite[Section~4.1]{P13} for the
+same functional the largest value at $\theta=0.968$ is $-0.0130$ with bands of width $0.02$, $-0.0077$ with width
+$0.0125$ and $-0.0065$ with width $0.01$ \cite[Table~3]{P13}: it rises with each refinement of the bands, and
+its sign is not decided. So $0.969$ is the exponent for which an admissible weight with an enclosed positive
+functional is available, and whether band weights with single and pair marks reach $0.968$ is left open.
 
 \begin{thebibliography}{99}\small
 \bibitem{BFI} E. Bombieri, J. B. Friedlander, H. Iwaniec, \emph{Primes in arithmetic progressions to large moduli}, Acta Math. 156 (1986), 203--251.
@@ -1247,7 +1264,7 @@ available, and the second system of bands suggests that the method ends between 
 \bibitem{Cai08b} Y. Cai, \emph{A remark on Chen's theorem. II}, Chinese Ann. Math. Ser. B 29 (2008), 687--698.
 \bibitem{CaiLu} Y. Cai, M. Lu, \emph{Chen's theorem in short intervals}, Acta Arith. 91 (1999), 311--323.
 \bibitem{P12} R. Chen, \emph{Band weights for Proposition $(1+\alpha)$: a linear programme, the transfer identity and a level-$\frac12$ baseline}, manuscript, 2026; cited in the version of 30 December 2026 (repository commit \texttt{c761c72}).
-\bibitem{P13} R. Chen, \emph{Chen's theorem with almost equal summands and with small primes via band-weight linear programming}, manuscript, 2026; cited in the version of 28 December 2026 (repository commit \texttt{6dda5be}).
+\bibitem{P13} R. Chen, \emph{Chen's theorem with almost equal summands and with small primes via band-weight linear programming}, manuscript, 2026; cited in the version of 30 December 2026 (repository commit \texttt{73900bb}).
 \bibitem{Chen73} J. R. Chen, \emph{On the representation of a larger even integer as the sum of a prime and the product of at most two primes}, Sci. Sinica 16 (1973), 157--176.
 \bibitem{Chen78a} J. R. Chen, \emph{On the representation of a large even integer as the sum of a prime and the product of at most two primes. II}, Sci. Sinica 21 (1978), 421--430.
 \bibitem{Chen78b} J. R. Chen, \emph{Further improvement on the constant in the proposition `1+2'}, Sci. Sinica 21 (1978), 477--494.
