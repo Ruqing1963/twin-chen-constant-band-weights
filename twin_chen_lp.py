@@ -34,7 +34,7 @@ Level data ("profiles"):
         small mass are invisible on that grid, so a penalty on the visible patterns is not enough:
         on the first grid below 11, 12 and 13 primes of the first band are such patterns.)
 
-Single thread; run time about three minutes.
+Single thread; run time about 80 seconds.
 """
 import os
 for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS"):

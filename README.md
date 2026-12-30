@@ -174,7 +174,11 @@ Repository: https://github.com/Ruqing1963/twin-chen-constant-band-weights
    term is evaluated in detail for the upper bound only; the lower bound (28) is said to follow by the same
    arguments, and we have not written that argument out either. Its proof in Section 4 is written for
    D^(1/log(1/eta)) <= w < D^(1/2); see item 3 of the revision of 2026-12-30 for the end point s = 2.
-   Fouvry-Grupp 1986 (Crelle 370) has not been checked for this revision; the mean value theorems
+   Fouvry-Grupp 1986 (Crelle 370): Lemma 6 was compared again for this revision (copy in `References/`). It
+   has the level function of Lemma 2.5 for nu >= 3/14 and smaller values below (1/2 + nu/2 up to 1/10, so 0.55
+   against 0.6 at nu = 1/10), uniformly for |a| <= log^A X, under the condition that beta vanishes at integers
+   with a prime factor below exp(log^(1/4) X); this is what the draft says. Fouvry-Grupp 1989 (Duke), Fouvry
+   1987 and Iwaniec-Pomykala 1993 have not been read; the mean value theorems
    are taken from Wu 2004 (Lemmas 2.5, 2.8; arXiv:0705.1652, read) and Li-Liu (Lemmas 3.4, 3.6), which agree.
 2. Lemma 2.6 (Siegel-Walfisz condition for products of primes from bands), Lemmas 2.7, 2.8 and the proofs of
    (3.6), (3.7) are written here and unrefereed.
