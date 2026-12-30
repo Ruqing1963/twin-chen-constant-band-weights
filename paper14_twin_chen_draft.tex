@@ -24,9 +24,10 @@
 
 \title{The constant in Chen's theorem for twin primes\\ and $p+2=P_2$ in short intervals\\ via band-weight linear programming}
 \author{Ruqing Chen\thanks{Independent Researcher, Montreal, Quebec, Canada. \texttt{ruqing@hotmail.com}.
-Scripts, logs and figures (\texttt{twin\_chen\_lp.py}, \texttt{verify\_twin\_enclosure.py}) are at
+Scripts, logs and figures (\texttt{twin\_chen\_lp.py}, \texttt{verify\_twin\_enclosure.py},
+\texttt{verify\_twin\_enclosure\_exact.py}) are at
 \url{https://github.com/Ruqing1963/twin-chen-constant-band-weights}.}}
-\date{Draft of 28 December 2026 --- not refereed. Theorems~\ref{thm:const} and~\ref{thm:short} rest on the
+\date{Draft of 30 December 2026 --- not refereed. Theorems~\ref{thm:const} and~\ref{thm:short} rest on the
 weighted inequality of Theorem~\ref{thm:main}, on the mean value theorems of Section~\ref{sec:input}, which are
 quoted from the literature and not re-derived (for the linear sieve in the form of
 Remark~\ref{rem:support}), and on the computer-assisted enclosure of
@@ -48,12 +49,14 @@ level function $\theta(\nu)$ for convolutions with a factor of size $x^{\nu}$ (F
 form given by Wu). The new point in the
 switching step is that $x^{\nu}$ may be the size of any sub-product of the prime factors, so that most
 switched sums have a level between $0.58$ and $0.6$. For an explicit rational weight on twelve bands the
-functional is enclosed in $[1.1335,1.1364]$ by an independent computation with guaranteed error bounds; hence
+functional is enclosed in $[1.1348,1.1352]$ by a computation in exact integer arithmetic, and in
+$[1.1335,1.1364]$ by an independent floating-point computation with a priori rounding bounds; hence
 $\pi_{1,2}(x)\ge1.133\,C_2x/\log^2x$ for large $x$. For primes in short intervals the same method, with the
 Bombieri--Vinogradov theorem in short intervals and a mean value theorem of Wu, shows that $(x,x+x^{0.969}]$
 contains $\gg x^{0.969}/\log^2x$ primes $p$ with $p+2=P_2$; the exponent of Wu (1994) is $0.973$. Larger levels
 for moduli with a prescribed prime factor change the constant by less than $0.01$; we explain why, and why
-the method does not go beyond $1.16$.
+the programme stays below $1.16$ on the bands used here even if every switched sum is given the largest level
+$\frac35$ of the level function.
 \end{abstract}
 
 \section{Introduction}
@@ -85,9 +88,9 @@ journal and is not used or examined here.}\label{tab:hist}
 \begin{figure}[!ht]\centering
 \includegraphics[width=0.98\textwidth]{fig1_twin_constant_history.pdf}
 \caption{Left: the constants of Table~\ref{tab:hist}; the hollow point is the preprint value of the note to
-the table. Right: the last three published constants and the enclosures of
-Proposition~\ref{prop:encl} (red bars end at the proved lower bounds; the hatched bar is conditional on
-Hypothesis~\ref{hyp:L}).}\label{fig:hist}
+the table. Right: the last three published constants and the floating-point enclosures of
+Proposition~\ref{prop:encl}(b), (b$'$) (red bars end at their lower ends, which are proved lower bounds; the
+hatched bar is conditional on Hypothesis~\ref{hyp:L}).}\label{fig:hist}
 \end{figure}
 
 The second problem is the same question for $x<p\le x+x^{\theta}$. Wu \cite{Wu93,Wu94} proved that the number of
@@ -178,7 +181,10 @@ For all sufficiently large $x$,
 
 \begin{proof}
 For the weight $W_{\tw}$ of Table~\ref{tab:weight}, $\Lambda_{\tw}(W_{\tw})\ge1.133572$ by
-Proposition~\ref{prop:encl}. Apply Theorem~\ref{thm:main} with $\varepsilon=5\cdot10^{-4}$.
+Proposition~\ref{prop:encl}(b). Apply Theorem~\ref{thm:main} with $\varepsilon=5\cdot10^{-4}$. (Each of the two
+enclosures of Proposition~\ref{prop:encl}(b) is sufficient. With the first there remains a margin of
+$7.2\cdot10^{-5}$, with the second, $\Lambda_{\tw}(W_{\tw})\ge1.134810$, a margin of $1.31\cdot10^{-3}$; see
+``Margins'' in Section~\ref{sec:num}.)
 \end{proof}
 
 The published constants are $1.104$ \cite{Wu04} and $1.13$ \cite{Cai08b}. The gain over $1.13$ is $0.003$,
@@ -216,7 +222,7 @@ Assume Hypothesis~\textup{\ref{hyp:L}}. Then $\pi_{1,2}(x)\ge1.142\,C_2x/\log^2x
 
 \begin{proof}
 Under the hypothesis Theorem~\ref{thm:main} holds with $U_i$ computed from $\vartheta_L$ (Section~\ref{sec:proof}),
-and the corresponding functional is at least $1.142793$ at $W_{\tw}$ by Proposition~\ref{prop:encl}.
+and the corresponding functional is at least $1.142793$ at $W_{\tw}$ by Proposition~\ref{prop:encl}(b$'$).
 \end{proof}
 
 \begin{computation}[floating point, not certified]\label{num:lp}
@@ -228,8 +234,15 @@ without pair marks the values are $1.0583$, $0.9985$, $0.8890$, $0.7417$.
 \item With $\vartheta_L$ in place of $\vartheta_1$: $1.1193$, $1.1415$, $1.1447$, $1.1234$.
 \item If every switched pattern is given the level $\frac35$, $\frac47$ or $\frac12$ instead of $\vartheta_P$, the
 value at $\alpha_0=\frac1{12}$ is $1.1572$, $1.1052$ or $0.9560$.
-\item In short intervals, in the normalisation of Theorem~\ref{thm:mainshort}, the values of $C_{\mathrm{short}}(\theta)$ at $\theta=0.970$, $0.969$, $0.968$, $0.965$ are $0.062$, $0.030$, $-0.002$, $-0.100$.
-
+\item In short intervals, in the normalisation of Theorem~\ref{thm:mainshort} and for admissible weights in the
+sense of Section~\ref{sec:short}: the condition $W_P\le0$ is imposed as a constraint of the programme on every
+realisable pattern that is not admissible, and these patterns are enumerated in exact arithmetic. With
+$\alpha_0=\lambda/6.5$ and marked bands of width $0.02$ up to $\lambda-0.02$ (grid A) the values of the programme
+at $\theta=0.970$, $0.969$, $0.9685$, $0.968$, $0.965$ are $0.001$, $-0.031$, $-0.047$, $-0.063$, $-0.162$; the
+first band of this grid contains the threshold $c_{\mathrm{sw}}=(5-5\theta)/2$, and the constraints are $11$, $12$
+and $13$ prime factors in that band. With one more band edge at $c_{\mathrm{sw}}+\frac1{2000}$ (grid B; for
+$\theta=0.969$ this is the edge $0.078$ of the weight $W^\ast$) the values are $0.062$, $0.025$, $0.006$, $-0.013$,
+$-0.142$. These are two systems of bands, and the values are not suprema over all bands.
 \end{enumerate}
 \end{computation}
 
@@ -239,13 +252,14 @@ Let $\cA=\{p+2:\ p\le x\}$, $X_0=\pi(x)$, and for odd squarefree $d$
 \[
  \cA_d=\{n\in\cA:\ d\mid n\},\qquad r_d=|\cA_d|-\frac{X_0}{\varphi(d)}=\pi(x;d,-2)-\frac{\pi(x)}{\varphi(d)} .
 \]
-For $w\ge2$ let $P(w)=\prod_{2<\ell<w}\ell$, let $S(\cB,w)$ be the number of terms of a sequence $\cB$ coprime to
+For $w>2$ let $P(w)=\prod_{2<\ell<w}\ell$, let $S(\cB,w)$ be the number of terms of a sequence $\cB$ coprime to
 $P(w)$, and
 \begin{equation}\label{eq:V}
  V(w)=\prod_{2<\ell<w}\Bigl(1-\frac1{\ell-1}\Bigr)=\prod_{2<\ell<w}\Bigl(1-\frac1{(\ell-1)^2}\Bigr)\cdot2\prod_{\ell<w}\Bigl(1-\frac1\ell\Bigr)
  =\frac{C_2e^{-\gamma}}{\log w}\Bigl(1+O\Bigl(\frac1{\log w}\Bigr)\Bigr).
 \end{equation}
-A function $\lambda$ is \emph{well-factorable of level} $Q$ if $|\lambda|\le1$, $\lambda(q)=0$ for $q>Q$, and for
+(The second form of the product needs $w>2$: for $w=2$ the first product is $1$ and the second expression is
+$2$.) A function $\lambda$ is \emph{well-factorable of level} $Q$ if $|\lambda|\le1$, $\lambda(q)=0$ for $q>Q$, and for
 every $Q_1,Q_2\ge1$ with $Q_1Q_2=Q$ there are $\gamma_1,\gamma_2$ with $|\gamma_i|\le1$, $\gamma_i(q)=0$ for
 $q>Q_i$, and $\lambda=\gamma_1\ast\gamma_2$.
 
@@ -254,11 +268,12 @@ convolution.
 
 \begin{lemma}[linear sieve of Iwaniec {\cite[Theorem~4]{Iw80b}}, in explicit form]\label{lem:sieve}
 Let $\cB$ be a finite sequence of odd positive integers, $X>0$, $R_d=|\cB_d|-X/\varphi(d)$ for odd $d$.
-Let $0<\eta<\frac18$, $D\ge2$, $s=\log D/\log w$ with $2\le s\le\eta^{-1}$, and $u=D^{\eta^2}$, $\tau=\eta^9$,
+Let $0<\eta<\frac18$, let $D$ be so large that $u=D^{\eta^2}>2$, and let $s=\log D/\log w$ with
+$2\le s\le\eta^{-1}$, so that $2<u<D^{\eta}\le w\le D^{1/2}$. Let $\tau=\eta^9$ and
 $G_i=D^{\eta^2(1+\tau)^i}$ for integers $i\ge0$, so that $G_0=u$. Let $L_\eta=\exp(9\eta^{-3})$ and
 $\Gamma_\eta=\lfloor\eta^{-2}\rfloor!$. There are functions $\Lambda^\pm_l$ on the positive integers and integers
-$\gamma^\pm_l$ with $1\le\gamma_l^\pm\le\Gamma_\eta$, for $l\le L_\eta$, depending on $\eta$, $D$ and $w$ only, such
-that
+$\gamma^\pm_l$ with $1\le\gamma_l^\pm\le\Gamma_\eta$, for $l\le L_\eta$, depending on $\eta$, $D$ and $w$ only
+\textup{(}and not on $\cB$ or $X$\textup{)}, such that
 \begin{align*}
  S(\cB,w)&\le XV(w)\{F(s)+E\}+\sum_{l\le L_\eta}\gamma_l^+\sum_{d\mid P(w)}\Lambda^+_l(d)R_d,\\
  S(\cB,w)&\ge XV(w)\{f(s)-E\}-\sum_{l\le L_\eta}\gamma_l^-\sum_{d\mid P(w)}\Lambda^-_l(d)R_d,
@@ -271,7 +286,8 @@ $\gamma=\gamma_l^\pm$, has the form
 where
 \begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
 \item $J_j$ is the set of the primes $p$ with $D_j\le p<D_j^{1+\tau}$ and $p<w$, and each $D_j$ is one of the
-numbers $G_i$; thus $J_j$ consists of the primes below $w$ in one of the intervals $[G_i,G_{i+1})$. These
+numbers $G_i$; thus $J_j$ consists of the primes below $w$ in one of the intervals $[G_i,G_{i+1})$, and these
+primes are odd, because $G_i\ge u>2$. The
 intervals are pairwise disjoint and their union is $[u,\infty)$, so that every prime $p$ with $u\le p<w$ lies
 in exactly one of them (a prime equal to $G_i$, in particular a prime equal to $u$, lies in the interval that
 begins there), and two of the sets $J_1,\dots,J_r$ are equal or disjoint;
@@ -296,8 +312,9 @@ state both for $s\ge2$. The remainder in \cite[Theorem~4]{Iw80b} is $R_1^\pm+R^\
  R^\pm&=\sum_{(D_1,\dots,D_r)\in\mathbf D^\pm}\ \sum_{\substack{b<D^{\eta}\\ b\mid P(u)}}\lambda^\pm_b(D_1,\dots,D_r)
  \sum_{\substack{D_j\le p_j<D_j^{1+\tau},\ p_j\mid P(w)\ (j\le r)\\ p_i\ne p_j\ ((i,j)\in I)}}R_{bp_1\cdots p_r},
 \end{align*}
-with coefficients bounded by $1$ in absolute value that depend on $\eta$, $D$, $w$ and the sequence only, and
-with a set $I=I(D_1,\dots,D_r)$ of pairs of indices $i\ne j$ that may be chosen arbitrarily. Here $\mathbf D^\pm$
+with coefficients $\varphi_b^\pm$, $\lambda_b^\pm(D_1,\dots,D_r)$ bounded by $1$ in absolute value, which depend on
+$\eta$, $D$ and on the sequence $(D_1,\dots,D_r)$ only and not on the sifted sequence $\cB$ (this is shown below),
+and with a set $I=I(D_1,\dots,D_r)$ of pairs of indices $i\ne j$ that may be chosen arbitrarily. Here $\mathbf D^\pm$
 are sets of sequences $(D_1,\dots,D_r)$, $r\ge1$, of numbers $G_i$ with $D_r\le\dots\le D_1<D^{1/2}$ and
 \[
  D_1\cdots D_{2l}D_{2l+1}^3<D\ \ (0\le l\le\tfrac{r-1}2)\ \text{ for }\mathbf D^+,\qquad
@@ -327,6 +344,48 @@ there ($m$ odd for $\mathbf D^+$, $m$ even for $\mathbf D^-$), $D_1\cdots D_{m-1
 $D_1\cdots D_{m-1}D_m^2<D$ at once; for the other $m\ge2$ it follows from
 $D_1\cdots D_{m-1}D_m^2\le D_1\cdots D_{m-2}D_{m-1}^3$, because $D_m\le D_{m-1}$, and for $m=1$ in the lower bound
 from $D_1^2<D$.
+
+\emph{The lower bound, the set $I$, the term $E$, and the independence of the weights from $\cB$.} The lower
+bound of the lemma is \cite[(11)]{Iw80b}, and the steps of its proof there are the following. The sifting
+function is compared with a sum $\sum_{d}\mu_d^-S(\cB_d,u)$ over the divisors $d$ of $P(w)/P(u)$, where $\mu_d^-$ are
+the weights of Rosser's sieve of level $D$ \cite[(16) and Lemma~2]{Iw80b}. The integers $d$ are collected
+according to the intervals $[G_i,G_{i+1})$ that contain their prime factors, which gives \cite[(18)]{Iw80b}: a sum
+over sequences $(D_1,\dots,D_r)$ of odd length, which may have repeated terms and which enters with the negative
+sign, and a sum over strictly decreasing sequences of even length, which enters with the positive sign. The
+sifting functions $S(\cdot,u)$ that remain are replaced by sums with two sequences of sieve weights of level
+$D^{\eta}$ for the primes below $u$, which we denote by $\rho^+,\rho^-$ here \cite[Lemma~4, (20)--(22)]{Iw80b}; this
+gives the inequality
+\cite[(24)]{Iw80b} with the main term \cite[(26)]{Iw80b}, and the lower bound $V(w)\{f(s)-E\}$ for this main term
+is \cite[(28)]{Iw80b}. We note three points.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item \emph{The weights.} By the proof of \cite[Lemma~4]{Iw80b} the two sequences $\rho^\pm$ are the weights
+$\mu^\pm$ of Rosser's sieve for the parameter $D^{\eta}$ in place of $D$; these are $\pm1$ or $0$ according to
+inequalities between $D^{\eta}$ and the prime factors of the index \cite[Section~3]{Iw80b}. By \cite[(17), (18),
+(25), (26)]{Iw80b} every coefficient $\varphi_b^\pm$, $\lambda_b^\pm(D_1,\dots,D_r)$ of the remainders is, up to the
+sign, one of the values $\rho^+_b$, $\rho^-_b$, or $0$; which of them, depends on the parity of $r$ and on the
+conditions under the sums in (17), (18) there. Hence the coefficients are functions of $b$, $\eta$, $D$ and
+$(D_1,\dots,D_r)$. Neither the sifted sequence nor $X$ occurs in their definition, and $w$ occurs in the remainders
+only in the condition $p_j\mid P(w)$. This is the assertion of Lemma~\ref{lem:sieve} that $\Lambda_l^\pm$ and
+$\gamma_l^\pm$ depend on $\eta$, $D$ and $w$ only. It is used in Section~\ref{sec:proof}: one family of functions
+serves all the sequences $\cA_p$, $p\in\cI$, in \eqref{eq:R2}, and all the sequences $\cA_{p_1p_2}$ of a cell in
+the proof of \eqref{eq:L3}, so that the remainders can be added over $p$, or over $(p_1,p_2)$, before a mean
+value theorem is applied.
+\item \emph{The set $I$.} In \cite[(17), (18)]{Iw80b} the sums with repeated terms $D_j$ are sums of non-negative
+sifting functions which enter with the sign for which further tuples $(p_1,\dots,p_r)$ only weaken the
+inequality. This is why $I$ may be chosen arbitrarily in \cite[Theorem~4]{Iw80b}, and we take the set of all
+pairs.
+\item \emph{The term $E$.} In \cite[Section~5]{Iw80b} the main term is compared with the main term of Rosser's
+sieve, for which \cite[Lemma~3, (12), (13)]{Iw80b} is available. The difference is bounded by the sum of
+$\omega(q)/q$ over four classes of integers $q$ \cite[(30)--(33)]{Iw80b}; two of them are the integers that are not
+squarefree and those with two prime factors in one interval $[G_i,G_{i+1})$, so that the bound holds for
+every choice of $I$. Together with \cite[(22)]{Iw80b} this gives $E\ll\eta+\eta^{-8}e^{K+L}(\log D)^{-1/3}$. These
+estimates are written out in \cite{Iw80b} for the upper bound; see ``What is not taken from \cite{Iw80b}'' below.
+\end{enumerate}
+The proof in \cite[Section~4]{Iw80b} is written for $D^{1/\log(1/\eta)}\le w<D^{1/2}$ (in our letters), after the
+reduction of smaller $w$ to this range. We use the end point $s=2$ once, for the upper bound in
+Section~\ref{sec:switch}. It belongs to the range $w\le D$ of the statement \cite[(10)]{Iw80b}; it can also be
+avoided, because for $2\le s\le3$ the product $V(w)F(s)=(1+o(1))\,2C_2/\log D$ does not depend on $w$, so that
+any $w$ with $2<s\le3$ gives \eqref{eq:sw3} in the same way.
 
 \emph{The end points.} The intervals $[G_i,G_{i+1})$ must cover every prime of $[u,w)$. If they are replaced by
 $(G_i,G_{i+1}]$, while $P(u)$ contains the primes below $u$ only, the lemma is false: when $u=D^{\eta^2}$ is an
@@ -578,8 +637,9 @@ and which changes $F(s)$ and $f(s)$ by $O(\eta)$, since $F$ and $f$ are Lipschit
 $s\le1/\alpha_0$ in every application (a relative error is not available for $f$, because $f(2)=0$).
 Secondly, the remainders of Lemma~\ref{lem:sieve} are sums over $d\mid P(w)$, and the mean value theorems are
 statements about sums over all $d$. For every sequence $\cB$ below, $R_q=|\cB_q|-X/\varphi(q)$ is defined for all
-odd $q$ and $|\cB_q|+X/\varphi(q)\ll\cL(x/q+1)$. All levels are between $x^{1/10}$ and $x^{3/5}$, so that
-$u\ge x^{\eta^2/10}$, and by \eqref{eq:nonsq}, for every integer $m$ whose prime factors are $\ge w$,
+odd $q$ and $|\cB_q|+X/\varphi(q)\ll\cL(x/q+1)$. All levels, and the corresponding parameters of
+Lemma~\ref{lem:sieve}, are between $x^{1/10}$ and $x^{3/5}$, so that $u\ge x^{\eta^2/10}$; in particular $u>2$ for
+large $x$, as Lemma~\ref{lem:sieve} requires. By \eqref{eq:nonsq}, for every integer $m$ whose prime factors are $\ge w$,
 \begin{equation}\label{eq:alld}
  \sum_{d\mid P(w)}\Lambda_l^\pm(d)R_{md}=\sum_{d}\Lambda_l^\pm(d)R_{md}+O\Bigl(\cL\Bigl(\frac{x\,\cL}{m\,x^{\eta^2/10}}+x^{3/5}\Bigr)\Bigr).
 \end{equation}
@@ -666,33 +726,57 @@ Since $S(\cA_{p_1p_2},z)\ge0$ and \eqref{eq:L3} is a lower bound, we may discard
 \begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
 \item the diagonal cells $k=m$ (if $i=j$);
 \item the cells with $2\tau_{m+1}>\frac47-2\varepsilon_1$ or $\tau_{m+1}+2\tau_{k+1}>\frac47-2\varepsilon_1$;
-\item the cells with $Q<z^{2+4\eta}$, where $Q=D/(P_1P_2)$, $D=x^{4/7-\varepsilon_1}$, $P_1=x^{\tau_{k+1}}$,
+\item the cells with $Q\le z^{2+4\eta}$, where $Q=D/(P_1P_2)$, $D=x^{4/7-\varepsilon_1}$, $P_1=x^{\tau_{k+1}}$,
 $P_2=x^{\tau_{m+1}}$.
 \end{enumerate}
 We take $\eta\le\varepsilon_1/2$. For a remaining cell put $\cI_1=\cJ_k$, $\cI_2=\cJ_m$. Then $k<m$, so that
 $\cI_1$ and $\cI_2$ are disjoint and the condition $p_1<p_2$ is automatic. Lemma~\ref{lem:sieve} for
 $\cA_{p_1p_2}$ with $X=X_0/((p_1-1)(p_2-1))$, $w=z$ and the level $Q$, that is with the parameter
-$Q_0=Q^{1/(1+2\eta)}\ge z^2$, the same for all pairs of the cell, gives by \eqref{eq:alld} the remainder
+$Q_0=Q^{1/(1+2\eta)}>z^2$, the same for all pairs of the cell, gives by \eqref{eq:alld} the remainder
 \[
  \sum_{l\le L_\eta}\gamma_l^-\sum_{p_1\in\cI_1,\ p_2\in\cI_2}\ \sum_{d}\Lambda_l^-(d)\,r_{p_1p_2d}
  =\sum_{l\le L_\eta}\gamma_l^-\sum_{q}g_l(q)\,r_q,\qquad g_l=\Lambda_l^-\ast\mathbf 1_{\cI_1}\ast\mathbf 1_{\cI_2},
 \]
-up to $O(x^{1-\eta^2/20})$, with the same functions $\Lambda_l^-$ for all pairs. The primes of $\cI_1,\cI_2$ are
+up to $O(x^{1-\eta^2/20})$. The functions $\Lambda_l^-$ and the integers $\gamma_l^-$ are the same for all pairs of
+the cell, because by Lemma~\ref{lem:sieve} they depend on $\eta$, $Q_0$ and $z$ only
+(Remark~\ref{rem:support}, point~(1)); for this reason the sum over the pairs may be taken first and written
+as one convolution. The primes of $\cI_1,\cI_2$ are
 $\ge z$. Since $Q_0P_1P_2\ge x^{4/7-\varepsilon_1-2\eta}\ge x^{4/7-2\varepsilon_1}$, the cells that remain after (2)
 satisfy $P_2^2\le Q_0P_1P_2$ and $P_2P_1^2\le Q_0P_1P_2$, and Lemma~\ref{lem:wf2}(ii) shows that $g_l$ is
 well-factorable of level $Q_0^{1+2\eta}P_1P_2=D$. Lemma~\ref{lem:bfi} bounds the remainder of the cell by
-$\Gamma_\eta L_\eta\,x\cL^{-A}$. There are $O(\eta_1^{-2})$ cells. By \eqref{eq:convert} and
-Mertens' theorem the main terms of the remaining cells add up to
+$\Gamma_\eta L_\eta\,x\cL^{-A}$. There are $O(\eta_1^{-2})$ cells. Let
 \[
- \Bigl(\iint2A_-\Bigl(\frac{\frac47-u-v}{\alpha_0}\Bigr)\frac1{\frac47-u-v}\,\frac{du\,dv}{uv}+O(\eta_1+\varepsilon_1+\eta)\Bigr)H
+ \Phi(u,v)=\frac{2A_-(s)}{\frac47-u-v},\qquad s=s(u,v)=\frac{\frac47-u-v}{\alpha_0},
 \]
-over the union of these cells. It remains to compare this with $P_{ij}$. The integrand is bounded on the box
-of the bands, by $2/(2\alpha_0\cdot\alpha_0^2)$, since $A_-\le1$ and $A_-(s)=0$ for $s\le2$. The diagonal cells
-have total area $\le\eta_1$. By \eqref{eq:pairsupp} the cells in (2) lie within $2\varepsilon_1+\eta_1$ of the
-upper sides of the box, so their area is $O(\varepsilon_1+\eta_1)$. On a cell in (3),
-$\frac47-u-v\le(2+4\eta)\alpha_0+\varepsilon_1+2\eta_1$, so that the integrand is $O(\varepsilon_1+\eta_1)$ there by the
-continuity of $A_-$ at $2$. Hence the integral over the remaining cells is $P_{ij}-O(\varepsilon_1+\eta_1)$, and
-\eqref{eq:L3} follows.
+which is the integrand of $P_{ij}$ without the factor $1/(uv)$. For a pair of a remaining cell the parameter of
+the sieve is $s_0=\log Q_0/\log z$, and for $(u,v)$ in the cell $[\tau_k,\tau_{k+1})\times[\tau_m,\tau_{m+1})$ we have
+$s_0\le s(u,v)\le(1+2\eta)s_0+(\varepsilon_1+2\eta_1)/\alpha_0$. By \eqref{eq:convert}, by the Lipschitz continuity
+of $f$ on $[2,\infty)$ and by Mertens' theorem the main terms of the remaining cells therefore add up to
+\[
+ \Bigl(\iint\Phi(u,v)\,\frac{du\,dv}{uv}+O(\eta_1+\varepsilon_1+\eta)+o(1)\Bigr)H
+\]
+over the union of these cells. It remains to compare this with $P_{ij}$, the integral of the same non-negative
+function over the box of the bands. By the normalisation of $A_-$,
+\begin{equation*}
+ \Phi(u,v)=\frac{2A_-(s)}{\alpha_0s}=\frac{f(s)}{e^{\gamma}\alpha_0},\qquad\text{hence}\qquad
+ 0\le\frac{\Phi(u,v)}{uv}\le\frac1{e^{\gamma}\alpha_0^{3}}\quad\text{on the box,}
+\end{equation*}
+because $0\le f\le1$ and $u,v\ge\alpha_0$. (It is $A_-(s)/s$ that is bounded; $A_-$ itself is not bounded by $1$
+on the box: $A_-(s)=\log(s-1)$ for $2\le s\le4$, so that $A_-(4)=\log3$, and for the weight of
+Table~\ref{tab:weight} the argument $s$ has the supremum $\frac{34}7$ on the box of the pair $(0,0)$ and takes the
+value $4$ inside the box of the pair $(0,3)$.) The diagonal cells have total area $\le\eta_1$. By \eqref{eq:pairsupp} the
+cells in (2) lie within $2\varepsilon_1+\eta_1$ of the upper side $v=e_{j+1}$ of the box, so their area is
+$O(\varepsilon_1+\eta_1)$. On a cell in (3) we have $\frac47-\varepsilon_1-\tau_{k+1}-\tau_{m+1}\le(2+4\eta)\alpha_0$,
+so that $s(u,v)\le2+t_0$ on it, with $t_0=4\eta+(\varepsilon_1+2\eta_1)/\alpha_0$. Now $A_-(s)=0$ for $s\le2$ and
+$A_-(2+t)=\log(1+t)\le t$ for $0\le t\le2$; hence, if $t_0\le2$,
+\[
+ \Phi(u,v)=\frac{2A_-(s)}{\alpha_0s}\le\frac{t_0}{\alpha_0}\quad\text{and}\quad\frac{\Phi(u,v)}{uv}\le\frac{t_0}{\alpha_0^{3}}
+ \qquad\text{on the cells in (3).}
+\]
+This is a bound of the first order in $t_0$; the continuity of $A_-$ at $2$ alone would give $o(1)$ only. The
+three sets of discarded cells therefore carry at most $O_{\alpha_0}(\eta_1+\varepsilon_1+\eta)$ of the integral, the
+integral over the remaining cells is $P_{ij}-O_{\alpha_0}(\varepsilon_1+\eta_1+\eta)$, and \eqref{eq:L3} follows on
+taking $\varepsilon_1$ small, then $\eta\le\varepsilon_1/2$ and $\eta_1=\varepsilon_1/4$, and then $x$ large.
 \subsection{Switching with sub-products: proof of \eqref{eq:L4}}\label{sec:switch}
 Let $P$ be a pattern with $|P|\ge3$. If $\vartheta_P=\frac12$ let $S$ consist of one copy of the largest band;
 otherwise let $S$ be a sub-multiset at which the maximum in Definition~\ref{def:data}(c) is attained. Let
@@ -720,20 +804,27 @@ $\theta$
 For every box $D\le X_1^{\theta(\nu)-\varepsilon_1}$ if $C$ is large, so a well-factorable function of level
 $D$ is well-factorable of level $X_1^{\theta(\nu)-\varepsilon_1}$ (Remark~\ref{rem:support}); also
 $\nu\ge\alpha_0-O(\delta)\ge\frac1{14}$ and $1-\nu\ge\alpha_0-O(\delta)$. For odd $d$ the condition $d\mid mb-2$ is $mb\equiv2\ (d)$, which implies $(mb,d)=1$. We apply
-Lemma~\ref{lem:sieve} to $\cB$ with level $D$ and $w=D^{1/(2+4\eta)}$, so that $s=2$. The functions
+Lemma~\ref{lem:sieve} to $\cB$ with level $D$, that is with the parameter $D_0=D^{1/(1+2\eta)}$, and
+$w=D_0^{1/2}=D^{1/(2+4\eta)}$, so that $s=\log D_0/\log w=2$. The functions
 $\lambda=\Lambda_l^+$ are well-factorable of level $D$, the sums over $d\mid P(w)$ are replaced by sums over all
 $d$ by \eqref{eq:alld} (here $|\cB_q|\ll x/q+1$, since an integer $n\le x+2$ is $mb$ for $O_{\alpha_0}(1)$ pairs),
-and by Lemma~\ref{lem:fw} with $a=2$, summed over the boxes, for each of them Rep
+and by Lemma~\ref{lem:fw} with $a=2$, summed over the boxes, for each of them
 \[
  \sum_{d}\lambda(d)\Bigl(|\cB_d|-\frac X{\varphi(d)}\Bigr)\ll\cL^{2B_0+2}\frac x{\cL^{A}}+\sum_{d\le D}\frac1{\varphi(d)}\#\{(m,b):(mb,d)>1\}
  \ll\frac x{\cL^{3}},
 \]
 because a common factor of $mb$ and $d$ is a prime $\ge z$. A prime term of $\cB$ is coprime to $P(w)$ or
-smaller than $w$; Lemma~\ref{lem:sieve} with this $w$, $s=2$, $F(2)=e^{\gamma}$ and \eqref{eq:V} give
+smaller than $w$. Here $\log w=\frac12\log D_0=\frac12(\vartheta_P-\delta_1)\cL/(1+2\eta)$, so that by \eqref{eq:V}
+\[
+ V(w)=(1+o(1))\,\frac{(1+2\eta)\,C_2e^{-\gamma}}{\frac12(\vartheta_P-\delta_1)\cL};
+\]
+the factor $1+2\eta$ is the price of the convention that the level $D$ belongs to the parameter $D_0$.
+Lemma~\ref{lem:sieve} with this $w$, $s=2$ and $F(2)=e^{\gamma}$ gives
 \begin{equation}\label{eq:sw3}
- c_S\,T_P\le X\cdot\frac{C_2e^{-\gamma}}{\frac12(\vartheta_P-\delta_1)\cL}\,(e^{\gamma}+E+o(1))+O\Bigl(\frac x{\cL^{B_0-1}}\Bigr)
- =\Bigl(\frac2{\vartheta_P}+O(\delta_1+\eta)\Bigr)\frac{C_2X}{\cL}+o(H).
+ c_S\,T_P\le X\cdot\frac{(1+2\eta)\,C_2e^{-\gamma}}{\frac12(\vartheta_P-\delta_1)\cL}\,(e^{\gamma}+E+o(1))+O\Bigl(\frac x{\cL^{B_0-1}}\Bigr)
+ =\Bigl(\frac2{\vartheta_P}+O(\delta_1+\eta)\Bigr)\frac{C_2X}{\cL}+o(H),
 \end{equation}
+where the factor $1+2\eta$ and the term $E\ll\eta+o(1)$ have been put into $O(\eta)$ and $o(H)$.
 Finally we bound $X$, the number of pairs $(m,b)$ in the boxes that were kept. If $(m,b)=1$ then $n=mb$ is
 squarefree with pattern $P$, and each such $n$ arises from at most $c_S$ of the pairs that were kept. If $(m,b)>1$ then
 $\ell^2\mid mb$ for a prime $\ell\ge z$; the number of integers $n\le x+2$ divisible by such a square is
@@ -742,7 +833,7 @@ $m$ and $b$ are squarefree with at most $1/\alpha_0$ prime factors each. Hence
 \begin{equation}\label{eq:Xcount}
  X\le c_S\cdot\#\{n\le x+2\text{ squarefree with pattern }P\}+O_{\alpha_0}\Bigl(\frac xz\Bigr)=c_S\,(\mu_P+o(1))\frac x{\cL},
 \end{equation}
-by the prime number theorem and Mertens' theorem \cite[Lemma~3.5]{P12}; this count is $o(x/\cL)$ when
+by the prime number theorem and Mertens' theorem \cite[Lemma~3.6]{P12}; this count is $o(x/\cL)$ when
 $\mu_P=0$. Together with \eqref{eq:sw3} this gives \eqref{eq:L4}. \qed
 
 \begin{remark}
@@ -878,7 +969,7 @@ $0.0185\cdot\frac12>0.009$.
 \section{Computation}\label{sec:num}
 
 \subsection{The linear programme}
-The script \texttt{twin\_chen\_lp.py} runs on one thread in about $70$ seconds. It integrates the delay
+The script \texttt{twin\_chen\_lp.py} runs on one thread in about $80$ seconds. It integrates the delay
 equations for $A_\pm$ with step $10^{-3}$, computes the pattern masses by discrete convolution on a grid of mesh
 $1/2000$, evaluates $\vartheta_P$ for each pattern by enumeration of the sub-multisets, and solves the
 programme with the dual simplex method. Table~\ref{tab:cal} is the calibration, Numerical
@@ -926,22 +1017,33 @@ value of the programme as a function of $\alpha_0$.}\label{fig:weights}
 \begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
 \item $W_{\tw}$ is a band weight: the pair marks of Table~\textup{\ref{tab:weight}} satisfy \eqref{eq:pairsupp},
 and $\frac17,\frac15,\frac27$ are band edges.
-\item $1.133572\le\Lambda_{\tw}(W_{\tw})\le1.136390$.\\ With $\vartheta_L$ in place of $\vartheta_1$ the value lies
-in $[1.142793,1.145610]$.
+\item $\Lambda_{\tw}(W_{\tw})$ lies in $[1.133572,1.136390]$, and more precisely in $[1.134810,1.135146]$.
+\item[\textup{(b$'$)}] Let $\Lambda^{L}_{\tw}$ be the functional \eqref{eq:Lambda} with $U_i$ computed from $\vartheta_L$ in
+place of $\vartheta_1$. Then $\Lambda^{L}_{\tw}(W_{\tw})$ lies in $[1.142793,1.145610]$, and more precisely in
+$[1.144031,1.144367]$. This is a statement about another functional. It is used in
+Proposition~\textup{\ref{prop:L}}, which is conditional on Hypothesis~\textup{\ref{hyp:L}}, and it is not used in the
+proof of Theorem~\textup{\ref{thm:const}}.
 \item The weight $W^\ast$ of \cite[Table~4]{P13} is admissible at $\theta=0.969$ in the sense of
 Section~\textup{\ref{sec:short}}: the only realisable pattern of rank $\ge3$ that is not admissible is thirteen
 prime factors in band $0$, with $W^\ast=1-13\cdot\frac58+78\cdot\frac1{16}=-\frac94$. For every admissible pattern
 $1-e\le0.922$, and $(5\theta-3)/2=0.9225$.
-\item $0.019518\le\Lambda_{\mathrm{short}}(0.969;W^\ast)\le0.024449$.
+\item $\Lambda_{\mathrm{short}}(0.969;W^\ast)$ lies in $[0.019518,0.024449]$, and more precisely in
+$[0.021807,0.022172]$.
 \end{enumerate}
-The four terms are enclosed as follows. Here and in \textup{(b)}, \textup{(d)} lower ends are rounded down and
-upper ends are rounded up to six decimals; the unrounded values are in the output file of the program.
+In \textup{(b)}, \textup{(b$'$)} and \textup{(d)} the first enclosure is the output of a floating-point program
+with a priori rounding bounds \textup{(``fl.'')}, and the second that of a program in exact integer arithmetic
+\textup{(``ex.'')}; the two programs are described below and share no code. The four terms are enclosed as
+follows. Lower ends are rounded down and upper ends are rounded up to six decimals; the unrounded values are in
+the output files of the programs.
 \begin{center}\scriptsize\setlength{\tabcolsep}{3pt}
 \begin{tabular}{lllll}\toprule
  & root & single marks & pair marks & switched term\\\midrule
-\textup{(b)}, $\vartheta_1$ & $[6.737424,6.737502]$ & $[5.313471,5.313605]$ & $[0.771694,0.772695]$ & $[1.060335,1.061942]$\\
-\textup{(b)}, $\vartheta_L$ & $[6.737424,6.737502]$ & $[5.304251,5.304384]$ & $[0.771694,0.772695]$ & $[1.060335,1.061942]$\\
-\textup{(d)} & $[15.595644,15.595825]$ & $[13.432004,13.432315]$ & $[1.394026,1.395807]$ & $[3.535178,3.537839]$\\\bottomrule
+\textup{(b)}, fl. & $[6.737424,6.737502]$ & $[5.313471,5.313605]$ & $[0.771694,0.772695]$ & $[1.060335,1.061942]$\\
+\textup{(b)}, ex. & $[6.737455,6.737467]$ & $[5.313524,5.313551]$ & $[0.772184,0.772205]$ & $[1.060999,1.061278]$\\\midrule
+\textup{(b$'$)}, fl. & $[6.737424,6.737502]$ & $[5.304251,5.304384]$ & $[0.771694,0.772695]$ & $[1.060335,1.061942]$\\
+\textup{(b$'$)}, ex. & $[6.737455,6.737467]$ & $[5.304304,5.304331]$ & $[0.772184,0.772205]$ & $[1.060999,1.061278]$\\\midrule
+\textup{(d)}, fl. & $[15.595644,15.595825]$ & $[13.432004,13.432315]$ & $[1.394026,1.395807]$ & $[3.535178,3.537839]$\\
+\textup{(d)}, ex. & $[15.595728,15.595753]$ & $[13.432128,13.432191]$ & $[1.394887,1.394946]$ & $[3.536399,3.536618]$\\\bottomrule
 \end{tabular}
 \end{center}
 \end{proposition}
@@ -967,15 +1069,18 @@ bands.}\label{tab:weight}
 \begin{proof}[Proof of \textup{(c)}]
 In band units of $1/2000$, $c_{\mathrm{sw}}=\frac{31}{400}=0.0775$ lies between $e_0=0.072$ and $e_1=0.078$, so a
 pattern that is not admissible consists of $k$ copies of band $0$, with $\sigma^-=0.072k$ and $\sigma^+=0.078k$.
-Condition \eqref{eq:real} is $0.072k\le1<0.078k$, which holds for $k=13$ only. The program confirms this by
-enumerating in exact arithmetic the $5347$ patterns of rank $\ge3$ with $\sigma^-<1<\sigma^+$ and the $28$
+Condition \eqref{eq:real} is $0.072k\le1<0.078k$, which holds for $k=13$ only. Each of the two programs described
+below confirms this by enumerating in exact arithmetic the $5347$ patterns of rank $\ge3$ with $\sigma^-<1<\sigma^+$ and the $28$
 boundary patterns with $\sigma^-=1$ (these differ from the six boundary patterns $\sigma^+=1$ of \cite{P13});
 each boundary pattern has its largest band at $0.078$ or above, so all of them are admissible and are covered
 by \eqref{eq:L4short} with $\mu_P=0$, although $22$ of them have $W^\ast>0$. For every admissible pattern the
 switched prime has $e\ge0.078$.
 \end{proof}
 
-The proof of \textup{(a)}, \textup{(b)} and \textup{(d)} is the program \texttt{verify\_twin\_enclosure.py}
+The proof of \textup{(a)}, \textup{(b)}, \textup{(b$'$)} and \textup{(d)} is by computation, and it is given
+twice, by two programs.
+
+\emph{The floating-point program} is \texttt{verify\_twin\_enclosure.py}
 (single thread, about $10$ seconds), which shares no code with the optimisation script. The functions $A_\pm$ are enclosed by monotone step bounds for their delay
 equations on a mesh of width $10^{-5}$. The single marks are bounded above and the pair marks below cell by
 cell: the measure $dt/t$ of a cell is its exact value $\log(b/a)$, and the levels are taken at their worst end
@@ -1008,8 +1113,7 @@ convolutions followed by two sums, which gives at most $1.2\cdot10^{-10}$ and $2
 size of the bounds. After that each of the four terms is moved once more by the factor $1\pm10^{-9}$, and the
 final combination, three additions of numbers below $16$, by $10^{-12}$. The convolutions are direct sums of
 products, not fast Fourier transforms. This is an enclosure with a priori rounding bounds, not an
-operation-by-operation interval computation. The lower end $1.133572$ exceeds $1.133+5\cdot10^{-4}$ by
-$7\cdot10^{-5}$.
+operation-by-operation interval computation.
 
 \begin{table}[!ht]\centering\small\renewcommand{\arraystretch}{1.15}
 \begin{tabular}{lrr}\toprule
@@ -1021,26 +1125,73 @@ switched term: sum over the patterns with positive weight & $4336$ & $9.8\cdot10
 single marks: cells of one band & $44800$ & $1.0\cdot10^{-11}$\\
 pair marks: cells of one box & $360000$ & $8.0\cdot10^{-11}$\\\bottomrule
 \end{tabular}
-\caption{The sums of the enclosure program and their rounding factors \eqref{eq:round}, as printed by the
-program (largest value over the three functionals).}\label{tab:round}
+\caption{The sums of the floating-point enclosure program and their rounding factors \eqref{eq:round}, as printed
+by the program (largest value over the three functionals).}\label{tab:round}
 \end{table}
 
-The floating-point values of the first script, $1.13498$ and $1.14420$, lie in the enclosures of
-\textup{(b)}, and \textup{(d)} agrees with $[0.018911,0.024410]$ of \cite{P13}, where coarser bounds for the
-measure were used.
-
-\emph{Stability.} With cells of width $1/100800$ for $W_{\tw}$ and $1/24000$ for $W^\ast$ (arguments
-\texttt{12 12}) the same program gives
+\emph{Stability of the floating-point program.} With cells of width $1/100800$ for $W_{\tw}$ and $1/24000$ for
+$W^\ast$ (arguments \texttt{12 12}) the same program gives
 \begin{gather*}
- \Lambda_{\tw}(W_{\tw})\in[1.133840,1.136122],\qquad[1.143061,1.145342]\ \text{with }\vartheta_L,\\
+ \Lambda_{\tw}(W_{\tw})\in[1.133840,1.136122],\qquad\Lambda^{L}_{\tw}(W_{\tw})\in[1.143061,1.145342],\\
  \Lambda_{\mathrm{short}}(0.969;W^\ast)\in[0.019961,0.024006],
 \end{gather*}
-with the same patterns; these intervals lie inside those of the proposition. The same values were obtained in
-an independent re-run of the program during the internal review. A finer run tests the stability of the
-computation; it is not a second proof.
+with the same patterns; these intervals lie inside the first enclosures of the proposition. The same values were
+obtained in an independent re-run of the program during the internal review. A finer run of one program tests
+the stability of its computation; it is not a second proof.
+
+\emph{The exact program} is \texttt{verify\_twin\_enclosure\_exact.py} (single thread, about $12$ minutes; it uses
+the standard library of the language only). No floating-point operation enters any of its bounds: every number
+is an integer in a fixed-point representation or a rational number, and every step is rounded in the safe
+direction. It imports no code from the other two scripts; it reads the band edges and the coefficients of
+$W_{\tw}$ and $W^\ast$ from the text of the floating-point program, so that both programs work on the same data.
+The functions $A_\pm$ are enclosed by monotone step bounds on a mesh of width $5\cdot10^{-6}$, in which the
+measure $du/u$ of a cell $[j,j+1]/N$ is enclosed by
+\[
+ \frac2{2j+1}\le\log\frac{j+1}j\le\frac1{\sqrt{j(j+1)}}\,;
+\]
+the same inequalities enclose the measure $dt/t$ of every cell below. When a table of $A_\pm$ is read, only the
+monotonicity of these functions is used. The single marks are bounded cell by cell as in the floating-point program, on
+cells of width $1/1680000$ for $W_{\tw}$ and $1/2000000$ for $W^\ast$. In the pair marks the integrand depends on
+$u+v$ only. The measures of the pairs of cells with a given sum $J$ of the two cell indices form the convolution
+of two sequences of integers; it is computed exactly as one product of long integers (Kronecker substitution)
+and then rescaled with directed rounding. For such a pair of cells $u+v$ lies in an interval of length two
+cells, and $A_-$ and the denominator are taken at its worst ends; the cells have width $1/806400$ and
+$1/768000$. The pattern masses are bounded by the method described above for the floating-point program, with exact
+convolutions of this kind. The patterns with three prime factors, which carry $95\%$ of the switched term of
+$W_{\tw}$ and $98\%$ of that of $W^\ast$, are computed on cells of width $1/806400$ ($1/384000$ for $W^\ast$), the
+other patterns on cells of width $1/100800$ ($1/48000$). The patterns, their weights, the levels $\vartheta_P$, the
+conditions \eqref{eq:pairsupp} and the admissibility of $W^\ast$ are computed once more in exact rational
+arithmetic and agree with the floating-point program: $8482$ patterns of which $4336$ have $W_{\tw}>0$,
+$\vartheta_P\in[\frac47,\frac{1259}{2100}]$, and $5347$ patterns and $28$ boundary patterns for $W^\ast$. The program
+also evaluates the integrand of $P_{ij}$ on the boxes of the pair marks of $W_{\tw}$, which occurs in the proof
+of \eqref{eq:L3}: $A_-(\frac{34}7)\in[1.360049,1.360052]$, and $2A_-(s)/(\frac47-u-v)\le6.7203$ on the boxes, while
+the bound used in that proof is $e^{-\gamma}/\alpha_0=6.7375\ldots$
+
+\emph{Comparison of the two programs.} Term by term, the enclosures of the exact program lie inside those of
+the floating-point program (table in the proposition) and inside those of its finer run. If the exact program
+is run with the cells of the floating-point program for the pattern masses, that is $1/67200$ and $1/16000$ for
+all patterns (arguments \texttt{40 24 8 8 200 96 8 8}), it gives $[1.060335,1.061942]$ and $[3.535178,3.537839]$
+for the two switched terms. These are the six decimals of the floating-point program: the two implementations
+of the bounds for the masses agree, and the rounding errors of the floating-point program are not visible at
+this accuracy. The floating-point values of the optimisation script, $1.13498$ and $1.14420$, lie in all
+enclosures of \textup{(b)} and \textup{(b$'$)}; so does each of its four terms for $W_{\tw}$, which are $6.737461$,
+$5.313538$ ($5.304317$ with $\vartheta_L$), $0.772194$ and $1.061138$, in the corresponding enclosure of the exact
+program. The enclosure \textup{(d)} agrees with $[0.018911,0.024410]$ of \cite{P13},
+where coarser bounds for the measure were used.
+
+\emph{Margins.} Theorem~\ref{thm:const} needs $\Lambda_{\tw}(W_{\tw})>1.133$. The lower end $1.133572$ of the
+floating-point enclosure exceeds $1.133$ by $5.7\cdot10^{-4}$, and with $\varepsilon=5\cdot10^{-4}$ in
+Theorem~\ref{thm:main} there remain $7.2\cdot10^{-5}$. This is a small margin for a combination of terms of size
+$6.7$, $5.3$, $0.8$ and $1.1$ whose rounding is controlled a priori, and it is the reason for the second
+computation. The lower end $1.134810$ of the exact program exceeds $1.133$ by $1.81\cdot10^{-3}$ and
+$1.133+5\cdot10^{-4}$ by $1.31\cdot10^{-3}$. The difference of the two lower ends, $1.24\cdot10^{-3}$, is due to the
+cells and not to rounding: $4.9\cdot10^{-4}$ of it come from the pair marks, $6.6\cdot10^{-4}$ from the switched
+term, and the rest from the single marks and from the mesh of $A_\pm$. The constant of Theorem~\ref{thm:const}
+is left at $1.133$, which both computations support. For Theorem~\ref{thm:short} the two lower ends are
+$0.019518$ and $0.021807$, and the proof needs $\Lambda_{\mathrm{short}}(0.969;W^\ast)-\varepsilon\ge0.018$.
 
 The proposition is a statement about three real numbers and about finitely many rational inequalities. The
-sieve inequalities are Theorems~\ref{thm:main} and~\ref{thm:mainshort}.
+sieve inequalities are Theorems~\ref{thm:main} and~\ref{thm:mainshort}; neither program checks them.
 
 \section{Limits of the method}\label{sec:limits}
 
@@ -1057,7 +1208,10 @@ constant by $0.009$ only (Proposition~\ref{prop:L}, Numerical statement~\ref{num
 programme gives $1.105$, the size of the constant of \cite{Wu04}; with $\vartheta_P$ it gives $1.135$; with
 the largest value $\frac35$ of $\theta$ for every pattern it would give $1.157$ (Numerical
 statement~\ref{num:lp}(c)). So the whole gain over $1.13$ comes from the sub-product rule of
-Section~\ref{sec:switch}, and no refinement of the bands can go beyond $1.16$ with Lemma~\ref{lem:fw}.
+Section~\ref{sec:switch}. Since $\frac35$ is the largest value of $\theta$, the value $1.157$ is the ceiling of
+the programme with Lemma~\ref{lem:fw} on these bands. It is computed for one system of bands and is not a bound
+that is uniform in the bands; we expect, but have not proved, that refinements of the bands stay near this
+value.
 \end{enumerate}
 Three inputs are not used here: Chen's double sieve \cite{Wu04,Wu08}, which improves the linear sieve bounds
 \eqref{eq:L1}, \eqref{eq:L2} themselves; a level beyond $\frac47$ for the lower bound sieve and for the pair
@@ -1071,14 +1225,20 @@ inequality with pair marks, on Lemmas~\ref{lem:wf} and~\ref{lem:wf2}
 transcription of \cite[Theorem~4]{Iw80b} (Remark~\ref{rem:support}), and on the use of Lemma~\ref{lem:fw} with a factor $\beta$
 that is a product of several primes (Lemma~\ref{lem:swband}); the form of Lemmas~\ref{lem:fg} and~\ref{lem:fw}
 is taken from \cite{LL} and agrees with \cite[Lemmas~2.5 and~2.8]{Wu04}; the use of case (C.3) for primes in an
-interval is derived from that form in the proof of \eqref{eq:L2}. None of these steps has
+interval is derived from that form in the proof of \eqref{eq:L2}. It depends, further, on the computations of
+Proposition~\ref{prop:encl}; the exact program was written for this version and has had no second reader. None
+of these steps has
 been refereed, and until they have been, $1.133$ should be read as a claim with a written proof and not as an
 established improvement of $1.13$. Theorem~\ref{thm:short} does not use Lemma~\ref{lem:wf}, \eqref{eq:piece}
 or Lemma~\ref{lem:fw}, and can be checked separately. If only single primes are
 admitted as $\beta$, the value of the programme is $1.1355$ with other bands \cite{P12}, still above $1.13$ but
 without a certified weight. Theorem~\ref{thm:short} depends in the same way on \cite{P13} and on the form of
-Wu's theorem quoted in \cite{RLi1}. In short intervals no level beyond $\theta-\frac12$ is known, the
-programme is negative at $\theta=0.968$, and the exponent $0.969$ is the limit of the method.
+Wu's theorem quoted in \cite{RLi1}. In short intervals no level beyond $\theta-\frac12$ is known. On the two
+systems of bands of Numerical statement~\ref{num:lp}(d) the programme is negative at $\theta=0.968$; on the second
+of them its floating-point value at $\theta=0.9685$ is $0.006$, and no weight has been certified there. Two
+systems of bands do not determine the supremum over all band weights, so that no limit of the method is proved
+by these values: $0.969$ is the exponent for which an admissible weight with an enclosed positive functional is
+available, and the second system of bands suggests that the method ends between $0.968$ and $0.969$.
 
 \begin{thebibliography}{99}\small
 \bibitem{BFI} E. Bombieri, J. B. Friedlander, H. Iwaniec, \emph{Primes in arithmetic progressions to large moduli}, Acta Math. 156 (1986), 203--251.
@@ -1086,8 +1246,8 @@ programme is negative at $\theta=0.968$, and the exponent $0.969$ is the limit o
 \bibitem{Cai08} Y. Cai, \emph{On Chen's theorem. II}, J. Number Theory 128 (2008), 1336--1357.
 \bibitem{Cai08b} Y. Cai, \emph{A remark on Chen's theorem. II}, Chinese Ann. Math. Ser. B 29 (2008), 687--698.
 \bibitem{CaiLu} Y. Cai, M. Lu, \emph{Chen's theorem in short intervals}, Acta Arith. 91 (1999), 311--323.
-\bibitem{P12} R. Chen, \emph{Band weights for Proposition $(1+\alpha)$: a linear programme, the transfer identity and a level-$\frac12$ baseline}, manuscript, 2026.
-\bibitem{P13} R. Chen, \emph{Chen's theorem with almost equal summands and with small primes via band-weight linear programming}, manuscript, 2026.
+\bibitem{P12} R. Chen, \emph{Band weights for Proposition $(1+\alpha)$: a linear programme, the transfer identity and a level-$\frac12$ baseline}, manuscript, 2026; cited in the version of 30 December 2026 (repository commit \texttt{c761c72}).
+\bibitem{P13} R. Chen, \emph{Chen's theorem with almost equal summands and with small primes via band-weight linear programming}, manuscript, 2026; cited in the version of 28 December 2026 (repository commit \texttt{6dda5be}).
 \bibitem{Chen73} J. R. Chen, \emph{On the representation of a larger even integer as the sum of a prime and the product of at most two primes}, Sci. Sinica 16 (1973), 157--176.
 \bibitem{Chen78a} J. R. Chen, \emph{On the representation of a large even integer as the sum of a prime and the product of at most two primes. II}, Sci. Sinica 21 (1978), 421--430.
 \bibitem{Chen78b} J. R. Chen, \emph{Further improvement on the constant in the proposition `1+2'}, Sci. Sinica 21 (1978), 477--494.

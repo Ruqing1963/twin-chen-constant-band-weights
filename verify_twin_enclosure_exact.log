@@ -1,0 +1,67 @@
+exact integer arithmetic; sieve functions on the mesh 1/200000, fixed point 2^-60; measures 2^-64
+A_-(4) in [1.098612288, 1.098612289] (log 3 = 1.0986122886...), A_-(48/7) in [1.924987203, 1.924990293], A_+(6) in [1.684555215, 1.684557618]   (3.2s)
+
+W_tw: alpha0 = 1/12; band edges /8400 = [700, 868, 1036, 1200, 1368, 1536, 1680, 1848, 2016, 2184, 2400, 2600, 2800, 3024, 3192, 3360, 3528, 3696, 3864, 4032, 4200, 4620, 5040, 5880, 8400]; 12 marked bands
+      phi = ['2/3', '2/3', '2/3', '11/18', '7/12', '5/9', '1/2', '1/2', '4/9', '7/18', '1/3', '1/3']
+      psi = {(0, 0): '1/3', (0, 1): '1/3', (0, 2): '1/3', (0, 3): '5/18', (0, 4): '1/4', (0, 5): '2/9', (0, 6): '1/6', (0, 7): '1/6', (0, 8): '1/9', (0, 9): '1/18', (1, 1): '1/3', (1, 2): '1/3', (1, 3): '5/18', (1, 4): '1/4', (1, 5): '2/9', (1, 6): '1/6', (1, 7): '1/6', (1, 8): '1/9', (1, 9): '1/18', (2, 2): '1/3', (2, 3): '5/18', (2, 4): '1/4', (2, 5): '2/9', (2, 6): '1/6', (2, 7): '1/6', (2, 8): '1/9', (3, 3): '2/9', (3, 4): '7/36', (3, 5): '1/6', (3, 6): '1/9', (3, 7): '1/9', (4, 4): '1/6', (4, 5): '5/36'}
+      conditions on the bands and on the single and pair marks (1.2): checked (exact)
+patterns of rank >= 3 with sigma^- < 1 < sigma^+: 8482 ; with W_tw > 0: 4336 ; max W_tw = 12 ; max rank with W_tw > 0: 11
+levels theta_P of the patterns with W_tw > 0: min 4/7, max 1259/2100   (10.8s)
+twin: root and single marks done   (7.7s)
+twin: pair marks done   (45.7s)
+   switched term, rank 3, upper bounds: 68 multiplications of long integers on this grid   (92.8s)
+   switched term, rank 3, lower bounds: 136 multiplications of long integers on this grid   (139.6s)
+   switched term, rank >= 4, upper bounds: 1154 multiplications of long integers on this grid   (258.6s)
+   switched term, rank >= 4, lower bounds: 2308 multiplications of long integers on this grid   (382.1s)
+
+====================================================================================================
+[TWIN-PUB] published levels, units C_2 x/log^2 x
+====================================================================================================
+  root          in [6.737455, 6.737467]
+  single marks  in [5.313524, 5.313551]   (cells 1/1680000)
+  pair marks    in [0.772184, 0.772205]   (cells 1/806400)
+  switched term in [1.060999, 1.061278]   (cells 1/806400 for three prime factors, 1/100800 for more)
+     by number of prime factors [lower, upper]: 3: [1.011852, 1.011966], 5: [0.019269, 0.019307], 6: [0.019821, 0.019898], 7: [0.009392, 0.009440], 8: [0.000652, 0.000658], 9: [0.000010, 0.000011], 10: [0.000000, 0.000001], 11: [0.000000, 0.000001]
+  Lambda        in [1.134810, 1.135146]   (lower ends rounded down, upper ends rounded up, 6 decimals)
+  the integrand of P_ij on the boxes of the pair marks:
+     the largest argument of A_- is s = 34/7, where A_-(s) lies in [1.360049, 1.360052]: A_- <= 1 is false on the boxes
+     2 A_-(s)/(4/7 - u - v) <= 6.720297 on the boxes ; the bound used in the proof is e^-gamma/alpha0 = 6.737513...
+
+====================================================================================================
+[TWIN-ML] CONDITIONAL on Hypothesis L (Maynard--Lichtman single-mark levels); the other three terms as in TWIN-PUB
+====================================================================================================
+  root          in [6.737455, 6.737467]
+  single marks  in [5.304304, 5.304331]   (cells 1/1680000)
+  pair marks    in [0.772184, 0.772205]   (cells 1/806400)
+  switched term in [1.060999, 1.061278]   (cells 1/806400 for three prime factors, 1/100800 for more)
+  Lambda        in [1.144031, 1.144367]   (lower ends rounded down, upper ends rounded up, 6 decimals)
+
+W* (Paper 13): alpha0 = 9/125; band edges /2000 = [144, 156, 200, 268, 310, 367, 402, 626, 648, 2000]; theta = 969/1000, lambda = 469/1000, c_sw = 31/400
+realisable patterns of rank >= 3: 5347 with sigma^- < 1 < sigma^+ and 28 boundary patterns (sigma^- = 1)
+   not admissible (largest band beginning at or below c_sw): ['(13, 0, 0, 0, 0, 0, 0, 0, 0)  W* = -9/4']
+   W* is admissible; for every admissible pattern 1 - e <= 461/500 < (5 theta - 3)/2 = 369/400 ; boundary patterns with W* > 0: 22
+   patterns with W* > 0: 3235 ; max rank 13
+short: root and single marks done   (5.6s)
+short: pair marks done   (27.4s)
+   switched term, rank 3, upper bounds: 14 multiplications of long integers on this grid   (103.5s)
+   switched term, rank 3, lower bounds: 28 multiplications of long integers on this grid   (178.1s)
+   switched term, rank >= 4, upper bounds: 1476 multiplications of long integers on this grid   (249.9s)
+   switched term, rank >= 4, lower bounds: 2952 multiplications of long integers on this grid   (321.9s)
+
+====================================================================================================
+[SHORT] theta = 0.969, units (C_2/2) x^theta/log^2 x
+====================================================================================================
+  root          in [15.595728, 15.595753]
+  single marks  in [13.432128, 13.432191]   (cells 1/2000000)
+  pair marks    in [1.394887, 1.394946]   (cells 1/768000)
+  switched term in [3.536399, 3.536618]   (cells 1/384000 for three prime factors, 1/48000 for more)
+     by number of prime factors [lower, upper]: 3: [3.479939, 3.480036], 6: [0.034258, 0.034276], 7: [0.017373, 0.017441], 8: [0.004544, 0.004580], 9: [0.000277, 0.000281], 10: [0.000005, 0.000006], 11: [0.000000, 0.000001], 12: [0.000000, 0.000001], 13: [0.000000, 0.000001]
+  Lambda        in [0.021807, 0.022172]   (lower ends rounded down, upper ends rounded up, 6 decimals)
+
+SUMMARY (exact integer arithmetic)
+  twin constant, published levels :  Lambda(W_tw) >= 1.134810
+  twin constant, Hypothesis L     :  Lambda(W_tw) >= 1.144031   (conditional)
+  short intervals, theta = 0.969  :  Lambda(W*)   >= 0.021807
+  Theorem 1.3:  Lambda(W_tw) - 1.133 >= 0.001810
+  Theorem 1.4:  Lambda(W*) - 0.018 >= 0.003807   (the constant 0.009 needs Lambda(W*) - epsilon >= 0.018)
+time 731.5s

@@ -26,18 +26,25 @@ Level data ("profiles"):
         statement of that level; its hypotheses are not re-derived here.
   SHORT p in (x, x + x^theta]: level theta - 1/2 everywhere, switching by Wu's mean value theorem
         (range 1 - e < (5 theta - 3)/2 for the largest band [e, e')).  Normalisation of Paper 13:
-        units (C_2/2) x^theta / log^2 x.
+        units (C_2/2) x^theta / log^2 x.  A weight is admissible (Section 4.1 of the paper) if
+        W_P <= 0 for EVERY realisable pattern (sigma^- <= 1 < sigma^+, rank >= 3) whose largest band
+        begins at or below c_sw = (5 - 5 theta)/2.  These patterns are enumerated in exact rational
+        arithmetic and W_P <= 0 is imposed on each of them as a constraint of the programme; this
+        does not depend on the grid on which the pattern masses are computed.  (Patterns of very
+        small mass are invisible on that grid, so a penalty on the visible patterns is not enough:
+        on the first grid below 11, 12 and 13 primes of the first band are such patterns.)
 
-Single thread; run time about two minutes.
+Single thread; run time about three minutes.
 """
 import os
 for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS"):
     os.environ[_v] = "1"
 import sys, json, math, time, itertools
 from math import comb, factorial, log
+from fractions import Fraction as Fr
 import numpy as np
 from scipy.optimize import linprog
-from scipy.sparse import csr_matrix
+from scipy.sparse import csr_matrix, vstack
 
 T0 = time.time()
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -292,6 +299,8 @@ class Model:
         self.pricev = self.K * self.mu
         self.mass3 = float(self.mu.sum())
         self.mass2 = float(sum(self.rank2.values()))
+        self.hard = []            # count vectors P on which W_P <= 0 is a constraint (short intervals only)
+        self.hard_residual = 0.0  # largest value of W_P over these patterns at the last optimum
         self._build_rows()
 
     def pair_lower(self, i, j):
@@ -349,10 +358,31 @@ class Model:
                         (np.concatenate([r, np.arange(R)]), np.concatenate([cc, M + npair + np.arange(R)]))),
                        shape=(R, M + npair + R))
         bounds = [(0, 4)] * M + [(0, 4 if pairs_on else 0)] * npair + [(0, None)] * R
-        res = linprog(c, A_ub=A, b_ub=-np.ones(R), bounds=bounds, method="highs-ds",
+        b = -np.ones(R)
+        H = None
+        if self.hard:
+            # rows  W_P = 1 - sum phi_i n_i + sum psi_ij (pairs) <= 0  without a slack variable
+            pidx = {pr: q for q, pr in enumerate(self.pairs)}
+            rows, cols, vals = [], [], []
+            for r_, cn in enumerate(self.hard):
+                nz = [i for i in range(M) if cn[i]]
+                assert all(cn[i] == 0 for i in range(M, self.B)), "a constrained pattern has an unmarked band"
+                for i in nz:
+                    rows.append(r_); cols.append(i); vals.append(-float(cn[i]))
+                for a, i in enumerate(nz):
+                    if (i, i) in pidx and cn[i] >= 2:
+                        rows.append(r_); cols.append(M + pidx[(i, i)]); vals.append(float(comb(cn[i], 2)))
+                    for j in nz[a + 1:]:
+                        if (i, j) in pidx:
+                            rows.append(r_); cols.append(M + pidx[(i, j)]); vals.append(float(cn[i] * cn[j]))
+            H = csr_matrix((vals, (rows, cols)), shape=(len(self.hard), M + npair + R))
+            A = vstack([A, H]).tocsr()
+            b = np.concatenate([b, -np.ones(len(self.hard))])
+        res = linprog(c, A_ub=A, b_ub=b, bounds=bounds, method="highs-ds",
                       options={"presolve": True})
         if res.status != 0:
             raise RuntimeError(res.message)
+        self.hard_residual = float(np.max(1.0 + H @ res.x)) if H is not None else 0.0
         return self.root - res.fun, res.x[:M], res.x[M:M + npair]
 
 
@@ -394,26 +424,58 @@ def twin_model(alpha0, width, profile, edges=None, M=None):
                  pair_ok=pair_box_ok)
 
 
-def short_model(theta, width=0.02, ratio=6.5):
-    lam = theta - 0.5
-    a0 = lam / ratio
+def short_edges(theta, cut, width=Fr(1, 50), ratio=Fr(13, 2)):
+    """exact band edges for theta (a Fraction): alpha0 = lambda/ratio, marked bands of the given width
+       up to lambda - 1/50, one unmarked band up to 1; cut=True: one more edge at c_sw + 1/2000 if
+       this point lies strictly between two of the marked edges."""
+    lam = theta - Fr(1, 2)
     csw = (5 - 5 * theta) / 2
-    pts = [a0]
-    x = a0
-    top = lam - 0.02
-    while x + width < top - 1e-9:
-        x += width
-        pts.append(x)
+    pts = [lam / ratio]
+    top = lam - Fr(1, 50)
+    while pts[-1] + width < top:
+        pts.append(pts[-1] + width)
     pts.append(top)
-    M = len(pts) - 1
-    edges = pts + [1.0]
-    K = 4.0 / lam
+    c = csw + Fr(1, 2000)
+    if cut and pts[0] < c < pts[-1] and c not in pts:
+        pts = sorted(pts + [c])
+    return pts + [Fr(1)], len(pts) - 1, lam, csw
 
-    def price(cn):
-        topb = max(i for i in range(len(cn)) if cn[i])
-        return K if edges[topb] > csw + 1e-12 else 1.0e6
-    m = Model(edges, M, 4.0, lam, lambda t: lam - np.asarray(t, dtype=float),
-              lambda u, v: lam - u - v, price, pair_cap=0.5)
+
+def not_admissible(edges, csw):
+    """all count vectors of rank >= 3 with sigma^- <= 1 < sigma^+ whose largest band begins at or
+       below c_sw (exact rational arithmetic; the boundary patterns sigma^- = 1 are included)."""
+    NB = len(edges) - 1
+    low = [i for i in range(NB) if edges[i] <= csw]
+    out = []
+    cnt = [0] * NB
+
+    def rec(pos, smin, smax, k):
+        if pos == len(low):
+            if k >= 3 and smin <= 1 < smax:
+                out.append(tuple(cnt))
+            return
+        i = low[pos]
+        c = 0
+        while smin + c * edges[i] <= 1:
+            cnt[i] = c
+            rec(pos + 1, smin + c * edges[i], smax + c * edges[i + 1], k + c)
+            c += 1
+        cnt[i] = 0
+    rec(0, Fr(0), Fr(0), 0)
+    return out
+
+
+def short_model(theta, cut=False):
+    """theta a Fraction.  The constraints W_P <= 0 for the realisable patterns that are not
+       admissible are rows of the programme (Model.hard); every other pattern is switched at 4/lambda."""
+    ex, M, lam, csw = short_edges(theta, cut)
+    edges = [float(e) for e in ex]
+    lamf = float(lam)
+    K = 4.0 / lamf
+    m = Model(edges, M, 4.0, lamf, lambda t: lamf - np.asarray(t, dtype=float),
+              lambda u, v: lamf - u - v, lambda cn: K, pair_cap=0.5)
+    m.hard = not_admissible(ex, csw)
+    m.exact_edges = ex
     return m
 
 
@@ -550,17 +612,27 @@ if __name__ == "__main__":
     say("=" * 86)
     say("D. p in (x, x + x^theta], p + 2 = P_2: programme at level theta - 1/2 (units (C_2/2) x^theta/log^2 x)")
     say("=" * 86)
+    say("  Admissible weights only: W_P <= 0 is a constraint for every realisable pattern (sigma^- <= 1 < sigma^+,")
+    say("  rank >= 3) whose largest band begins at or below c_sw = (5 - 5 theta)/2; these patterns are enumerated")
+    say("  in exact rational arithmetic.  Grid A: alpha0 = lambda/6.5, marked bands of width 1/50 up to lambda - 1/50.")
+    say("  Grid B: grid A with one more band edge at c_sw + 1/2000.  'rows' = number of these constraints,")
+    say("  'res' = largest value of W_P over them at the computed optimum.  Floating point; two grids, not a")
+    say("  supremum over all grids.")
     OUT["short"] = []
-    for th in (0.972, 0.970, 0.969, 0.968, 0.965):
-        if time.time() - T0 > 150:
-            say("  (stopped: time budget)")
-            break
+    for th in (Fr(972, 1000), Fr(970, 1000), Fr(969, 1000), Fr(9685, 10000), Fr(968, 1000), Fr(965, 1000)):
         t0 = time.time()
-        m = short_model(th)
-        c1 = m.solve()[0]
-        say("  theta = %.4f  lambda = %.4f  K = %.4f  c_sw = %.4f  patterns %6d   C_short = %+.4f   %.1fs"
-            % (th, th - 0.5, 4 / (th - 0.5), (5 - 5 * th) / 2, len(m.pats), c1, time.time() - t0))
-        OUT["short"].append({"theta": th, "C": c1, "n_patterns": len(m.pats)})
+        line = "  theta = %.4f  lambda = %.4f  K = %.4f  c_sw = %.5f" % (float(th), float(th) - 0.5, 4 / (float(th) - 0.5),
+                                                                  float((5 - 5 * th) / 2))
+        for grid, cut in (("A", False), ("B", True)):
+            m = short_model(th, cut)
+            c1 = m.solve()[0]
+            line += " | %s: %2d bands, patterns %6d, rows %d, res %+.1e, C_short = %+.4f" \
+                    % (grid, m.M, len(m.pats), len(m.hard), m.hard_residual, c1)
+            OUT["short"].append({"theta": float(th), "grid": grid, "C": c1, "n_patterns": len(m.pats),
+                                 "n_marked_bands": m.M, "constraints": [list(c[:m.M]) for c in m.hard],
+                                 "max_constraint_value": m.hard_residual,
+                                 "edges": [str(e) for e in m.exact_edges]})
+        say(line + "   %.1fs" % (time.time() - t0))
 
     say("")
     say("literature (twin constant): 1.05 Wu 2004... see the paper; published 1.104 (Wu), 1.123, 1.13 (Cai); preprint 1.2759 (R. Li)")
