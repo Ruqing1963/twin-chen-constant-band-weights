@@ -1,5 +1,6 @@
 # Paper 14 — constant in Chen's theorem for twin primes; p + 2 = P_2 in short intervals
 
+Status 2027-01-01: preprint (text of 2026-12-30), 24 pages, not refereed; see "Change of 2027-01-01" at the end.
 Status 2026-12-30: draft, 25 pages, not refereed; fourth revision, after the internal review of commit 36d66c0
 (review verdict: the local bound A_- <= 1 used in the proof of (3.7) is false on the boxes that are actually
 used; the arithmetical margin of 1.133 is only 0.000072). The proof of (3.7) is corrected; the functional, the
@@ -12,7 +13,8 @@ with Paper 13". No number of a theorem, lemma or equation changed in either step
 Repository: https://github.com/Ruqing1963/twin-chen-constant-band-weights
 
 ## Files
-- `paper14_twin_chen_draft.tex/.pdf` — draft.
+- `paper14_twin_chen.tex/.pdf` — the paper, 24 pp. (until commit 1cd4d43 the two files were named
+  `paper14_twin_chen_draft.tex/.pdf`).
 - `twin_chen_lp.py` — linear programme, single thread, about 80 s. Writes `twin_chen_lp.json/.log`.
 - `verify_twin_enclosure.py` — floating-point enclosure with a-priori rounding bounds, single thread, about
   10 s (arguments: mesh multipliers, default `8 8`). Writes `verify_twin_enclosure.json/.log`; with other
@@ -230,3 +232,22 @@ of Paper 13 in this draft was compared with its TeX at commit 73900bb.
    (Wu's theorem uniform in bounded coefficients, by the uniform boundedness principle) is used in Section 4.2
    and is unrefereed like the rest; Wu 1993 itself was consulted in neither paper, the statement is taken from
    R. Li (arXiv:2309.03218v7, Lemma 4.3) and Wu 2004 (Lemma 2.4).
+
+## Change of 2027-01-01 (first page; file name, "draft" removed; references [6], [7])
+
+As in Papers 12 and 13.
+- The paper is renamed from `paper14_twin_chen_draft.tex/.pdf` to `paper14_twin_chen.tex/.pdf`.
+- First page. There is no date line any more (it read "Draft of 30 December 2026 --- not refereed. Theorems 1.3 and
+  1.4 rest on ... The other decimal values are floating-point output."). The status note is now a footnote to the
+  title at the bottom of the first page; it begins "Not refereed." and its wording is otherwise unchanged. The
+  footnote of the author follows it and reads "Scripts, logs and figures accompany this paper (...); repository:
+  https://github.com/Ruqing1963/twin-chen-constant-band-weights." (was "... are at ..."). No DOI is printed yet.
+- Bibliography. Papers 12 and 13 ([6], [7]) are cited in the usual form, "preprint (2027), Zenodo,
+  https://doi.org/10.5281/zenodo.25868169" and "... zenodo.25868646" (both DOIs reserved on 2027-01-01; they
+  resolve once the records are published). The entries no longer name the commits; they are recorded here: the
+  statements of Paper 12 are quoted in the numbering of its commit c761c72 and those of Paper 13 in the numbering
+  of its commit 73900bb, and since those commits the two papers have changed only on their first pages and, in
+  Paper 13, in its reference to Paper 12.
+- The first page has more room, so the page breaks have moved and the paper has 24 pages (25 before). No statement,
+  proof, number, numbering or program is changed. Sections of this file written before this date say "draft" where
+  the paper is meant, and "date line" where the footnote to the title is meant.
