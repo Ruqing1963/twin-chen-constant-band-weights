@@ -12,6 +12,9 @@ with Paper 13". No number of a theorem, lemma or equation changed in either step
 
 Repository: https://github.com/Ruqing1963/twin-chen-constant-band-weights
 
+Zenodo: DOI [10.5281/zenodo.25870451](https://doi.org/10.5281/zenodo.25870451) (reserved on 2027-01-01; the link
+resolves once the record is published). The DOI is printed in the author's footnote on the first page of the paper.
+
 ## Files
 - `paper14_twin_chen.tex/.pdf` — the paper, 24 pp. (until commit 1cd4d43 the two files were named
   `paper14_twin_chen_draft.tex/.pdf`).
@@ -251,3 +254,9 @@ As in Papers 12 and 13.
 - The first page has more room, so the page breaks have moved and the paper has 24 pages (25 before). No statement,
   proof, number, numbering or program is changed. Sections of this file written before this date say "draft" where
   the paper is meant, and "date line" where the footnote to the title is meant.
+
+## Change of 2027-01-01 (Zenodo DOI)
+
+The reserved DOI 10.5281/zenodo.25870451 is added to the author's footnote on the first page, after the address of
+the repository ("Archived at Zenodo, DOI 10.5281/zenodo.25870451."). Nothing else is changed; pages 2–24 are as in
+commit 2d9449e; 24 pp.
